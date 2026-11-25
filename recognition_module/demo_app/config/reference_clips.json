@@ -1,0 +1,107 @@
+{
+  "rule": "fold 2 validation clip (never test), prefer mp4, fewest missing poses, length near 8 s",
+  "fold": 2,
+  "split_test_sha256": "9c5a19765c88064f18c09750418cc61fcd1184f578f5a5f66b2f24d637330790",
+  "clips": {
+    "barbell_biceps_curl": {
+      "name": "barbell_biceps_curl/barbell biceps curl_44",
+      "video": "data/raw/videos/barbell biceps curl/barbell biceps curl_44.mp4",
+      "skeleton_dir": "data/processed/skeletons_v2/barbell_biceps_curl/barbell biceps curl_44",
+      "effective_fps": 30.0,
+      "frames": 229,
+      "no_pose_pct": 0.0,
+      "camera_view": "front_or_back",
+      "subject_id": "A010"
+    },
+    "chest_fly_machine": {
+      "name": "chest_fly_machine/chest fly machine_3",
+      "video": "data/raw/videos/chest fly machine/chest fly machine_3.mp4",
+      "skeleton_dir": "data/processed/skeletons_v2/chest_fly_machine/chest fly machine_3",
+      "effective_fps": 29.97,
+      "frames": 80,
+      "no_pose_pct": 0.0,
+      "camera_view": "front_or_back",
+      "subject_id": "A062"
+    },
+    "deadlift": {
+      "name": "deadlift/deadlift_13",
+      "video": "data/raw/videos/deadlift/deadlift_13.mp4",
+      "skeleton_dir": "data/processed/skeletons_v2/deadlift/deadlift_13",
+      "effective_fps": 29.97,
+      "frames": 263,
+      "no_pose_pct": 0.0,
+      "camera_view": "front_or_back",
+      "subject_id": "A079"
+    },
+    "lateral_raise": {
+      "name": "lateral_raise/lateral raise_16",
+      "video": "data/raw/videos/lateral raise/lateral raise_16.mp4",
+      "skeleton_dir": "data/processed/skeletons_v2/lateral_raise/lateral raise_16",
+      "effective_fps": 24.0,
+      "frames": 120,
+      "no_pose_pct": 0.0,
+      "camera_view": "side",
+      "subject_id": "A006"
+    },
+    "leg_raises": {
+      "name": "leg_raises/leg raises_21",
+      "video": "data/raw/videos/leg raises/leg raises_21.mp4",
+      "skeleton_dir": "data/processed/skeletons_v2/leg_raises/leg raises_21",
+      "effective_fps": 23.98,
+      "frames": 60,
+      "no_pose_pct": 6.67,
+      "camera_view": "front_or_back",
+      "subject_id": "A153"
+    },
+    "pull_up": {
+      "name": "pull_up/pull up_7",
+      "video": "data/raw/videos/pull Up/pull up_7.mp4",
+      "skeleton_dir": "data/processed/skeletons_v2/pull_up/pull up_7",
+      "effective_fps": 29.97,
+      "frames": 270,
+      "no_pose_pct": 0.0,
+      "camera_view": "front_or_back",
+      "subject_id": "A160"
+    },
+    "push_up": {
+      "name": "push_up/push-up_33",
+      "video": "data/raw/videos/push-up/push-up_33.mp4",
+      "skeleton_dir": "data/processed/skeletons_v2/push_up/push-up_33",
+      "effective_fps": 29.97,
+      "frames": 146,
+      "no_pose_pct": 0.0,
+      "camera_view": "oblique",
+      "subject_id": "A179"
+    },
+    "squat": {
+      "name": "squat/squat_20",
+      "video": "data/raw/videos/squat/squat_20.mp4",
+      "skeleton_dir": "data/processed/skeletons_v2/squat/squat_20",
+      "effective_fps": 29.97,
+      "frames": 233,
+      "no_pose_pct": 0.0,
+      "camera_view": "front_or_back",
+      "subject_id": "A211"
+    },
+    "tricep_dips": {
+      "name": "tricep_dips/tricep dips_6",
+      "video": "data/raw/videos/tricep dips/tricep dips_6.mp4",
+      "skeleton_dir": "data/processed/skeletons_v2/tricep_dips/tricep dips_6",
+      "effective_fps": 29.97,
+      "frames": 333,
+      "no_pose_pct": 0.0,
+      "camera_view": "oblique",
+      "subject_id": "A224"
+    },
+    "tricep_pushdown": {
+      "name": "tricep_pushdown/tricep pushdown_7",
+      "video": "data/raw/videos/tricep Pushdown/tricep pushdown_7.mp4",
+      "skeleton_dir": "data/processed/skeletons_v2/tricep_pushdown/tricep pushdown_7",
+      "effective_fps": 29.97,
+      "frames": 90,
+      "no_pose_pct": 0.0,
+      "camera_view": "front_or_back",
+      "subject_id": "A231"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach Vision</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <!-- LEFT: user (webcam mirrored or uploaded video) + skeleton -->
+    <section class="pane" id="pane-left">
+      <video id="user-video" playsinline muted></video>
+      <canvas id="user-canvas"></canvas>
+      <div class="pane-tag" id="left-tag">You</div>
+      <div id="timer" class="timer"><span id="timer-value">60</span><small id="timer-unit">sec</small></div>
+    </section>
+
+    <!-- RIGHT: reference clip or reference skeleton -->
+    <section class="pane" id="pane-right">
+      <video id="ref-video" playsinline muted loop></video>
+      <canvas id="ref-canvas" class="hidden"></canvas>
+      <div id="ref-empty" class="ref-empty">The reference appears once an exercise is recognised</div>
+      <div class="pane-tag" id="ref-tag">Reference</div>
+      <button id="menu-btn" class="icon-btn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </section>
+
+    <div id="banner" class="banner hidden"></div>
+    <div id="countdown" class="countdown hidden"></div>
+  </main>
+
+  <!-- BOTTOM BAR -->
+  <footer id="bar">
+    <div class="bar-block" id="exercise-block">
+      <div class="bar-caption" id="exercise-caption">Recognised exercise</div>
+      <div id="exercise-name" class="exercise-name muted">Waiting</div>
+      <div id="exercise-conf" class="exercise-conf"></div>
+    </div>
+    <div class="bar-block" id="top3-block">
+      <div class="bar-caption">Top 3 <span class="thr-note">| threshold <b id="thr-label">0.70</b></span></div>
+      <div id="top3"></div>
+    </div>
+    <div class="bar-block" id="reps-block">
+      <div class="bar-caption">Reps <span class="tag">heuristic</span></div>
+      <div class="reps"><span id="reps-n">0</span><span class="reps-sep">/</span><span id="reps-target">10</span></div>
+    </div>
+    <div class="bar-block stats" id="stats-block">
+      <div><span class="stat-k">Camera</span> <span id="fps-cam">0</span> fps</div>
+      <div><span class="stat-k">Pose</span> <span id="fps-pose">0</span> fps</div>
+      <div><span class="stat-k">Latency</span> <span id="latency">0</span> ms</div>
+      <div><span class="stat-k">Motion</span> <span id="motion">-</span> <small title="mean visible-joint speed, torso lengths per second (rule, not the model)">torso/s</small></div>
+      <div><span class="stat-k">Model</span> <span id="device">-</span></div>
+    </div>
+  </footer>
+
+  <!-- MENU -->
+  <aside id="menu" class="menu hidden">
+    <div class="menu-head"><b>Settings</b><button id="menu-close" class="icon-btn small" aria-label="Close">&times;</button></div>
+    <label>Exercise
+      <select id="menu-exercise"></select>
+      <small>Changing it during a set restarts the countdown.</small>
+    </label>
+    <label>Confidence threshold <b id="menu-thr-val">0.70</b>
+      <input type="range" id="menu-thr" min="0.3" max="0.95" step="0.05" value="0.7">
+    </label>
+    <div class="menu-row">Right pane
+      <div class="seg" id="pane-toggle">
+        <button data-v="video" class="on">Reference clip</button>
+        <button data-v="skeleton">Skeleton only</button>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="menu-arc" checked> Show joint angle arc</label>
+    <div class="menu-foot" id="model-info"></div>
+  </aside>
+
+  <!-- START SCREEN -->
+  <div id="screen-start" class="screen">
+    <div class="card">
+      <div class="brand"><span class="logo-dot"></span>Coach Vision</div>
+      <p class="sub">Live exercise recognition: research demo, runs locally.</p>
+      <h3>Exercise</h3>
+      <div id="choice-grid" class="choice-grid"></div>
+      <h3>Source</h3>
+      <div class="seg" id="source-toggle">
+        <button data-v="webcam" class="on">Webcam</button>
+        <button data-v="upload">Upload video</button>
+      </div>
+      <input type="file" id="file-input" accept="video/*" class="hidden">
+      <div id="file-name" class="file-name"></div>
+      <div class="row-inputs">
+        <label>Set length (s)<input type="number" id="in-seconds" min="10" max="600" value="60"></label>
+        <label>Rep target<input type="number" id="in-reps" min="1" max="100" value="10"></label>
+      </div>
+      <button id="start-btn" class="primary">Start</button>
+      <div id="start-error" class="error"></div>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="screen-end" class="screen hidden">
+    <div class="card">
+      <div class="brand"><span class="logo-dot"></span>Set summary</div>
+      <div class="summary">
+        <div><span>Exercise</span><b id="sum-ex">-</b></div>
+        <div><span>Reps <em>(heuristic)</em></span><b id="sum-reps">-</b></div>
+        <div><span>Time</span><b id="sum-time">-</b></div>
+        <div><span id="sum-pct-label">Windows with the right label</span><b id="sum-pct">-</b></div>
+        <div><span>"Not sure" predictions</span><b id="sum-ns">-</b></div>
+        <div><span>"Not moving" <em>(rule, not the model)</em></span><b id="sum-nm">-</b></div>
+      </div>
+      <button id="again-btn" class="primary">Back to start</button>
+    </div>
+  </div>
+</div>
+<script src="/static/draw.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

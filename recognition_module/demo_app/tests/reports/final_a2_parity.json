@@ -1,0 +1,48 @@
+{
+  "model_version": "final_a2:4bd0704b:6aa30435",
+  "squat/squat_6": {
+    "class": "squat",
+    "frames": 664,
+    "windows_offline": 605,
+    "last_window_start": 604,
+    "max_abs_logit_diff": 9.5367431640625e-07,
+    "pred_stream": "squat",
+    "pred_offline": "squat",
+    "features_shape": [
+      1,
+      128,
+      15
+    ],
+    "logits_bit_identical_with_features": true
+  },
+  "barbell_biceps_curl/barbell biceps curl_45": {
+    "class": "barbell_biceps_curl",
+    "frames": 421,
+    "windows_offline": 362,
+    "last_window_start": 361,
+    "max_abs_logit_diff": 9.5367431640625e-07,
+    "pred_stream": "barbell_biceps_curl",
+    "pred_offline": "barbell_biceps_curl",
+    "features_shape": [
+      1,
+      128,
+      15
+    ],
+    "logits_bit_identical_with_features": true
+  },
+  "tricep_pushdown/new_tricep_vbar_side_01": {
+    "class": "tricep_pushdown",
+    "frames": 738,
+    "windows_offline": 679,
+    "last_window_start": 678,
+    "max_abs_logit_diff": 1.9073486328125e-06,
+    "pred_stream": "tricep_pushdown",
+    "pred_offline": "tricep_pushdown",
+    "features_shape": [
+      1,
+      128,
+      15
+    ],
+    "logits_bit_identical_with_features": true
+  }
+}

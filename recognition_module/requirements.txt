@@ -1,0 +1,32 @@
+# Exact versions of the environment every reported number was produced with (docs/SETUP.md).
+# Python 3.11.9. Only the packages that recognition_module imports (+ server and tests).
+#
+# PyTorch with CUDA 12.4 (GPU):  pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu124
+# CPU only: the same versions without "+cu124" from the default index also work for inference.
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.6
+scikit-learn==1.9.1
+PyYAML==6.0.3
+tqdm==4.70.1
+pillow==12.3.0
+
+# pose (MediaPipe Pose Landmarker heavy) and video I/O
+mediapipe==0.10.35
+opencv-python==5.0.0.93
+
+# live server (demo_app)
+fastapi==0.162.4
+starlette==1.10.0
+uvicorn==0.54.0
+
+# V-JEPA 2 comparison arm only (scripts/vjepa2_features.py)
+transformers==4.57.3
+huggingface-hub==0.36.2
+safetensors==0.8.0
+
+# tests
+pytest==9.1.1
+httpx==0.28.1

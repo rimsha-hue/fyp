@@ -1,0 +1,5 @@
+# Extra packages for demo_app only (installed into the repo .venv).
+# Everything else (torch, mediapipe, opencv, scipy, numpy, pandas, pyyaml) comes
+# from the main environment.
+fastapi>=0.115
+uvicorn[standard]>=0.30

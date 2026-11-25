@@ -1,0 +1,13 @@
+{
+ "_note": "MediaPipe settings of the v2 training extraction (the extraction block stored in every training frame JSON). Used by demo_app/backend/pose.py when no training skeleton files are present. Settings only, no landmarks.",
+ "model": "pose_landmarker_heavy",
+ "model_sha256": "64437af838a65d18e5ba7a0d39b465540069bc8aae8308de3e318aad31fcbc7b",
+ "running_mode": "IMAGE",
+ "num_poses": 2,
+ "min_pose_detection_confidence": 0.5,
+ "min_pose_presence_confidence": 0.5,
+ "min_tracking_confidence": 0.5,
+ "primary_pose": "index 0 of MediaPipe output",
+ "mediapipe_version": "0.10.35",
+ "git_hash": "ed8dc18a359239ea33c0d8e898f1178e569ce8b0"
+}

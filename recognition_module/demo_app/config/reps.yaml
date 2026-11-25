@@ -1,0 +1,86 @@
+# Rep counting = HEURISTIC (joint angle + hysteresis), not the model.
+# START VALUES, to be tuned after trying the demo.
+#
+# Start values were set from the angle range (p5-p95) of each class's reference
+# clip (fold-2 validation clip, see reference_clips.json) as computed from
+# MediaPipe WORLD landmarks: these 3D angles do not reach textbook values
+# (e.g. the curl elbow rarely gets below ~85 deg), so textbook thresholds count 0.
+#
+# signal:
+#   angle         3D angle (degrees) at joint b of the triplet a-b-c, world landmarks;
+#                 names without side prefix, the more visible side is used.
+#   upper_arms    angle between the two upper arms (shoulder->elbow vectors).
+# rest / active:  hysteresis thresholds (degrees). A rep = leave the rest zone,
+#                 cross the active threshold, come back past the rest threshold.
+#                 rest > active means the movement makes the angle smaller.
+# min_prominence: the angle must swing at least this much within the rep.
+# min_period_s:   minimum time between two counted reps.
+# arc_joint:      joint where the UI draws the angle arc (null = no arc).
+
+defaults:
+  ema_alpha: 0.35         # smoothing of the angle signal (per frame)
+  min_prominence: 35
+  min_period_s: 0.6
+
+classes:
+  barbell_biceps_curl:
+    signal: angle
+    joints: [shoulder, elbow, wrist]
+    rest: 135
+    active: 105
+    arc_joint: elbow
+  tricep_pushdown:
+    signal: angle
+    joints: [shoulder, elbow, wrist]
+    rest: 100
+    active: 140
+    arc_joint: elbow
+  push_up:
+    signal: angle
+    joints: [shoulder, elbow, wrist]
+    rest: 135
+    active: 85
+    arc_joint: elbow
+  tricep_dips:
+    signal: angle
+    joints: [shoulder, elbow, wrist]
+    rest: 135
+    active: 112
+    min_prominence: 25
+    arc_joint: elbow
+  pull_up:
+    signal: angle
+    joints: [shoulder, elbow, wrist]
+    rest: 135
+    active: 85
+    arc_joint: elbow
+  lateral_raise:
+    signal: angle
+    joints: [hip, shoulder, elbow]
+    rest: 42
+    active: 62
+    min_prominence: 20
+    arc_joint: shoulder
+  chest_fly_machine:
+    signal: upper_arms
+    rest: 110
+    active: 50
+    arc_joint: null
+  squat:
+    signal: angle
+    joints: [hip, knee, ankle]
+    rest: 140
+    active: 90
+    arc_joint: knee
+  deadlift:
+    signal: angle
+    joints: [shoulder, hip, knee]
+    rest: 150
+    active: 90
+    arc_joint: hip
+  leg_raises:
+    signal: angle
+    joints: [shoulder, hip, knee]
+    rest: 140
+    active: 90
+    arc_joint: hip

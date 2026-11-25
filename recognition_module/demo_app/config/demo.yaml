@@ -1,0 +1,65 @@
+# Coach Vision live demo settings. Paths are relative to recognition_module/.
+
+model:
+  # mode: "single" | "final_a2"
+  #   single    the keys right below: one CV fold model of the A2 baseline (fold 2, seed 0,
+  #             last epoch = 35), no mirror. Chosen because fold 2's validation set covers
+  #             all 10 classes, not for its score.
+  #   final_a2  the block `final_a2` below overrides these keys.
+  mode: final_a2          # live default = frozen final models; set "single" for the old fold model
+  run_dir: workdir/research/s4v2_new_s0_f2
+  checkpoint: last.pt
+  mirror_tta: false
+  device: cuda:0
+  # FINAL frozen A2 models (results/final_a2/README.md): EfficientGCN-B0 trained on all
+  # 328 dev clips, seeds 0 and 1, last epoch. Prediction rule = option (d): every window
+  # averaged with its mirror, then averaged over the two seeds.
+  # Test (Stage 9, opened once): macro-F1 0.891 [0.800-0.950], acc 0.868.
+  # At load: SHA-256 of each checkpoint must appear in `readme`, and the DataConfig
+  # rebuilt from each run config must hash to `cache_key`.
+  final_a2:
+    run_dir: results/final_a2
+    checkpoints: [final_a2_s0_last.pt, final_a2_s1_last.pt]
+    run_configs: [run_config_s0.json, run_config_s1.json]
+    mirror_tta: true
+    readme: results/final_a2/README.md
+    cache_key: b2061fd1bf37
+
+# Must equal the v2 training extraction (checked at startup against the
+# 'extraction' block stored in the skeletons_v2 frame JSONs).
+pose:
+  model: models/pose_landmarker_heavy.task
+  running_mode: IMAGE
+  num_poses: 2            # MediaPipe returns up to 2 poses; pose[0] is used (as in training)
+  confidence: 0.5         # detection / presence / tracking
+  workers: 2              # landmarker instances (IMAGE mode is stateless per frame)
+
+stream:
+  buffer_seconds: 3.0     # rolling buffer passed through preprocess_clip
+  predict_every_s: 0.5
+  vote_size: 5            # majority vote over the last N predictions
+  stable_votes: 3         # voted label unchanged this many predictions -> "stable"
+  max_interp_gap_s: 0.2   # grid points between two frames further apart stay missing
+  max_in_flight: 2        # frames being processed at once per connection
+  # "Not moving" = a RULE, not the model: mean speed of the visible joints over the
+  # last window (2 s), in torso lengths per second, measured on the model's
+  # normalised joints after a moving average over smooth_frames (removes the
+  # frame-to-frame MediaPipe jitter). Below the threshold: no label, no reps.
+  # 0.08 chosen from data (README, "Not moving"): a still body under webcam-like
+  # noise measured <= 0.060; 0.63% of real exercise windows (dev clips) are below 0.08.
+  not_moving:
+    threshold: 0.08
+    smooth_frames: 15
+    min_visibility: 0.5
+
+ui:
+  threshold: 0.7          # below -> "Not sure"
+  set_seconds: 60
+  rep_target: 10
+
+data:
+  manifest: results/stage_1b_class_subset/split/manifest.csv
+  split: results/stage_1b_class_subset/split/split.json
+  fold: 2                 # reference clips come from this fold's VALIDATION set
+  skeletons_root: data/processed/skeletons_v2
+  videos_root: data/raw/videos

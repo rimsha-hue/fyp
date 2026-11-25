@@ -1,0 +1,32 @@
+# Data, caches and local outputs (never in git)
+data/
+workdir/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Model files: GitHub Release assets only (scripts/download_models.py)
+*.pt
+*.pth
+*.task
+
+# Arrays, labels, archives, media
+*.npz
+*.npy
+*.pkl
+*.zip
+*.mp4
+*.mov
+*.MOV
+*.avi
+
+# Images only where we generate them
+*.jpg
+*.jpeg
+*.png
+!reports/figures/*.png
+!research_record/stage_0_original/confusion_matrix.png

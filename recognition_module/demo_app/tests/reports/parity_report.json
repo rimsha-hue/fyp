@@ -1,0 +1,53 @@
+{
+  "pose_settings": {
+    "model": "pose_landmarker_heavy",
+    "model_sha256": "64437af838a65d18e5ba7a0d39b465540069bc8aae8308de3e318aad31fcbc7b",
+    "running_mode": "IMAGE",
+    "num_poses": 2,
+    "min_pose_detection_confidence": 0.5,
+    "min_pose_presence_confidence": 0.5,
+    "min_tracking_confidence": 0.5,
+    "mediapipe_demo": "0.10.35",
+    "mediapipe_training": "0.10.35"
+  },
+  "pose": {
+    "clip": "squat/squat_20",
+    "frames": 233,
+    "present": 233,
+    "max_abs_diff_image": 0.0,
+    "max_abs_diff_world_m": 0.0
+  },
+  "preprocess": {
+    "identical_to_build_clip": true,
+    "training_cache_checked": true
+  },
+  "model": {
+    "clip": "squat/squat_20",
+    "true": "squat",
+    "windows": 13,
+    "max_abs_logit_diff": 0.0,
+    "window_argmax_equal": true,
+    "clip_pred_eval": "squat",
+    "clip_pred_demo": "squat",
+    "device": "cuda:0"
+  },
+  "streaming": {
+    "native": {
+      "clips": 56,
+      "predictions": 579,
+      "agree_with_eval_window_pct": 97.1,
+      "live_correct_pct": 89.5,
+      "eval_window_correct_pct": 89.6,
+      "rule_not_moving_pct": 1.39
+    },
+    "13fps": {
+      "clips": 55,
+      "predictions": 534,
+      "agree_with_eval_window_pct": 95.7,
+      "live_correct_pct": 88.6,
+      "eval_window_correct_pct": 89.7,
+      "rule_not_moving_pct": 0.56
+    }
+  },
+  "streaming_note": "raw (unvoted) live predictions vs the eval window with the nearest end time (within 0.26 s); fold-2 validation clips; landmarks from skeletons_v2 JSON; reported, not asserted"
+}

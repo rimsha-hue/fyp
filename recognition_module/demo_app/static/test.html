@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recognition Test</title>
+  <link rel="stylesheet" href="/static/test.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><span class="logo-dot"></span>Coach Vision <span class="sub">recognition test</span></div>
+    <div id="model-badge" class="badge">loading model…</div>
+    <a href="/" class="link">coaching demo &rarr;</a>
+  </header>
+
+  <main id="main">
+    <!-- LEFT: video + skeleton + controls -->
+    <section id="left">
+      <div id="stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="stage-empty" class="stage-empty">Choose a source and press Start</div>
+        <div id="src-tag" class="tag">-</div>
+        <div id="live-dot" class="live-dot hidden">LIVE</div>
+      </div>
+
+      <div id="controls">
+        <div class="seg" id="source-toggle">
+          <button data-v="webcam" class="on">Webcam</button>
+          <button data-v="file">Video file</button>
+        </div>
+        <input type="file" id="file-input" accept="video/*" class="hidden">
+        <span id="file-name" class="file-name"></span>
+        <button id="start-btn" class="primary">Start</button>
+        <button id="stop-btn" class="ghost" disabled>Stop</button>
+        <span class="spacer"></span>
+        <label class="ctl file-only hidden">Speed
+          <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+        </label>
+        <label class="ctl file-only hidden"><input type="checkbox" id="loop"> Loop</label>
+        <label class="ctl"><input type="checkbox" id="show-skel" checked> Skeleton</label>
+      </div>
+      <div id="error" class="error"></div>
+    </section>
+
+    <!-- RIGHT: recognition panel -->
+    <aside id="right">
+      <div class="card" id="now-card">
+        <div class="row-between">
+          <span class="cap">Recognised exercise</span>
+          <span id="status" class="pill s-idle">idle</span>
+        </div>
+        <div id="label" class="label muted">-</div>
+        <div id="conf" class="conf"></div>
+        <div id="conf-bar" class="conf-bar"><span id="conf-fill"></span><span id="conf-thr" class="thr"></span></div>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <span class="cap">Top 3 <small>(mean of last <span id="vote-n">5</span> predictions)</small></span>
+          <label class="thr-ctl">threshold <b id="thr-val">0.70</b>
+            <input type="range" id="thr" min="0.3" max="0.95" step="0.05" value="0.7"></label>
+        </div>
+        <div id="top3" class="bars"></div>
+        <details id="all-wrap"><summary>All classes</summary><div id="all" class="bars small"></div></details>
+      </div>
+
+      <div class="card">
+        <span class="cap">Timeline <small>(one block per prediction, newest right)</small></span>
+        <div id="timeline"></div>
+        <div id="legend"></div>
+      </div>
+
+      <div class="card stats">
+        <div><span class="k">Camera / video</span><b id="st-cam">0</b> fps</div>
+        <div><span class="k">Pose (MediaPipe)</span><b id="st-pose">0</b> fps</div>
+        <div><span class="k">Frame latency</span><b id="st-lat">0</b> ms</div>
+        <div><span class="k">Model per prediction</span><b id="st-model">-</b> ms</div>
+        <div><span class="k">Motion</span><b id="st-motion">-</b> torso/s</div>
+        <div><span class="k">Device</span><b id="st-dev">-</b></div>
+      </div>
+
+      <div class="card" id="summary-card">
+        <div class="row-between"><span class="cap">Last run</span>
+          <button id="csv-btn" class="ghost small" disabled>Download log (CSV)</button></div>
+        <div id="summary" class="summary muted">Press Stop to see a summary.</div>
+      </div>
+      <div id="foot" class="foot"></div>
+    </aside>
+  </main>
+</div>
+<script src="/static/draw.js"></script>
+<script src="/static/test.js"></script>
+</body>
+</html>
