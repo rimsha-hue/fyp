@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "CoachVision exercise recognition module"
+abstract: >-
+  Exercise recognition from MediaPipe skeletons with EfficientGCN-B0 (10 classes), with a live inference API,
+  a comparison against CTR-GCN, ST-GCN, the original EfficientGCN setup and a frozen V-JEPA 2 video model,
+  and an out-of-domain evaluation on Fit3D. Code: MIT. Model weights (GitHub Release): CC BY-NC-SA 4.0.
+type: software
+authors:
+  - family-names: Mahmood
+    given-names: Rimsha
+    affiliation: "NUST SEECS"
+  - family-names: Haider
+    given-names: Ali
+    affiliation: "NUST SEECS"
+version: "recognition-v1.0"
+license: MIT
+repository-code: "https://github.com/rimsha-hue/fyp"
+keywords:
+  - exercise recognition
+  - skeleton-based action recognition
+  - EfficientGCN
+  - MediaPipe
