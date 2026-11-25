@@ -1,0 +1,9 @@
+{
+  "frame_margin": 0.15,
+  "min_torso_img": 0.04,
+  "min_torso_visibility": 0.3,
+  "bone_tolerance": 0.5,
+  "max_bone_outliers": 2,
+  "spike_dist": 0.6,
+  "min_frames_for_stats": 5
+}

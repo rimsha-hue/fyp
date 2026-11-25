@@ -1,0 +1,13 @@
+clip,disagreement_frames,judged,pose0_right,tracks_right,unclear,what_happens
+deadlift/new_deadlift_11_DJ1po9nIsP4_c1,78,12,0,12,0,"pose[0] is the standing man in the green shirt (bystander); tracks keeps the lifter (DIFF) or drops the frame (DROP)"
+deadlift/new_deadlift_11_DJ1po9nIsP4_c2,16,12,0,12,0,"same: pose[0] on the bystander (t=48 a mixed skeleton over man + lifter); tracks right"
+deadlift/new_deadlift_03_DYiUtpasnnK,238,12,12,0,0,"pose[0] is the lifter in all; tracks drops her (track breaks when she bends / walks in); seated man behind never chosen"
+deadlift/new_deadlift_05_DeuKUSHCAqt_c1,120,12,12,0,0,"only one person in frame; tracks loses her on fast lockouts"
+deadlift/new_deadlift_05_DeuKUSHCAqt_c2,7,7,6,0,1,"first 6 frames = previous camera angle (report cut 7.5 s; real cut 7.70 s); tracks drops them"
+deadlift/new_deadlift_05_DeuKUSHCAqt_c3,97,12,12,0,0,"only one person; tracks loses her"
+deadlift/new_deadlift_06_DerufzhIdXM,712,12,12,0,0,"pose[0] is the lifter in all; tracks drops half the clip (131 track pieces)"
+deadlift/new_deadlift_09_De6KHh1z_eN,0,0,0,0,0,no disagreement
+lateral_raise/new_lateral_raise_07_Dc0zgDWOteQ,0,0,0,0,0,no disagreement
+squat/new_squat_09_DXjiNsND0wu,0,0,0,0,0,no disagreement
+squat/new_squat_21_DXwlYkmzWl9,0,0,0,0,0,no disagreement (the second person comes after 7 s; cut)
+TOTAL,1268,79,54,24,1,"tracks right on 24/79 judged (30 %); weighted by disagreement frames ~94/1268 (7 %) -> rule (>= 80 %) not met -> pose[0] kept"

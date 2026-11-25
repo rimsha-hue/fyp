@@ -1,0 +1,457 @@
+[ 2026-10-11 22:49:02,904 ] Saving folder path: ./workdir/stage_0_reference_full/3001_EfficientGCN-B0_gym-xsub/2026-10-11 22-49-02
+[ 2026-10-11 22:49:02,904 ] 
+[ 2026-10-11 22:49:02,904 ] Starting preparing ...
+[ 2026-10-11 22:49:02,909 ] Saving model name: 3001_EfficientGCN-B0_gym-xsub
+[ 2026-10-11 22:49:05,005 ] GPU-0 used: 209.0MB
+[ 2026-10-11 22:49:05,010 ] Dataset: gym-xsub
+[ 2026-10-11 22:49:05,010 ] Batch size: train-8, eval-8
+[ 2026-10-11 22:49:05,010 ] Data shape (branch, channel, frame, joint, person): [3, 6, 150, 33, 1]
+[ 2026-10-11 22:49:05,010 ] Number of action classes: 22
+[ 2026-10-11 22:49:05,028 ] Model: EfficientGCN-B0 {'stem_channel': 64, 'block_args': [[48, 1, 0.5], [24, 1, 0.5], [64, 2, 1], [128, 2, 1]], 'fusion_stage': 2, 'act_type': 'swish', 'att_type': 'stja', 'layer_type': 'SG', 'drop_prob': 0.25, 'kernel_size': [5, 2], 'scale_args': [1.2, 1.35], 'expand_ratio': 0, 'reduct_ratio': 2, 'bias': True, 'edge': True}
+[ 2026-10-11 22:49:05,201 ] Model profile: 0.94G FLOPs and 0.28M Parameters
+[ 2026-10-11 22:49:07,189 ] Optimizer: SGD {'lr': 0.05, 'momentum': 0.9, 'nesterov': True, 'weight_decay': 0.0001}
+[ 2026-10-11 22:49:07,191 ] LR_Scheduler: cosine {'max_epoch': 70, 'warm_up': 10}
+[ 2026-10-11 22:49:07,191 ] Loss function: CrossEntropyLoss
+[ 2026-10-11 22:49:07,191 ] Successful!
+[ 2026-10-11 22:49:07,191 ] 
+[ 2026-10-11 22:49:07,191 ] Starting training ...
+[ 2026-10-11 22:49:28,972 ] Epoch: 1/70, Training accuracy: 48/504(9.52%), Training time: 21.78s
+[ 2026-10-11 22:49:28,972 ] 
+[ 2026-10-11 22:49:28,972 ] Saving model for epoch 1/70 ...
+[ 2026-10-11 22:49:29,024 ] Best top-1 accuracy: 0.00%, Total time: 00d-00h-00m-21s
+[ 2026-10-11 22:49:29,024 ] 
+[ 2026-10-11 22:49:48,874 ] Epoch: 2/70, Training accuracy: 94/504(18.65%), Training time: 19.85s
+[ 2026-10-11 22:49:48,876 ] 
+[ 2026-10-11 22:49:48,878 ] Saving model for epoch 2/70 ...
+[ 2026-10-11 22:49:48,961 ] Best top-1 accuracy: 0.00%, Total time: 00d-00h-00m-41s
+[ 2026-10-11 22:49:48,961 ] 
+[ 2026-10-11 22:50:07,903 ] Epoch: 3/70, Training accuracy: 152/504(30.16%), Training time: 18.94s
+[ 2026-10-11 22:50:07,904 ] 
+[ 2026-10-11 22:50:07,904 ] Saving model for epoch 3/70 ...
+[ 2026-10-11 22:50:07,958 ] Best top-1 accuracy: 0.00%, Total time: 00d-00h-01m-00s
+[ 2026-10-11 22:50:07,958 ] 
+[ 2026-10-11 22:50:27,424 ] Epoch: 4/70, Training accuracy: 171/504(33.93%), Training time: 19.47s
+[ 2026-10-11 22:50:27,424 ] 
+[ 2026-10-11 22:50:27,425 ] Saving model for epoch 4/70 ...
+[ 2026-10-11 22:50:27,473 ] Best top-1 accuracy: 0.00%, Total time: 00d-00h-01m-20s
+[ 2026-10-11 22:50:27,473 ] 
+[ 2026-10-11 22:50:45,999 ] Epoch: 5/70, Training accuracy: 201/504(39.88%), Training time: 18.53s
+[ 2026-10-11 22:50:45,999 ] 
+[ 2026-10-11 22:50:46,000 ] Evaluating for epoch 5/70 ...
+[ 2026-10-11 22:51:01,506 ] Top-1 accuracy: 49/124(39.52%), Top-5 accuracy: 106/124(85.48%), Mean loss:2.0355
+[ 2026-10-11 22:51:01,506 ] Evaluating time: 15.50s, Speed: 8.26 sequences/(second*GPU)
+[ 2026-10-11 22:51:01,506 ] 
+[ 2026-10-11 22:51:01,506 ] Saving model for epoch 5/70 ...
+[ 2026-10-11 22:51:01,567 ] Best top-1 accuracy: 39.52%, Total time: 00d-00h-01m-54s
+[ 2026-10-11 22:51:01,568 ] 
+[ 2026-10-11 22:51:19,797 ] Epoch: 6/70, Training accuracy: 236/504(46.83%), Training time: 18.23s
+[ 2026-10-11 22:51:19,797 ] 
+[ 2026-10-11 22:51:19,798 ] Saving model for epoch 6/70 ...
+[ 2026-10-11 22:51:19,844 ] Best top-1 accuracy: 39.52%, Total time: 00d-00h-02m-12s
+[ 2026-10-11 22:51:19,846 ] 
+[ 2026-10-11 22:51:37,800 ] Epoch: 7/70, Training accuracy: 259/504(51.39%), Training time: 17.95s
+[ 2026-10-11 22:51:37,800 ] 
+[ 2026-10-11 22:51:37,801 ] Saving model for epoch 7/70 ...
+[ 2026-10-11 22:51:37,853 ] Best top-1 accuracy: 39.52%, Total time: 00d-00h-02m-30s
+[ 2026-10-11 22:51:37,853 ] 
+[ 2026-10-11 22:51:55,583 ] Epoch: 8/70, Training accuracy: 278/504(55.16%), Training time: 17.73s
+[ 2026-10-11 22:51:55,583 ] 
+[ 2026-10-11 22:51:55,584 ] Saving model for epoch 8/70 ...
+[ 2026-10-11 22:51:55,641 ] Best top-1 accuracy: 39.52%, Total time: 00d-00h-02m-48s
+[ 2026-10-11 22:51:55,641 ] 
+[ 2026-10-11 22:52:13,598 ] Epoch: 9/70, Training accuracy: 298/504(59.13%), Training time: 17.95s
+[ 2026-10-11 22:52:13,598 ] 
+[ 2026-10-11 22:52:13,599 ] Saving model for epoch 9/70 ...
+[ 2026-10-11 22:52:13,649 ] Best top-1 accuracy: 39.52%, Total time: 00d-00h-03m-06s
+[ 2026-10-11 22:52:13,649 ] 
+[ 2026-10-11 22:52:31,587 ] Epoch: 10/70, Training accuracy: 322/504(63.89%), Training time: 17.94s
+[ 2026-10-11 22:52:31,587 ] 
+[ 2026-10-11 22:52:31,588 ] Evaluating for epoch 10/70 ...
+[ 2026-10-11 22:52:46,228 ] Top-1 accuracy: 59/124(47.58%), Top-5 accuracy: 114/124(91.94%), Mean loss:1.7618
+[ 2026-10-11 22:52:46,228 ] Evaluating time: 14.64s, Speed: 8.74 sequences/(second*GPU)
+[ 2026-10-11 22:52:46,228 ] 
+[ 2026-10-11 22:52:46,241 ] Saving model for epoch 10/70 ...
+[ 2026-10-11 22:52:46,304 ] Best top-1 accuracy: 47.58%, Total time: 00d-00h-03m-39s
+[ 2026-10-11 22:52:46,304 ] 
+[ 2026-10-11 22:53:04,096 ] Epoch: 11/70, Training accuracy: 340/504(67.46%), Training time: 17.79s
+[ 2026-10-11 22:53:04,096 ] 
+[ 2026-10-11 22:53:04,096 ] Saving model for epoch 11/70 ...
+[ 2026-10-11 22:53:04,138 ] Best top-1 accuracy: 47.58%, Total time: 00d-00h-03m-56s
+[ 2026-10-11 22:53:04,138 ] 
+[ 2026-10-11 22:53:21,826 ] Epoch: 12/70, Training accuracy: 350/504(69.44%), Training time: 17.69s
+[ 2026-10-11 22:53:21,826 ] 
+[ 2026-10-11 22:53:21,827 ] Saving model for epoch 12/70 ...
+[ 2026-10-11 22:53:21,873 ] Best top-1 accuracy: 47.58%, Total time: 00d-00h-04m-14s
+[ 2026-10-11 22:53:21,873 ] 
+[ 2026-10-11 22:53:39,557 ] Epoch: 13/70, Training accuracy: 363/504(72.02%), Training time: 17.68s
+[ 2026-10-11 22:53:39,557 ] 
+[ 2026-10-11 22:53:39,557 ] Saving model for epoch 13/70 ...
+[ 2026-10-11 22:53:39,606 ] Best top-1 accuracy: 47.58%, Total time: 00d-00h-04m-32s
+[ 2026-10-11 22:53:39,606 ] 
+[ 2026-10-11 22:53:57,626 ] Epoch: 14/70, Training accuracy: 362/504(71.83%), Training time: 18.02s
+[ 2026-10-11 22:53:57,626 ] 
+[ 2026-10-11 22:53:57,627 ] Saving model for epoch 14/70 ...
+[ 2026-10-11 22:53:57,669 ] Best top-1 accuracy: 47.58%, Total time: 00d-00h-04m-50s
+[ 2026-10-11 22:53:57,669 ] 
+[ 2026-10-11 22:54:15,803 ] Epoch: 15/70, Training accuracy: 385/504(76.39%), Training time: 18.13s
+[ 2026-10-11 22:54:15,803 ] 
+[ 2026-10-11 22:54:15,804 ] Evaluating for epoch 15/70 ...
+[ 2026-10-11 22:54:30,238 ] Top-1 accuracy: 90/124(72.58%), Top-5 accuracy: 118/124(95.16%), Mean loss:0.8640
+[ 2026-10-11 22:54:30,239 ] Evaluating time: 14.43s, Speed: 8.87 sequences/(second*GPU)
+[ 2026-10-11 22:54:30,239 ] 
+[ 2026-10-11 22:54:30,254 ] Saving model for epoch 15/70 ...
+[ 2026-10-11 22:54:30,312 ] Best top-1 accuracy: 72.58%, Total time: 00d-00h-05m-23s
+[ 2026-10-11 22:54:30,313 ] 
+[ 2026-10-11 22:54:47,994 ] Epoch: 16/70, Training accuracy: 398/504(78.97%), Training time: 17.68s
+[ 2026-10-11 22:54:47,995 ] 
+[ 2026-10-11 22:54:47,995 ] Saving model for epoch 16/70 ...
+[ 2026-10-11 22:54:48,044 ] Best top-1 accuracy: 72.58%, Total time: 00d-00h-05m-40s
+[ 2026-10-11 22:54:48,044 ] 
+[ 2026-10-11 22:55:05,914 ] Epoch: 17/70, Training accuracy: 404/504(80.16%), Training time: 17.87s
+[ 2026-10-11 22:55:05,914 ] 
+[ 2026-10-11 22:55:05,915 ] Saving model for epoch 17/70 ...
+[ 2026-10-11 22:55:05,959 ] Best top-1 accuracy: 72.58%, Total time: 00d-00h-05m-58s
+[ 2026-10-11 22:55:05,959 ] 
+[ 2026-10-11 22:55:23,908 ] Epoch: 18/70, Training accuracy: 417/504(82.74%), Training time: 17.95s
+[ 2026-10-11 22:55:23,908 ] 
+[ 2026-10-11 22:55:23,909 ] Saving model for epoch 18/70 ...
+[ 2026-10-11 22:55:23,954 ] Best top-1 accuracy: 72.58%, Total time: 00d-00h-06m-16s
+[ 2026-10-11 22:55:23,954 ] 
+[ 2026-10-11 22:55:41,704 ] Epoch: 19/70, Training accuracy: 417/504(82.74%), Training time: 17.75s
+[ 2026-10-11 22:55:41,704 ] 
+[ 2026-10-11 22:55:41,704 ] Saving model for epoch 19/70 ...
+[ 2026-10-11 22:55:41,747 ] Best top-1 accuracy: 72.58%, Total time: 00d-00h-06m-34s
+[ 2026-10-11 22:55:41,747 ] 
+[ 2026-10-11 22:55:59,743 ] Epoch: 20/70, Training accuracy: 431/504(85.52%), Training time: 17.99s
+[ 2026-10-11 22:55:59,743 ] 
+[ 2026-10-11 22:55:59,743 ] Evaluating for epoch 20/70 ...
+[ 2026-10-11 22:56:14,356 ] Top-1 accuracy: 96/124(77.42%), Top-5 accuracy: 123/124(99.19%), Mean loss:0.6852
+[ 2026-10-11 22:56:14,356 ] Evaluating time: 14.61s, Speed: 8.76 sequences/(second*GPU)
+[ 2026-10-11 22:56:14,356 ] 
+[ 2026-10-11 22:56:14,371 ] Saving model for epoch 20/70 ...
+[ 2026-10-11 22:56:14,446 ] Best top-1 accuracy: 77.42%, Total time: 00d-00h-07m-07s
+[ 2026-10-11 22:56:14,446 ] 
+[ 2026-10-11 22:56:32,397 ] Epoch: 21/70, Training accuracy: 416/504(82.54%), Training time: 17.95s
+[ 2026-10-11 22:56:32,397 ] 
+[ 2026-10-11 22:56:32,399 ] Saving model for epoch 21/70 ...
+[ 2026-10-11 22:56:32,439 ] Best top-1 accuracy: 77.42%, Total time: 00d-00h-07m-25s
+[ 2026-10-11 22:56:32,439 ] 
+[ 2026-10-11 22:56:50,274 ] Epoch: 22/70, Training accuracy: 423/504(83.93%), Training time: 17.83s
+[ 2026-10-11 22:56:50,275 ] 
+[ 2026-10-11 22:56:50,275 ] Saving model for epoch 22/70 ...
+[ 2026-10-11 22:56:50,323 ] Best top-1 accuracy: 77.42%, Total time: 00d-00h-07m-43s
+[ 2026-10-11 22:56:50,323 ] 
+[ 2026-10-11 22:57:08,336 ] Epoch: 23/70, Training accuracy: 436/504(86.51%), Training time: 18.01s
+[ 2026-10-11 22:57:08,336 ] 
+[ 2026-10-11 22:57:08,337 ] Saving model for epoch 23/70 ...
+[ 2026-10-11 22:57:08,387 ] Best top-1 accuracy: 77.42%, Total time: 00d-00h-08m-01s
+[ 2026-10-11 22:57:08,387 ] 
+[ 2026-10-11 22:57:26,286 ] Epoch: 24/70, Training accuracy: 461/504(91.47%), Training time: 17.90s
+[ 2026-10-11 22:57:26,286 ] 
+[ 2026-10-11 22:57:26,287 ] Saving model for epoch 24/70 ...
+[ 2026-10-11 22:57:26,333 ] Best top-1 accuracy: 77.42%, Total time: 00d-00h-08m-19s
+[ 2026-10-11 22:57:26,333 ] 
+[ 2026-10-11 22:57:44,092 ] Epoch: 25/70, Training accuracy: 446/504(88.49%), Training time: 17.76s
+[ 2026-10-11 22:57:44,092 ] 
+[ 2026-10-11 22:57:44,094 ] Evaluating for epoch 25/70 ...
+[ 2026-10-11 22:57:58,345 ] Top-1 accuracy: 104/124(83.87%), Top-5 accuracy: 121/124(97.58%), Mean loss:0.5868
+[ 2026-10-11 22:57:58,345 ] Evaluating time: 14.25s, Speed: 8.98 sequences/(second*GPU)
+[ 2026-10-11 22:57:58,345 ] 
+[ 2026-10-11 22:57:58,359 ] Saving model for epoch 25/70 ...
+[ 2026-10-11 22:57:58,453 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-08m-51s
+[ 2026-10-11 22:57:58,453 ] 
+[ 2026-10-11 22:58:16,243 ] Epoch: 26/70, Training accuracy: 461/504(91.47%), Training time: 17.79s
+[ 2026-10-11 22:58:16,243 ] 
+[ 2026-10-11 22:58:16,244 ] Saving model for epoch 26/70 ...
+[ 2026-10-11 22:58:16,290 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-09m-09s
+[ 2026-10-11 22:58:16,290 ] 
+[ 2026-10-11 22:58:34,057 ] Epoch: 27/70, Training accuracy: 461/504(91.47%), Training time: 17.77s
+[ 2026-10-11 22:58:34,057 ] 
+[ 2026-10-11 22:58:34,058 ] Saving model for epoch 27/70 ...
+[ 2026-10-11 22:58:34,116 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-09m-26s
+[ 2026-10-11 22:58:34,116 ] 
+[ 2026-10-11 22:58:52,366 ] Epoch: 28/70, Training accuracy: 463/504(91.87%), Training time: 18.25s
+[ 2026-10-11 22:58:52,366 ] 
+[ 2026-10-11 22:58:52,367 ] Saving model for epoch 28/70 ...
+[ 2026-10-11 22:58:52,408 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-09m-45s
+[ 2026-10-11 22:58:52,408 ] 
+[ 2026-10-11 22:59:10,443 ] Epoch: 29/70, Training accuracy: 473/504(93.85%), Training time: 18.03s
+[ 2026-10-11 22:59:10,443 ] 
+[ 2026-10-11 22:59:10,443 ] Saving model for epoch 29/70 ...
+[ 2026-10-11 22:59:10,491 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-10m-03s
+[ 2026-10-11 22:59:10,492 ] 
+[ 2026-10-11 22:59:28,445 ] Epoch: 30/70, Training accuracy: 474/504(94.05%), Training time: 17.95s
+[ 2026-10-11 22:59:28,445 ] 
+[ 2026-10-11 22:59:28,446 ] Evaluating for epoch 30/70 ...
+[ 2026-10-11 22:59:42,760 ] Top-1 accuracy: 97/124(78.23%), Top-5 accuracy: 120/124(96.77%), Mean loss:0.8133
+[ 2026-10-11 22:59:42,760 ] Evaluating time: 14.31s, Speed: 8.94 sequences/(second*GPU)
+[ 2026-10-11 22:59:42,760 ] 
+[ 2026-10-11 22:59:42,772 ] Saving model for epoch 30/70 ...
+[ 2026-10-11 22:59:42,821 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-10m-35s
+[ 2026-10-11 22:59:42,821 ] 
+[ 2026-10-11 23:00:00,661 ] Epoch: 31/70, Training accuracy: 479/504(95.04%), Training time: 17.84s
+[ 2026-10-11 23:00:00,661 ] 
+[ 2026-10-11 23:00:00,662 ] Saving model for epoch 31/70 ...
+[ 2026-10-11 23:00:00,722 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-10m-53s
+[ 2026-10-11 23:00:00,723 ] 
+[ 2026-10-11 23:00:18,709 ] Epoch: 32/70, Training accuracy: 472/504(93.65%), Training time: 17.99s
+[ 2026-10-11 23:00:18,710 ] 
+[ 2026-10-11 23:00:18,710 ] Saving model for epoch 32/70 ...
+[ 2026-10-11 23:00:18,757 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-11m-11s
+[ 2026-10-11 23:00:18,757 ] 
+[ 2026-10-11 23:00:36,603 ] Epoch: 33/70, Training accuracy: 470/504(93.25%), Training time: 17.85s
+[ 2026-10-11 23:00:36,603 ] 
+[ 2026-10-11 23:00:36,604 ] Saving model for epoch 33/70 ...
+[ 2026-10-11 23:00:36,652 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-11m-29s
+[ 2026-10-11 23:00:36,652 ] 
+[ 2026-10-11 23:00:54,677 ] Epoch: 34/70, Training accuracy: 476/504(94.44%), Training time: 18.02s
+[ 2026-10-11 23:00:54,678 ] 
+[ 2026-10-11 23:00:54,678 ] Saving model for epoch 34/70 ...
+[ 2026-10-11 23:00:54,720 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-11m-47s
+[ 2026-10-11 23:00:54,720 ] 
+[ 2026-10-11 23:01:13,045 ] Epoch: 35/70, Training accuracy: 477/504(94.64%), Training time: 18.32s
+[ 2026-10-11 23:01:13,045 ] 
+[ 2026-10-11 23:01:13,047 ] Evaluating for epoch 35/70 ...
+[ 2026-10-11 23:01:27,108 ] Top-1 accuracy: 102/124(82.26%), Top-5 accuracy: 121/124(97.58%), Mean loss:0.6047
+[ 2026-10-11 23:01:27,108 ] Evaluating time: 14.06s, Speed: 9.10 sequences/(second*GPU)
+[ 2026-10-11 23:01:27,108 ] 
+[ 2026-10-11 23:01:27,123 ] Saving model for epoch 35/70 ...
+[ 2026-10-11 23:01:27,170 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-12m-19s
+[ 2026-10-11 23:01:27,170 ] 
+[ 2026-10-11 23:01:45,030 ] Epoch: 36/70, Training accuracy: 479/504(95.04%), Training time: 17.86s
+[ 2026-10-11 23:01:45,030 ] 
+[ 2026-10-11 23:01:45,030 ] Saving model for epoch 36/70 ...
+[ 2026-10-11 23:01:45,076 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-12m-37s
+[ 2026-10-11 23:01:45,076 ] 
+[ 2026-10-11 23:02:02,781 ] Epoch: 37/70, Training accuracy: 494/504(98.02%), Training time: 17.70s
+[ 2026-10-11 23:02:02,781 ] 
+[ 2026-10-11 23:02:02,782 ] Saving model for epoch 37/70 ...
+[ 2026-10-11 23:02:02,829 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-12m-55s
+[ 2026-10-11 23:02:02,829 ] 
+[ 2026-10-11 23:02:20,699 ] Epoch: 38/70, Training accuracy: 493/504(97.82%), Training time: 17.87s
+[ 2026-10-11 23:02:20,699 ] 
+[ 2026-10-11 23:02:20,699 ] Saving model for epoch 38/70 ...
+[ 2026-10-11 23:02:20,746 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-13m-13s
+[ 2026-10-11 23:02:20,747 ] 
+[ 2026-10-11 23:02:38,549 ] Epoch: 39/70, Training accuracy: 488/504(96.83%), Training time: 17.80s
+[ 2026-10-11 23:02:38,549 ] 
+[ 2026-10-11 23:02:38,551 ] Saving model for epoch 39/70 ...
+[ 2026-10-11 23:02:38,598 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-13m-31s
+[ 2026-10-11 23:02:38,599 ] 
+[ 2026-10-11 23:02:56,639 ] Epoch: 40/70, Training accuracy: 487/504(96.63%), Training time: 18.04s
+[ 2026-10-11 23:02:56,641 ] 
+[ 2026-10-11 23:02:56,641 ] Evaluating for epoch 40/70 ...
+[ 2026-10-11 23:03:11,104 ] Top-1 accuracy: 103/124(83.06%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.6198
+[ 2026-10-11 23:03:11,104 ] Evaluating time: 14.46s, Speed: 8.85 sequences/(second*GPU)
+[ 2026-10-11 23:03:11,104 ] 
+[ 2026-10-11 23:03:11,119 ] Saving model for epoch 40/70 ...
+[ 2026-10-11 23:03:11,171 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-14m-03s
+[ 2026-10-11 23:03:11,172 ] 
+[ 2026-10-11 23:03:29,053 ] Epoch: 41/70, Training accuracy: 486/504(96.43%), Training time: 17.88s
+[ 2026-10-11 23:03:29,054 ] 
+[ 2026-10-11 23:03:29,054 ] Saving model for epoch 41/70 ...
+[ 2026-10-11 23:03:29,097 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-14m-21s
+[ 2026-10-11 23:03:29,098 ] 
+[ 2026-10-11 23:03:46,984 ] Epoch: 42/70, Training accuracy: 488/504(96.83%), Training time: 17.88s
+[ 2026-10-11 23:03:46,984 ] 
+[ 2026-10-11 23:03:46,984 ] Saving model for epoch 42/70 ...
+[ 2026-10-11 23:03:47,033 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-14m-39s
+[ 2026-10-11 23:03:47,033 ] 
+[ 2026-10-11 23:04:05,209 ] Epoch: 43/70, Training accuracy: 487/504(96.63%), Training time: 18.18s
+[ 2026-10-11 23:04:05,210 ] 
+[ 2026-10-11 23:04:05,210 ] Saving model for epoch 43/70 ...
+[ 2026-10-11 23:04:05,253 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-14m-58s
+[ 2026-10-11 23:04:05,255 ] 
+[ 2026-10-11 23:04:23,188 ] Epoch: 44/70, Training accuracy: 494/504(98.02%), Training time: 17.93s
+[ 2026-10-11 23:04:23,188 ] 
+[ 2026-10-11 23:04:23,189 ] Saving model for epoch 44/70 ...
+[ 2026-10-11 23:04:23,233 ] Best top-1 accuracy: 83.87%, Total time: 00d-00h-15m-16s
+[ 2026-10-11 23:04:23,234 ] 
+[ 2026-10-11 23:04:41,153 ] Epoch: 45/70, Training accuracy: 496/504(98.41%), Training time: 17.92s
+[ 2026-10-11 23:04:41,153 ] 
+[ 2026-10-11 23:04:41,154 ] Evaluating for epoch 45/70 ...
+[ 2026-10-11 23:04:55,268 ] Top-1 accuracy: 106/124(85.48%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.6026
+[ 2026-10-11 23:04:55,268 ] Evaluating time: 14.11s, Speed: 9.07 sequences/(second*GPU)
+[ 2026-10-11 23:04:55,268 ] 
+[ 2026-10-11 23:04:55,284 ] Saving model for epoch 45/70 ...
+[ 2026-10-11 23:04:55,370 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-15m-48s
+[ 2026-10-11 23:04:55,370 ] 
+[ 2026-10-11 23:05:13,158 ] Epoch: 46/70, Training accuracy: 500/504(99.21%), Training time: 17.79s
+[ 2026-10-11 23:05:13,160 ] 
+[ 2026-10-11 23:05:13,160 ] Saving model for epoch 46/70 ...
+[ 2026-10-11 23:05:13,205 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-16m-06s
+[ 2026-10-11 23:05:13,206 ] 
+[ 2026-10-11 23:05:31,133 ] Epoch: 47/70, Training accuracy: 495/504(98.21%), Training time: 17.93s
+[ 2026-10-11 23:05:31,133 ] 
+[ 2026-10-11 23:05:31,133 ] Saving model for epoch 47/70 ...
+[ 2026-10-11 23:05:31,176 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-16m-23s
+[ 2026-10-11 23:05:31,177 ] 
+[ 2026-10-11 23:05:49,158 ] Epoch: 48/70, Training accuracy: 499/504(99.01%), Training time: 17.98s
+[ 2026-10-11 23:05:49,159 ] 
+[ 2026-10-11 23:05:49,159 ] Saving model for epoch 48/70 ...
+[ 2026-10-11 23:05:49,206 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-16m-42s
+[ 2026-10-11 23:05:49,206 ] 
+[ 2026-10-11 23:06:07,136 ] Epoch: 49/70, Training accuracy: 494/504(98.02%), Training time: 17.93s
+[ 2026-10-11 23:06:07,137 ] 
+[ 2026-10-11 23:06:07,137 ] Saving model for epoch 49/70 ...
+[ 2026-10-11 23:06:07,183 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-16m-59s
+[ 2026-10-11 23:06:07,183 ] 
+[ 2026-10-11 23:06:25,095 ] Epoch: 50/70, Training accuracy: 499/504(99.01%), Training time: 17.91s
+[ 2026-10-11 23:06:25,096 ] 
+[ 2026-10-11 23:06:25,096 ] Evaluating for epoch 50/70 ...
+[ 2026-10-11 23:06:39,580 ] Top-1 accuracy: 103/124(83.06%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.5793
+[ 2026-10-11 23:06:39,580 ] Evaluating time: 14.48s, Speed: 8.84 sequences/(second*GPU)
+[ 2026-10-11 23:06:39,580 ] 
+[ 2026-10-11 23:06:39,594 ] Saving model for epoch 50/70 ...
+[ 2026-10-11 23:06:39,641 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-17m-32s
+[ 2026-10-11 23:06:39,642 ] 
+[ 2026-10-11 23:06:57,536 ] Epoch: 51/70, Training accuracy: 502/504(99.60%), Training time: 17.89s
+[ 2026-10-11 23:06:57,536 ] 
+[ 2026-10-11 23:06:57,537 ] Saving model for epoch 51/70 ...
+[ 2026-10-11 23:06:57,584 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-17m-50s
+[ 2026-10-11 23:06:57,584 ] 
+[ 2026-10-11 23:07:15,466 ] Epoch: 52/70, Training accuracy: 501/504(99.40%), Training time: 17.88s
+[ 2026-10-11 23:07:15,466 ] 
+[ 2026-10-11 23:07:15,467 ] Saving model for epoch 52/70 ...
+[ 2026-10-11 23:07:15,508 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-18m-08s
+[ 2026-10-11 23:07:15,508 ] 
+[ 2026-10-11 23:07:33,487 ] Epoch: 53/70, Training accuracy: 501/504(99.40%), Training time: 17.98s
+[ 2026-10-11 23:07:33,487 ] 
+[ 2026-10-11 23:07:33,488 ] Saving model for epoch 53/70 ...
+[ 2026-10-11 23:07:33,554 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-18m-26s
+[ 2026-10-11 23:07:33,554 ] 
+[ 2026-10-11 23:07:51,504 ] Epoch: 54/70, Training accuracy: 502/504(99.60%), Training time: 17.95s
+[ 2026-10-11 23:07:51,504 ] 
+[ 2026-10-11 23:07:51,505 ] Saving model for epoch 54/70 ...
+[ 2026-10-11 23:07:51,554 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-18m-44s
+[ 2026-10-11 23:07:51,555 ] 
+[ 2026-10-11 23:08:09,682 ] Epoch: 55/70, Training accuracy: 504/504(100.00%), Training time: 18.13s
+[ 2026-10-11 23:08:09,682 ] 
+[ 2026-10-11 23:08:09,683 ] Evaluating for epoch 55/70 ...
+[ 2026-10-11 23:08:24,211 ] Top-1 accuracy: 105/124(84.68%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.5313
+[ 2026-10-11 23:08:24,211 ] Evaluating time: 14.53s, Speed: 8.81 sequences/(second*GPU)
+[ 2026-10-11 23:08:24,211 ] 
+[ 2026-10-11 23:08:24,227 ] Saving model for epoch 55/70 ...
+[ 2026-10-11 23:08:24,311 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-19m-17s
+[ 2026-10-11 23:08:24,311 ] 
+[ 2026-10-11 23:08:42,754 ] Epoch: 56/70, Training accuracy: 501/504(99.40%), Training time: 18.44s
+[ 2026-10-11 23:08:42,754 ] 
+[ 2026-10-11 23:08:42,755 ] Saving model for epoch 56/70 ...
+[ 2026-10-11 23:08:42,829 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-19m-35s
+[ 2026-10-11 23:08:42,829 ] 
+[ 2026-10-11 23:09:00,714 ] Epoch: 57/70, Training accuracy: 503/504(99.80%), Training time: 17.88s
+[ 2026-10-11 23:09:00,714 ] 
+[ 2026-10-11 23:09:00,715 ] Saving model for epoch 57/70 ...
+[ 2026-10-11 23:09:00,781 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-19m-53s
+[ 2026-10-11 23:09:00,781 ] 
+[ 2026-10-11 23:09:18,913 ] Epoch: 58/70, Training accuracy: 499/504(99.01%), Training time: 18.13s
+[ 2026-10-11 23:09:18,913 ] 
+[ 2026-10-11 23:09:18,914 ] Saving model for epoch 58/70 ...
+[ 2026-10-11 23:09:18,960 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-20m-11s
+[ 2026-10-11 23:09:18,960 ] 
+[ 2026-10-11 23:09:37,061 ] Epoch: 59/70, Training accuracy: 503/504(99.80%), Training time: 18.10s
+[ 2026-10-11 23:09:37,061 ] 
+[ 2026-10-11 23:09:37,061 ] Saving model for epoch 59/70 ...
+[ 2026-10-11 23:09:37,107 ] Best top-1 accuracy: 85.48%, Total time: 00d-00h-20m-29s
+[ 2026-10-11 23:09:37,108 ] 
+[ 2026-10-11 23:09:55,054 ] Epoch: 60/70, Training accuracy: 500/504(99.21%), Training time: 17.95s
+[ 2026-10-11 23:09:55,055 ] 
+[ 2026-10-11 23:09:55,055 ] Evaluating for epoch 60/70 ...
+[ 2026-10-11 23:10:09,698 ] Top-1 accuracy: 108/124(87.10%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.4860
+[ 2026-10-11 23:10:09,698 ] Evaluating time: 14.64s, Speed: 8.74 sequences/(second*GPU)
+[ 2026-10-11 23:10:09,698 ] 
+[ 2026-10-11 23:10:09,711 ] Saving model for epoch 60/70 ...
+[ 2026-10-11 23:10:09,768 ] Best top-1 accuracy: 87.10%, Total time: 00d-00h-21m-02s
+[ 2026-10-11 23:10:09,769 ] 
+[ 2026-10-11 23:10:27,836 ] Epoch: 61/70, Training accuracy: 504/504(100.00%), Training time: 18.07s
+[ 2026-10-11 23:10:27,837 ] 
+[ 2026-10-11 23:10:27,837 ] Evaluating for epoch 61/70 ...
+[ 2026-10-11 23:10:42,117 ] Top-1 accuracy: 108/124(87.10%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.4994
+[ 2026-10-11 23:10:42,117 ] Evaluating time: 14.28s, Speed: 8.96 sequences/(second*GPU)
+[ 2026-10-11 23:10:42,117 ] 
+[ 2026-10-11 23:10:42,127 ] Saving model for epoch 61/70 ...
+[ 2026-10-11 23:10:42,176 ] Best top-1 accuracy: 87.10%, Total time: 00d-00h-21m-34s
+[ 2026-10-11 23:10:42,177 ] 
+[ 2026-10-11 23:11:00,206 ] Epoch: 62/70, Training accuracy: 503/504(99.80%), Training time: 18.03s
+[ 2026-10-11 23:11:00,207 ] 
+[ 2026-10-11 23:11:00,208 ] Evaluating for epoch 62/70 ...
+[ 2026-10-11 23:11:14,878 ] Top-1 accuracy: 109/124(87.90%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.4740
+[ 2026-10-11 23:11:14,879 ] Evaluating time: 14.67s, Speed: 8.73 sequences/(second*GPU)
+[ 2026-10-11 23:11:14,879 ] 
+[ 2026-10-11 23:11:14,892 ] Saving model for epoch 62/70 ...
+[ 2026-10-11 23:11:14,953 ] Best top-1 accuracy: 87.90%, Total time: 00d-00h-22m-07s
+[ 2026-10-11 23:11:14,953 ] 
+[ 2026-10-11 23:11:32,856 ] Epoch: 63/70, Training accuracy: 502/504(99.60%), Training time: 17.90s
+[ 2026-10-11 23:11:32,856 ] 
+[ 2026-10-11 23:11:32,856 ] Evaluating for epoch 63/70 ...
+[ 2026-10-11 23:11:47,448 ] Top-1 accuracy: 107/124(86.29%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.4856
+[ 2026-10-11 23:11:47,448 ] Evaluating time: 14.59s, Speed: 8.77 sequences/(second*GPU)
+[ 2026-10-11 23:11:47,448 ] 
+[ 2026-10-11 23:11:47,461 ] Saving model for epoch 63/70 ...
+[ 2026-10-11 23:11:47,507 ] Best top-1 accuracy: 87.90%, Total time: 00d-00h-22m-40s
+[ 2026-10-11 23:11:47,508 ] 
+[ 2026-10-11 23:12:05,258 ] Epoch: 64/70, Training accuracy: 501/504(99.40%), Training time: 17.75s
+[ 2026-10-11 23:12:05,258 ] 
+[ 2026-10-11 23:12:05,259 ] Evaluating for epoch 64/70 ...
+[ 2026-10-11 23:12:19,911 ] Top-1 accuracy: 109/124(87.90%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.5115
+[ 2026-10-11 23:12:19,911 ] Evaluating time: 14.65s, Speed: 8.74 sequences/(second*GPU)
+[ 2026-10-11 23:12:19,911 ] 
+[ 2026-10-11 23:12:19,924 ] Saving model for epoch 64/70 ...
+[ 2026-10-11 23:12:19,986 ] Best top-1 accuracy: 87.90%, Total time: 00d-00h-23m-12s
+[ 2026-10-11 23:12:19,987 ] 
+[ 2026-10-11 23:12:37,813 ] Epoch: 65/70, Training accuracy: 503/504(99.80%), Training time: 17.83s
+[ 2026-10-11 23:12:37,813 ] 
+[ 2026-10-11 23:12:37,814 ] Evaluating for epoch 65/70 ...
+[ 2026-10-11 23:12:52,474 ] Top-1 accuracy: 108/124(87.10%), Top-5 accuracy: 121/124(97.58%), Mean loss:0.4912
+[ 2026-10-11 23:12:52,474 ] Evaluating time: 14.66s, Speed: 8.73 sequences/(second*GPU)
+[ 2026-10-11 23:12:52,474 ] 
+[ 2026-10-11 23:12:52,487 ] Saving model for epoch 65/70 ...
+[ 2026-10-11 23:12:52,534 ] Best top-1 accuracy: 87.90%, Total time: 00d-00h-23m-45s
+[ 2026-10-11 23:12:52,535 ] 
+[ 2026-10-11 23:13:10,015 ] Epoch: 66/70, Training accuracy: 503/504(99.80%), Training time: 17.48s
+[ 2026-10-11 23:13:10,016 ] 
+[ 2026-10-11 23:13:10,016 ] Evaluating for epoch 66/70 ...
+[ 2026-10-11 23:13:24,302 ] Top-1 accuracy: 107/124(86.29%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.5003
+[ 2026-10-11 23:13:24,302 ] Evaluating time: 14.29s, Speed: 8.96 sequences/(second*GPU)
+[ 2026-10-11 23:13:24,303 ] 
+[ 2026-10-11 23:13:24,316 ] Saving model for epoch 66/70 ...
+[ 2026-10-11 23:13:24,373 ] Best top-1 accuracy: 87.90%, Total time: 00d-00h-24m-17s
+[ 2026-10-11 23:13:24,373 ] 
+[ 2026-10-11 23:13:42,035 ] Epoch: 67/70, Training accuracy: 503/504(99.80%), Training time: 17.66s
+[ 2026-10-11 23:13:42,035 ] 
+[ 2026-10-11 23:13:42,036 ] Evaluating for epoch 67/70 ...
+[ 2026-10-11 23:13:56,416 ] Top-1 accuracy: 110/124(88.71%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.4824
+[ 2026-10-11 23:13:56,416 ] Evaluating time: 14.38s, Speed: 8.90 sequences/(second*GPU)
+[ 2026-10-11 23:13:56,416 ] 
+[ 2026-10-11 23:13:56,434 ] Saving model for epoch 67/70 ...
+[ 2026-10-11 23:13:56,497 ] Best top-1 accuracy: 88.71%, Total time: 00d-00h-24m-49s
+[ 2026-10-11 23:13:56,497 ] 
+[ 2026-10-11 23:14:14,425 ] Epoch: 68/70, Training accuracy: 502/504(99.60%), Training time: 17.93s
+[ 2026-10-11 23:14:14,426 ] 
+[ 2026-10-11 23:14:14,426 ] Evaluating for epoch 68/70 ...
+[ 2026-10-11 23:14:28,617 ] Top-1 accuracy: 109/124(87.90%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.4639
+[ 2026-10-11 23:14:28,617 ] Evaluating time: 14.19s, Speed: 9.02 sequences/(second*GPU)
+[ 2026-10-11 23:14:28,617 ] 
+[ 2026-10-11 23:14:28,631 ] Saving model for epoch 68/70 ...
+[ 2026-10-11 23:14:28,680 ] Best top-1 accuracy: 88.71%, Total time: 00d-00h-25m-21s
+[ 2026-10-11 23:14:28,681 ] 
+[ 2026-10-11 23:14:46,187 ] Epoch: 69/70, Training accuracy: 500/504(99.21%), Training time: 17.50s
+[ 2026-10-11 23:14:46,187 ] 
+[ 2026-10-11 23:14:46,187 ] Evaluating for epoch 69/70 ...
+[ 2026-10-11 23:15:00,873 ] Top-1 accuracy: 109/124(87.90%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.4736
+[ 2026-10-11 23:15:00,873 ] Evaluating time: 14.68s, Speed: 8.72 sequences/(second*GPU)
+[ 2026-10-11 23:15:00,873 ] 
+[ 2026-10-11 23:15:00,887 ] Saving model for epoch 69/70 ...
+[ 2026-10-11 23:15:00,937 ] Best top-1 accuracy: 88.71%, Total time: 00d-00h-25m-53s
+[ 2026-10-11 23:15:00,937 ] 
+[ 2026-10-11 23:15:18,805 ] Epoch: 70/70, Training accuracy: 501/504(99.40%), Training time: 17.87s
+[ 2026-10-11 23:15:18,807 ] 
+[ 2026-10-11 23:15:18,807 ] Evaluating for epoch 70/70 ...
+[ 2026-10-11 23:15:33,218 ] Top-1 accuracy: 110/124(88.71%), Top-5 accuracy: 121/124(97.58%), Mean loss:0.5023
+[ 2026-10-11 23:15:33,218 ] Evaluating time: 14.41s, Speed: 8.88 sequences/(second*GPU)
+[ 2026-10-11 23:15:33,218 ] 
+[ 2026-10-11 23:15:33,229 ] Saving model for epoch 70/70 ...
+[ 2026-10-11 23:15:33,272 ] Best top-1 accuracy: 88.71%, Total time: 00d-00h-26m-26s
+[ 2026-10-11 23:15:33,273 ] 
+[ 2026-10-11 23:15:33,273 ] Finish training!
+[ 2026-10-11 23:15:33,273 ] 

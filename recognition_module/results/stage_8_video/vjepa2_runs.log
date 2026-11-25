@@ -1,0 +1,55 @@
+﻿2026-11-22T07:13:04 start features
+328 clips, 328 to do -> <repo>/workdir\research\s8_vjepa2_feats
+DONE {'model': 'facebook/vjepa2-vitl-fpc64-256', 'revision': 'b3c1679b7c34d3255ef3547f27c7b226aefab26f', 'fpc': 16, 'frame_step': 4, 'segments': 2, 'views': 3, 'resolution': 256, 'draws': 20, 'clips': 328, 'split': 'results\\stage_6_sgkf_split\\split_dev_sgkf_v3_no_instagram.json', 'peak_gpu_mem_gb': 1.92}
+2026-11-22T09:51:23 end features exit 0
+2026-11-22T09:51:23 start vjepa2 seed 0 fold 0
+epoch=1 lr=0.0002982 train_loss=2.54 train_acc=0.2129 sec=35.3
+epoch=20 lr=0 train_loss=0.1033 train_acc=0.9696 sec=42.9
+DONE vjepa2 s0 f0: 263 train / 65 val clips, 340 steps, val top1 (a) 1.0000, peak train mem 4.18 GB
+2026-11-22T10:06:11 end vjepa2 seed 0 fold 0 exit 0
+2026-11-22T10:06:11 start vjepa2 seed 0 fold 1
+epoch=1 lr=0.0002982 train_loss=2.544 train_acc=0.2346 sec=42.6
+epoch=20 lr=0 train_loss=0.06812 train_acc=0.9846 sec=43.6
+DONE vjepa2 s0 f1: 260 train / 68 val clips, 340 steps, val top1 (a) 0.9706, peak train mem 4.18 GB
+2026-11-22T10:21:05 end vjepa2 seed 0 fold 1 exit 0
+2026-11-22T10:21:05 start vjepa2 seed 0 fold 2
+epoch=1 lr=0.0002982 train_loss=2.671 train_acc=0.2595 sec=43.8
+epoch=20 lr=0 train_loss=0.09413 train_acc=0.9809 sec=44.1
+DONE vjepa2 s0 f2: 262 train / 66 val clips, 340 steps, val top1 (a) 0.9545, peak train mem 4.18 GB
+2026-11-22T10:36:08 end vjepa2 seed 0 fold 2 exit 0
+2026-11-22T10:36:08 start vjepa2 seed 0 fold 3
+epoch=1 lr=0.0002982 train_loss=2.832 train_acc=0.2415 sec=44.5
+epoch=20 lr=0 train_loss=0.05423 train_acc=0.9774 sec=43.9
+DONE vjepa2 s0 f3: 265 train / 63 val clips, 340 steps, val top1 (a) 0.9048, peak train mem 4.18 GB
+2026-11-22T10:51:24 end vjepa2 seed 0 fold 3 exit 0
+2026-11-22T10:51:24 start vjepa2 seed 0 fold 4
+epoch=1 lr=0.0002982 train_loss=2.61 train_acc=0.2405 sec=44.6
+epoch=20 lr=0 train_loss=0.03975 train_acc=0.9924 sec=43.8
+DONE vjepa2 s0 f4: 262 train / 66 val clips, 340 steps, val top1 (a) 0.9242, peak train mem 4.18 GB
+2026-11-22T11:06:32 end vjepa2 seed 0 fold 4 exit 0
+2026-11-22T11:06:32 start vjepa2 seed 1 fold 0
+epoch=1 lr=0.0002982 train_loss=3.117 train_acc=0.1521 sec=43.6
+epoch=20 lr=0 train_loss=0.07822 train_acc=0.9734 sec=44.1
+DONE vjepa2 s1 f0: 263 train / 65 val clips, 340 steps, val top1 (a) 1.0000, peak train mem 4.18 GB
+2026-11-22T11:21:48 end vjepa2 seed 1 fold 0 exit 0
+2026-11-22T11:21:48 start vjepa2 seed 1 fold 1
+epoch=1 lr=0.0002982 train_loss=2.507 train_acc=0.2731 sec=43.4
+epoch=20 lr=0 train_loss=0.08612 train_acc=0.9769 sec=73.1
+DONE vjepa2 s1 f1: 260 train / 68 val clips, 340 steps, val top1 (a) 0.9559, peak train mem 4.18 GB
+2026-11-22T11:43:41 end vjepa2 seed 1 fold 1 exit 0
+2026-11-22T11:43:41 start vjepa2 seed 1 fold 2
+epoch=1 lr=0.0002982 train_loss=2.249 train_acc=0.3206 sec=77.5
+epoch=20 lr=0 train_loss=0.08601 train_acc=0.9695 sec=45.8
+DONE vjepa2 s1 f2: 262 train / 66 val clips, 340 steps, val top1 (a) 0.9394, peak train mem 4.18 GB
+2026-11-22T12:00:08 end vjepa2 seed 1 fold 2 exit 0
+2026-11-22T12:00:08 start vjepa2 seed 1 fold 3
+epoch=1 lr=0.0002982 train_loss=2.563 train_acc=0.283 sec=46.6
+epoch=20 lr=0 train_loss=0.04372 train_acc=0.9849 sec=46.1
+DONE vjepa2 s1 f3: 265 train / 63 val clips, 340 steps, val top1 (a) 0.9048, peak train mem 4.18 GB
+2026-11-22T12:16:15 end vjepa2 seed 1 fold 3 exit 0
+2026-11-22T12:16:15 start vjepa2 seed 1 fold 4
+epoch=1 lr=0.0002982 train_loss=2.265 train_acc=0.2977 sec=47
+epoch=20 lr=0 train_loss=0.05931 train_acc=0.9847 sec=45.3
+DONE vjepa2 s1 f4: 262 train / 66 val clips, 340 steps, val top1 (a) 0.9091, peak train mem 4.18 GB
+2026-11-22T12:31:55 end vjepa2 seed 1 fold 4 exit 0
+ALL DONE vjepa2

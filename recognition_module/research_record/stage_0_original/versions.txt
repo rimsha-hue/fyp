@@ -1,0 +1,13 @@
+python 3.11.9 (<repo>/.venv\Scripts\python.exe)
+platform Windows-10-10.0.26200-SP0
+torch 2.6.0+cu124
+torch.version.cuda 12.4
+cudnn 90100
+gpu NVIDIA GeForce RTX 3080 Laptop GPU
+mediapipe 0.10.35
+numpy 2.4.6
+cv2 5.0.0
+sklearn 1.9.1
+yaml 6.0.3
+scipy 1.17.1
+nvidia-smi NVIDIA GeForce RTX 3080 Laptop GPU, 616.92, 16384 MiB

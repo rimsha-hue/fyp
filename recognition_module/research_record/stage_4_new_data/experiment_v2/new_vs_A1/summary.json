@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "A": "A1",
+    "B": "A1 + new v2"
+  },
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "git_hashes": [
+    "91a5f31",
+    "c93fcce"
+  ],
+  "metric": "last-epoch clip macro-F1, mean of seeds per fold",
+  "per_fold_diff": {
+    "0": 0.0051,
+    "1": 0.0781,
+    "2": 0.0531,
+    "3": -0.0595,
+    "4": 0.0254
+  },
+  "mean_diff": 0.0205,
+  "sd_diff": 0.0525,
+  "folds_better": 4,
+  "folds_worse": 1,
+  "verdict": "NOT WORSE (no clear gain)",
+  "mean_A": 0.883509982163233,
+  "sd_A": 0.07577351353078171,
+  "mean_B": 0.9039699146464413,
+  "sd_B": 0.037302038258315205,
+  "seed_sd_mean": 0.03625582396606298,
+  "errors_deadlift_to_tricep_dips": {
+    "A": 0,
+    "B": 4,
+    "clips": [
+      "deadlift/deadlift_16",
+      "deadlift/deadlift_18",
+      "deadlift/deadlift_6",
+      "deadlift/deadlift_9"
+    ]
+  },
+  "focus_fold": 1,
+  "focus_wrong_clips": {
+    "A_s0": [
+      "barbell biceps curl_58",
+      "barbell biceps curl_6",
+      "pull up_25",
+      "push-up_18",
+      "squat_17",
+      "squat_18",
+      "squat_19",
+      "tricep dips_3",
+      "tricep dips_4",
+      "tricep pushdown_32",
+      "tricep pushdown_33"
+    ],
+    "A_s1": [
+      "barbell biceps curl_58",
+      "push-up_18",
+      "squat_17",
+      "squat_18",
+      "squat_19",
+      "tricep dips_3",
+      "tricep pushdown_32",
+      "tricep pushdown_33"
+    ],
+    "B_s0": [
+      "barbell biceps curl_58",
+      "barbell biceps curl_6",
+      "pull up_25",
+      "push-up_18",
+      "squat_18",
+      "squat_19",
+      "tricep dips_3",
+      "tricep pushdown_32",
+      "tricep pushdown_33"
+    ],
+    "B_s1": [
+      "barbell biceps curl_58",
+      "push-up_18",
+      "squat_18",
+      "squat_19",
+      "tricep dips_3",
+      "tricep pushdown_32",
+      "tricep pushdown_33"
+    ]
+  }
+}

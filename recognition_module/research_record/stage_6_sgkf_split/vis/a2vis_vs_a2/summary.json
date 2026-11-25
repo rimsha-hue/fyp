@@ -1,0 +1,154 @@
+{
+  "arms": {
+    "A": "A2",
+    "B": "a2vis"
+  },
+  "shared_clips": 328,
+  "metric": "last-epoch clip predictions; macro-F1 over classes present in y_true",
+  "pooled_mean_of_seeds": {
+    "own/A2": 0.9157,
+    "own/a2vis": 0.9029,
+    "shared/A2": 0.9157,
+    "shared/a2vis": 0.9029
+  },
+  "pooled_per_seed": [
+    {
+      "scope": "own",
+      "arm": "A2",
+      "seed": 0,
+      "n": 328,
+      "macro_f1": 0.9224,
+      "macro_f1_ci95": [
+        0.8892100921696149,
+        0.950054855227681
+      ],
+      "top1": 0.9268
+    },
+    {
+      "scope": "own",
+      "arm": "A2",
+      "seed": 1,
+      "n": 328,
+      "macro_f1": 0.9091,
+      "macro_f1_ci95": [
+        0.8719768714125232,
+        0.9389460604643534
+      ],
+      "top1": 0.9116
+    },
+    {
+      "scope": "own",
+      "arm": "a2vis",
+      "seed": 0,
+      "n": 328,
+      "macro_f1": 0.9039,
+      "macro_f1_ci95": [
+        0.8639334654649196,
+        0.936680436111656
+      ],
+      "top1": 0.9146
+    },
+    {
+      "scope": "own",
+      "arm": "a2vis",
+      "seed": 1,
+      "n": 328,
+      "macro_f1": 0.902,
+      "macro_f1_ci95": [
+        0.8638417346611789,
+        0.932066410240676
+      ],
+      "top1": 0.9085
+    },
+    {
+      "scope": "shared",
+      "arm": "A2",
+      "seed": 0,
+      "n": 328,
+      "macro_f1": 0.9224,
+      "macro_f1_ci95": [
+        0.8892100921696149,
+        0.950054855227681
+      ],
+      "top1": 0.9268
+    },
+    {
+      "scope": "shared",
+      "arm": "A2",
+      "seed": 1,
+      "n": 328,
+      "macro_f1": 0.9091,
+      "macro_f1_ci95": [
+        0.8719768714125232,
+        0.9389460604643534
+      ],
+      "top1": 0.9116
+    },
+    {
+      "scope": "shared",
+      "arm": "a2vis",
+      "seed": 0,
+      "n": 328,
+      "macro_f1": 0.9039,
+      "macro_f1_ci95": [
+        0.8639334654649196,
+        0.936680436111656
+      ],
+      "top1": 0.9146
+    },
+    {
+      "scope": "shared",
+      "arm": "a2vis",
+      "seed": 1,
+      "n": 328,
+      "macro_f1": 0.902,
+      "macro_f1_ci95": [
+        0.8638417346611789,
+        0.932066410240676
+      ],
+      "top1": 0.9085
+    }
+  ],
+  "shared_diff": -0.0128,
+  "shared_diff_ci95": [
+    -0.03870614441390087,
+    0.009875154997936147
+  ],
+  "fold_mean_sd": {
+    "own/A2": [
+      0.9111,
+      0.0344
+    ],
+    "own/a2vis": [
+      0.8994,
+      0.0537
+    ],
+    "shared/A2": [
+      0.9111,
+      0.0344
+    ],
+    "shared/a2vis": [
+      0.8994,
+      0.0537
+    ]
+  },
+  "gap_window": {
+    "A2": {
+      "train_acc_window": 0.9994,
+      "window_top1": 0.8702,
+      "gap_window": 0.1292
+    },
+    "a2vis": {
+      "train_acc_window": 0.9994,
+      "window_top1": 0.8398,
+      "gap_window": 0.1596
+    }
+  },
+  "rule": {
+    "mean_ok": false,
+    "class_ok": false,
+    "worst_class": "tricep_dips",
+    "worst_diff": -0.0797,
+    "decision": "keep A2"
+  }
+}

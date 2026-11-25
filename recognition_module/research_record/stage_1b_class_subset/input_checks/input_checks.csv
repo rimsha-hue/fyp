@@ -1,0 +1,360 @@
+name,class,subject_id,set,camera_view_hint,frames,no_pose_pct,hips_offscreen_pct,face_vis,lr_front,unusable_input,view_front_back
+barbell_biceps_curl/barbell biceps curl_1,barbell_biceps_curl,A001,dev,front_or_back,114,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_10,barbell_biceps_curl,A001,dev,front_or_back,94,0.0,0.0,0.995,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_11,barbell_biceps_curl,A006,dev,side,75,0.0,0.0,1.0,0.48,False,side
+barbell_biceps_curl/barbell biceps curl_12,barbell_biceps_curl,A001,dev,front_or_back,123,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_13,barbell_biceps_curl,A002,dev,side,122,0.0,0.0,0.997,1.0,False,side
+barbell_biceps_curl/barbell biceps curl_14,barbell_biceps_curl,A007,dev,front_or_back,69,0.0,0.0,0.997,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_15,barbell_biceps_curl,A007,dev,front_or_back,65,0.0,0.0,0.998,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_16,barbell_biceps_curl,A007,dev,front_or_back,63,0.0,0.0,0.998,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_17,barbell_biceps_curl,A007,dev,front_or_back,61,0.0,0.0,0.998,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_18,barbell_biceps_curl,A008,test,side,67,0.0,0.0,0.999,1.0,False,side
+barbell_biceps_curl/barbell biceps curl_19,barbell_biceps_curl,A008,test,side,60,0.0,0.0,0.999,1.0,False,side
+barbell_biceps_curl/barbell biceps curl_2,barbell_biceps_curl,A002,dev,front_or_back,77,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_21,barbell_biceps_curl,A008,test,oblique,58,34.5,0.0,0.925,0.579,False,oblique
+barbell_biceps_curl/barbell biceps curl_22,barbell_biceps_curl,A008,test,side,58,53.4,0.0,0.747,0.852,False,side
+barbell_biceps_curl/barbell biceps curl_23,barbell_biceps_curl,A007,dev,front_or_back,70,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_24,barbell_biceps_curl,A007,dev,front_or_back,84,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_25,barbell_biceps_curl,A007,dev,front_or_back,78,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_26,barbell_biceps_curl,A007,dev,front_or_back,80,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_27,barbell_biceps_curl,A008,test,side,55,49.1,3.6,0.948,0.536,False,side
+barbell_biceps_curl/barbell biceps curl_28,barbell_biceps_curl,A008,test,oblique,61,52.5,0.0,0.96,0.655,False,oblique
+barbell_biceps_curl/barbell biceps curl_29,barbell_biceps_curl,A008,test,side,58,58.6,4.2,0.692,0.583,False,side
+barbell_biceps_curl/barbell biceps curl_3,barbell_biceps_curl,A002,dev,front_or_back,73,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_30,barbell_biceps_curl,A007,dev,front_or_back,49,0.0,0.0,0.999,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_31,barbell_biceps_curl,A007,dev,front_or_back,65,0.0,0.0,0.998,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_32,barbell_biceps_curl,A007,dev,front_or_back,65,0.0,0.0,0.998,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_33,barbell_biceps_curl,A007,dev,front_or_back,62,0.0,0.0,0.998,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_34,barbell_biceps_curl,A007,dev,front_or_back,63,0.0,0.0,0.998,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_35,barbell_biceps_curl,A007,dev,front_or_back,58,0.0,0.0,0.999,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_36,barbell_biceps_curl,A007,dev,front_or_back,50,0.0,0.0,0.999,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_37,barbell_biceps_curl,A007,dev,front_or_back,59,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_38,barbell_biceps_curl,A007,dev,front_or_back,59,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_39,barbell_biceps_curl,A007,dev,front_or_back,54,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_4,barbell_biceps_curl,A003,dev,oblique,53,0.0,0.0,0.999,1.0,False,oblique
+barbell_biceps_curl/barbell biceps curl_40,barbell_biceps_curl,A002,dev,oblique,201,0.0,0.0,0.999,1.0,False,oblique
+barbell_biceps_curl/barbell biceps curl_41,barbell_biceps_curl,A009,dev,front_or_back,201,59.7,87.7,0.919,0.852,True,front
+barbell_biceps_curl/barbell biceps curl_42,barbell_biceps_curl,A010,dev,front_or_back,141,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_43,barbell_biceps_curl,A011,dev,front_or_back,132,0.0,0.0,0.999,0.985,False,front
+barbell_biceps_curl/barbell biceps curl_44,barbell_biceps_curl,A010,dev,front_or_back,229,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_45,barbell_biceps_curl,A012,dev,front_or_back,421,0.0,0.0,0.999,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_46,barbell_biceps_curl,A013,dev,front_or_back,94,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_47,barbell_biceps_curl,A014,test,front_or_back,120,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_48,barbell_biceps_curl,A013,dev,front_or_back,70,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_49,barbell_biceps_curl,A015,dev,side,90,0.0,0.0,0.991,1.0,False,side
+barbell_biceps_curl/barbell biceps curl_5,barbell_biceps_curl,A004,dev,front_or_back,82,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_50,barbell_biceps_curl,A015,dev,side,150,0.0,0.0,0.998,0.473,False,side
+barbell_biceps_curl/barbell biceps curl_51,barbell_biceps_curl,A016,dev,front_or_back,282,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_52,barbell_biceps_curl,A017,dev,front_or_back,372,5.1,0.6,0.997,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_53,barbell_biceps_curl,A018,test,oblique,176,10.2,0.0,0.89,0.829,False,oblique
+barbell_biceps_curl/barbell biceps curl_54,barbell_biceps_curl,A016,dev,front_or_back,132,9.1,0.0,0.988,0.958,False,front
+barbell_biceps_curl/barbell biceps curl_55,barbell_biceps_curl,A019,dev,front_or_back,147,0.0,0.0,0.999,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_56,barbell_biceps_curl,A018,test,oblique,213,11.7,5.9,0.998,0.665,False,oblique
+barbell_biceps_curl/barbell biceps curl_57,barbell_biceps_curl,A016,dev,front_or_back,234,6.4,0.0,1.0,0.123,False,back
+barbell_biceps_curl/barbell biceps curl_58,barbell_biceps_curl,A020,dev,oblique,162,46.9,100.0,0.981,0.0,True,oblique
+barbell_biceps_curl/barbell biceps curl_59,barbell_biceps_curl,A021,test,front_or_back,194,18.0,34.0,0.811,0.34,False,uncertain
+barbell_biceps_curl/barbell biceps curl_6,barbell_biceps_curl,A005,dev,oblique,123,0.0,0.0,0.996,0.0,False,oblique
+barbell_biceps_curl/barbell biceps curl_60,barbell_biceps_curl,A016,dev,front_or_back,246,23.6,0.0,0.992,0.367,False,uncertain
+barbell_biceps_curl/barbell biceps curl_61,barbell_biceps_curl,A006,dev,side,70,0.0,0.0,1.0,0.714,False,side
+barbell_biceps_curl/barbell biceps curl_62,barbell_biceps_curl,A006,dev,side,98,0.0,0.0,0.999,0.724,False,side
+barbell_biceps_curl/barbell biceps curl_7,barbell_biceps_curl,A001,dev,front_or_back,138,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_8,barbell_biceps_curl,A001,dev,front_or_back,98,0.0,0.0,1.0,1.0,False,front
+barbell_biceps_curl/barbell biceps curl_9,barbell_biceps_curl,A006,dev,side,72,0.0,0.0,0.999,0.819,False,side
+chest_fly_machine/chest fly machine_1,chest_fly_machine,A060,dev,front_or_back,150,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_10,chest_fly_machine,A067,dev,front_or_back,102,1.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_11,chest_fly_machine,A067,dev,front_or_back,108,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_12,chest_fly_machine,A067,dev,front_or_back,106,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_13,chest_fly_machine,A067,dev,front_or_back,93,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_14,chest_fly_machine,A068,test,oblique,110,2.7,0.0,0.998,0.981,False,oblique
+chest_fly_machine/chest fly machine_15,chest_fly_machine,A068,test,oblique,148,14.9,77.8,0.997,0.992,False,oblique
+chest_fly_machine/chest fly machine_16,chest_fly_machine,A068,test,front_or_back,80,1.2,82.3,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_17,chest_fly_machine,A068,test,oblique,131,1.5,82.9,1.0,0.984,False,oblique
+chest_fly_machine/chest fly machine_18,chest_fly_machine,A068,test,oblique,132,2.3,73.6,1.0,0.992,False,oblique
+chest_fly_machine/chest fly machine_19,chest_fly_machine,A064,dev,front_or_back,312,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_2,chest_fly_machine,A061,test,oblique,104,0.0,0.0,1.0,1.0,False,oblique
+chest_fly_machine/chest fly machine_20,chest_fly_machine,A064,dev,front_or_back,204,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_21,chest_fly_machine,A064,dev,front_or_back,215,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_22,chest_fly_machine,A069,dev,front_or_back,453,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_23,chest_fly_machine,A070,dev,front_or_back,420,0.2,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_24,chest_fly_machine,A071,dev,side,180,0.0,0.0,1.0,1.0,False,side
+chest_fly_machine/chest fly machine_25,chest_fly_machine,A072,dev,oblique,255,6.3,0.0,1.0,0.946,False,oblique
+chest_fly_machine/chest fly machine_26,chest_fly_machine,A073,dev,oblique,756,0.1,0.0,1.0,1.0,False,oblique
+chest_fly_machine/chest fly machine_27,chest_fly_machine,A074,dev,oblique,90,0.0,0.0,1.0,1.0,False,oblique
+chest_fly_machine/chest fly machine_28,chest_fly_machine,A074,dev,front_or_back,78,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_3,chest_fly_machine,A062,dev,front_or_back,80,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_4,chest_fly_machine,A063,dev,oblique,135,0.0,0.0,1.0,0.985,False,oblique
+chest_fly_machine/chest fly machine_5,chest_fly_machine,A064,dev,oblique,97,0.0,0.0,1.0,1.0,False,oblique
+chest_fly_machine/chest fly machine_6,chest_fly_machine,A065,dev,front_or_back,129,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_7,chest_fly_machine,A066,dev,front_or_back,97,0.0,0.0,1.0,1.0,False,front
+chest_fly_machine/chest fly machine_8,chest_fly_machine,A067,dev,front_or_back,153,1.3,0.0,1.0,0.993,False,front
+chest_fly_machine/chest fly machine_9,chest_fly_machine,A067,dev,front_or_back,153,0.0,0.0,1.0,1.0,False,front
+deadlift/deadlift_1,deadlift,A075,dev,front_or_back,150,0.0,0.0,1.0,1.0,False,front
+deadlift/deadlift_10,deadlift,A079,dev,front_or_back,150,0.0,0.0,1.0,1.0,False,front
+deadlift/deadlift_11,deadlift,A079,dev,front_or_back,121,0.0,0.0,1.0,1.0,False,front
+deadlift/deadlift_12,deadlift,A080,dev,side,94,0.0,0.0,0.999,0.266,False,side
+deadlift/deadlift_13,deadlift,A079,dev,front_or_back,263,0.0,0.0,0.999,0.939,False,front
+deadlift/deadlift_14,deadlift,A079,dev,front_or_back,150,0.0,0.0,1.0,1.0,False,front
+deadlift/deadlift_15,deadlift,A079,dev,front_or_back,68,0.0,0.0,1.0,0.941,False,front
+deadlift/deadlift_16,deadlift,A079,dev,front_or_back,109,0.0,0.0,1.0,1.0,False,front
+deadlift/deadlift_17,deadlift,A079,dev,front_or_back,147,0.0,0.0,1.0,1.0,False,front
+deadlift/deadlift_18,deadlift,A079,dev,front_or_back,105,0.0,0.0,1.0,1.0,False,front
+deadlift/deadlift_19,deadlift,A079,dev,front_or_back,62,0.0,0.0,1.0,1.0,False,front
+deadlift/deadlift_2,deadlift,A075,dev,front_or_back,150,0.0,0.0,1.0,1.0,False,front
+deadlift/deadlift_20,deadlift,A079,dev,front_or_back,59,0.0,0.0,0.999,0.814,False,front
+deadlift/deadlift_21,deadlift,A079,dev,front_or_back,195,0.0,0.0,0.999,0.892,False,front
+deadlift/deadlift_22,deadlift,A080,dev,side,70,0.0,0.0,0.999,0.414,False,side
+deadlift/deadlift_23,deadlift,A079,dev,front_or_back,72,1.4,0.0,1.0,1.0,False,front
+deadlift/deadlift_24,deadlift,A079,dev,front_or_back,103,1.9,0.0,1.0,0.931,False,front
+deadlift/deadlift_25,deadlift,A081,test,oblique,938,1.4,0.0,1.0,0.999,False,oblique
+deadlift/deadlift_26,deadlift,A082,dev,side,180,14.4,0.0,1.0,0.305,False,side
+deadlift/deadlift_27,deadlift,A083,dev,oblique,165,0.0,0.0,1.0,1.0,False,oblique
+deadlift/deadlift_28,deadlift,A084,dev,front_or_back,192,3.1,0.0,1.0,0.973,False,front
+deadlift/deadlift_29,deadlift,A085,dev,side,103,0.0,0.0,0.999,0.0,False,side
+deadlift/deadlift_3,deadlift,A076,test,side,150,0.0,0.0,0.998,0.0,False,side
+deadlift/deadlift_30,deadlift,A083,dev,oblique,185,0.0,0.0,1.0,1.0,False,oblique
+deadlift/deadlift_31,deadlift,A082,dev,side,144,6.9,0.0,1.0,0.306,False,side
+deadlift/deadlift_32,deadlift,A086,test,oblique,105,2.9,0.0,1.0,0.961,False,oblique
+deadlift/deadlift_4,deadlift,A076,test,side,150,0.0,0.0,0.998,0.0,False,side
+deadlift/deadlift_5,deadlift,A076,test,side,150,0.0,0.0,0.998,0.013,False,side
+deadlift/deadlift_6,deadlift,A077,dev,oblique,150,0.0,0.0,1.0,0.0,False,oblique
+deadlift/deadlift_7,deadlift,A078,dev,side,150,0.0,0.0,1.0,0.64,False,side
+deadlift/deadlift_8,deadlift,A078,dev,side,150,0.0,0.0,1.0,0.647,False,side
+deadlift/deadlift_9,deadlift,A077,dev,oblique,147,0.7,0.0,1.0,0.0,False,oblique
+lateral_raise/lateral raise_1,lateral_raise,A094,dev,front_or_back,421,0.5,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_10,lateral_raise,A130,test,front_or_back,149,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_11,lateral_raise,A130,test,front_or_back,278,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_12,lateral_raise,A130,test,oblique,98,0.0,0.0,0.998,1.0,False,oblique
+lateral_raise/lateral raise_13,lateral_raise,A132,dev,front_or_back,110,0.0,0.0,0.997,0.064,False,back
+lateral_raise/lateral raise_14,lateral_raise,A132,dev,front_or_back,188,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_15,lateral_raise,A132,dev,front_or_back,89,0.0,21.3,0.992,0.236,False,back
+lateral_raise/lateral raise_16,lateral_raise,A006,dev,side,120,0.0,0.0,0.998,0.758,False,side
+lateral_raise/lateral raise_17,lateral_raise,A132,dev,front_or_back,171,0.0,9.9,1.0,1.0,False,front
+lateral_raise/lateral raise_18,lateral_raise,A133,dev,front_or_back,81,0.0,0.0,1.0,0.0,False,back
+lateral_raise/lateral raise_19,lateral_raise,A132,dev,front_or_back,120,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_2,lateral_raise,A094,dev,oblique,395,0.0,0.0,1.0,1.0,False,oblique
+lateral_raise/lateral raise_20,lateral_raise,A132,dev,front_or_back,99,0.0,0.0,0.994,0.061,False,back
+lateral_raise/lateral raise_21,lateral_raise,A133,dev,front_or_back,77,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_22,lateral_raise,A133,dev,front_or_back,86,0.0,0.0,0.989,0.0,False,back
+lateral_raise/lateral raise_23,lateral_raise,A132,dev,front_or_back,87,0.0,0.0,0.999,0.0,False,back
+lateral_raise/lateral raise_24,lateral_raise,A133,dev,front_or_back,175,0.0,0.0,0.999,1.0,False,front
+lateral_raise/lateral raise_25,lateral_raise,A133,dev,oblique,166,0.0,0.0,1.0,0.0,False,oblique
+lateral_raise/lateral raise_26,lateral_raise,A132,dev,front_or_back,245,0.0,0.0,1.0,0.053,False,back
+lateral_raise/lateral raise_27,lateral_raise,A133,dev,front_or_back,180,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_28,lateral_raise,A133,dev,front_or_back,271,0.0,0.0,1.0,0.0,False,back
+lateral_raise/lateral raise_29,lateral_raise,A134,test,front_or_back,188,1.1,0.0,1.0,0.978,False,front
+lateral_raise/lateral raise_3,lateral_raise,A094,dev,oblique,432,0.0,0.0,1.0,0.931,False,oblique
+lateral_raise/lateral raise_30,lateral_raise,A133,dev,front_or_back,216,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_31,lateral_raise,A135,dev,front_or_back,294,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_32,lateral_raise,A135,dev,front_or_back,294,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_33,lateral_raise,A135,dev,front_or_back,372,0.0,63.4,1.0,1.0,False,front
+lateral_raise/lateral raise_34,lateral_raise,A135,dev,front_or_back,261,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_35,lateral_raise,A135,dev,front_or_back,275,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_36,lateral_raise,A135,dev,front_or_back,212,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_37,lateral_raise,A135,dev,front_or_back,333,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_4,lateral_raise,A094,dev,front_or_back,458,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_5,lateral_raise,A094,dev,oblique,585,0.7,0.0,0.999,1.0,False,oblique
+lateral_raise/lateral raise_6,lateral_raise,A094,dev,front_or_back,550,1.5,0.0,1.0,0.976,False,front
+lateral_raise/lateral raise_7,lateral_raise,A132,dev,front_or_back,60,0.0,6.7,1.0,1.0,False,front
+lateral_raise/lateral raise_8,lateral_raise,A132,dev,front_or_back,58,0.0,0.0,1.0,1.0,False,front
+lateral_raise/lateral raise_9,lateral_raise,A130,test,oblique,166,0.0,3.0,0.997,1.0,False,oblique
+leg_raises/leg raises_1,leg_raises,A145,dev,front_or_back,410,0.0,0.0,1.0,1.0,False,front
+leg_raises/leg raises_10,leg_raises,A148,dev,oblique,187,2.1,0.0,1.0,1.0,False,oblique
+leg_raises/leg raises_11,leg_raises,A148,dev,side,248,0.0,0.0,0.998,1.0,False,side
+leg_raises/leg raises_12,leg_raises,A148,dev,oblique,190,0.0,0.0,1.0,1.0,False,oblique
+leg_raises/leg raises_14,leg_raises,A149,dev,oblique,295,0.0,0.0,1.0,1.0,False,oblique
+leg_raises/leg raises_15,leg_raises,A148,dev,oblique,150,0.0,0.0,0.997,1.0,False,oblique
+leg_raises/leg raises_16,leg_raises,A150,dev,front_or_back,219,0.0,0.0,0.999,0.918,False,front
+leg_raises/leg raises_17,leg_raises,A151,test,oblique,325,0.0,0.0,1.0,1.0,False,oblique
+leg_raises/leg raises_18,leg_raises,A152,test,oblique,144,0.0,0.0,0.999,0.986,False,oblique
+leg_raises/leg raises_19,leg_raises,A152,test,front_or_back,212,36.3,20.7,0.997,0.8,False,front
+leg_raises/leg raises_2,leg_raises,A145,dev,oblique,444,0.0,0.0,1.0,1.0,False,oblique
+leg_raises/leg raises_20,leg_raises,A153,dev,oblique,67,17.9,0.0,1.0,0.818,False,oblique
+leg_raises/leg raises_21,leg_raises,A153,dev,front_or_back,60,6.7,0.0,1.0,0.946,False,front
+leg_raises/leg raises_3,leg_raises,A146,dev,front_or_back,361,0.0,0.0,1.0,1.0,False,front
+leg_raises/leg raises_4,leg_raises,A146,dev,front_or_back,225,0.0,0.0,1.0,1.0,False,front
+leg_raises/leg raises_5,leg_raises,A145,dev,oblique,474,0.0,0.0,1.0,1.0,False,oblique
+leg_raises/leg raises_6,leg_raises,A145,dev,front_or_back,351,0.0,0.0,1.0,1.0,False,front
+leg_raises/leg raises_7,leg_raises,A147,test,front_or_back,354,0.0,0.0,0.924,1.0,False,front
+leg_raises/leg raises_8,leg_raises,A148,dev,side,340,0.0,0.0,0.998,1.0,False,side
+leg_raises/leg raises_9,leg_raises,A148,dev,oblique,211,0.0,0.0,0.999,1.0,False,oblique
+pull_up/pull up_1,pull_up,A159,dev,front_or_back,526,0.0,0.0,0.998,0.96,False,front
+pull_up/pull up_10,pull_up,A163,test,front_or_back,243,0.0,0.0,1.0,1.0,False,front
+pull_up/pull up_11,pull_up,A163,test,front_or_back,220,0.0,0.0,1.0,1.0,False,front
+pull_up/pull up_12,pull_up,A163,test,front_or_back,195,0.5,3.6,1.0,1.0,False,front
+pull_up/pull up_13,pull_up,A163,test,front_or_back,402,0.0,0.0,0.999,0.0,False,back
+pull_up/pull up_14,pull_up,A164,dev,front_or_back,202,0.0,0.0,1.0,1.0,False,front
+pull_up/pull up_15,pull_up,A164,dev,front_or_back,165,10.3,26.4,1.0,0.973,False,front
+pull_up/pull up_16,pull_up,A165,dev,oblique,58,24.1,13.6,0.999,0.295,False,oblique
+pull_up/pull up_17,pull_up,A166,test,front_or_back,75,20.0,61.7,0.999,0.983,False,front
+pull_up/pull up_18,pull_up,A164,dev,front_or_back,86,1.2,0.0,0.999,1.0,False,front
+pull_up/pull up_19,pull_up,A167,dev,oblique,46,6.5,32.6,0.997,0.977,False,oblique
+pull_up/pull up_2,pull_up,A159,dev,front_or_back,434,0.0,0.0,0.998,0.993,False,front
+pull_up/pull up_20,pull_up,A168,dev,front_or_back,243,0.0,0.0,1.0,0.0,False,back
+pull_up/pull up_21,pull_up,A169,dev,front_or_back,255,0.0,0.0,1.0,0.008,False,back
+pull_up/pull up_22,pull_up,A170,dev,front_or_back,210,12.4,9.2,0.999,0.989,False,front
+pull_up/pull up_23,pull_up,A128,dev,front_or_back,126,0.0,0.0,1.0,0.0,False,back
+pull_up/pull up_24,pull_up,A128,dev,front_or_back,93,10.8,0.0,1.0,0.771,False,front
+pull_up/pull up_25,pull_up,A128,dev,front_or_back,81,19.8,0.0,1.0,0.708,False,front
+pull_up/pull up_26,pull_up,A128,dev,front_or_back,90,30.0,0.0,1.0,0.159,False,back
+pull_up/pull up_3,pull_up,A159,dev,front_or_back,1132,0.0,0.0,0.991,0.944,False,front
+pull_up/pull up_4,pull_up,A159,dev,front_or_back,575,0.0,0.0,1.0,0.0,False,back
+pull_up/pull up_5,pull_up,A160,dev,front_or_back,145,32.4,3.1,0.996,0.143,False,back
+pull_up/pull up_6,pull_up,A160,dev,front_or_back,308,5.5,0.3,1.0,0.048,False,back
+pull_up/pull up_7,pull_up,A160,dev,front_or_back,270,0.0,0.0,1.0,0.0,False,back
+pull_up/pull up_8,pull_up,A161,dev,side,140,0.7,0.0,0.998,0.741,False,side
+pull_up/pull up_9,pull_up,A162,test,side,365,0.0,0.0,0.999,0.022,False,side
+push_up/push-up_1,push_up,A171,dev,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_10,push_up,A172,dev,front_or_back,150,2.0,0.0,1.0,1.0,False,front
+push_up/push-up_11,push_up,A172,dev,front_or_back,150,0.0,0.0,1.0,1.0,False,front
+push_up/push-up_12,push_up,A172,dev,front_or_back,150,1.3,0.0,1.0,1.0,False,front
+push_up/push-up_13,push_up,A172,dev,front_or_back,150,8.7,0.0,1.0,0.985,False,front
+push_up/push-up_14,push_up,A172,dev,front_or_back,150,1.3,0.0,1.0,1.0,False,front
+push_up/push-up_15,push_up,A173,test,oblique,83,0.0,0.0,1.0,1.0,False,oblique
+push_up/push-up_16,push_up,A173,test,side,140,0.0,0.0,1.0,0.021,False,side
+push_up/push-up_17,push_up,A173,test,front_or_back,91,9.9,4.9,0.953,0.988,False,front
+push_up/push-up_18,push_up,A174,dev,front_or_back,70,0.0,0.0,0.991,0.0,False,back
+push_up/push-up_19,push_up,A173,test,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_2,push_up,A171,dev,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_20,push_up,A175,dev,front_or_back,150,6.7,0.0,1.0,0.986,False,front
+push_up/push-up_21,push_up,A173,test,side,150,0.0,0.0,0.999,0.227,False,side
+push_up/push-up_22,push_up,A173,test,side,150,0.0,0.0,1.0,0.993,False,side
+push_up/push-up_23,push_up,A173,test,front_or_back,116,0.0,0.0,1.0,1.0,False,front
+push_up/push-up_24,push_up,A173,test,side,126,0.0,0.0,1.0,0.651,False,side
+push_up/push-up_25,push_up,A173,test,front_or_back,98,5.1,3.2,0.952,0.978,False,front
+push_up/push-up_26,push_up,A173,test,side,150,0.0,0.0,1.0,1.0,False,side
+push_up/push-up_27,push_up,A173,test,oblique,150,0.0,0.0,1.0,1.0,False,oblique
+push_up/push-up_28,push_up,A176,dev,front_or_back,113,0.9,0.0,1.0,1.0,False,front
+push_up/push-up_29,push_up,A177,test,front_or_back,150,2.0,0.0,1.0,0.966,False,front
+push_up/push-up_3,push_up,A171,dev,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_30,push_up,A176,dev,front_or_back,140,11.4,0.0,0.994,0.863,False,front
+push_up/push-up_31,push_up,A176,dev,front_or_back,150,6.0,0.0,1.0,0.943,False,front
+push_up/push-up_32,push_up,A178,dev,side,150,15.3,0.0,0.999,0.811,False,side
+push_up/push-up_33,push_up,A179,dev,oblique,146,0.0,0.0,0.988,1.0,False,oblique
+push_up/push-up_34,push_up,A176,dev,front_or_back,114,1.8,0.0,1.0,0.991,False,front
+push_up/push-up_35,push_up,A178,dev,oblique,150,0.0,0.0,1.0,1.0,False,oblique
+push_up/push-up_36,push_up,A171,dev,oblique,150,0.0,0.0,0.999,1.0,False,oblique
+push_up/push-up_37,push_up,A180,dev,front_or_back,149,1.3,27.2,0.999,0.98,False,front
+push_up/push-up_38,push_up,A171,dev,oblique,150,0.0,0.0,0.999,1.0,False,oblique
+push_up/push-up_39,push_up,A180,dev,front_or_back,145,0.0,0.0,0.999,1.0,False,front
+push_up/push-up_4,push_up,A171,dev,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_40,push_up,A180,dev,front_or_back,150,9.3,0.0,1.0,0.971,False,front
+push_up/push-up_41,push_up,A181,dev,front_or_back,108,0.0,0.0,0.999,1.0,False,front
+push_up/push-up_42,push_up,A181,dev,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_43,push_up,A182,dev,front_or_back,82,15.9,0.0,1.0,1.0,False,front
+push_up/push-up_44,push_up,A181,dev,side,113,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_45,push_up,A181,dev,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_46,push_up,A181,dev,oblique,150,0.0,0.0,0.999,1.0,False,oblique
+push_up/push-up_47,push_up,A181,dev,side,105,0.0,0.0,0.999,0.01,False,side
+push_up/push-up_48,push_up,A181,dev,side,150,16.7,0.0,0.978,1.0,False,side
+push_up/push-up_49,push_up,A183,dev,front_or_back,150,0.0,0.0,1.0,1.0,False,front
+push_up/push-up_5,push_up,A171,dev,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_50,push_up,A184,dev,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_51,push_up,A185,dev,side,133,0.0,0.0,1.0,0.985,False,side
+push_up/push-up_52,push_up,A185,dev,front_or_back,411,6.6,0.0,1.0,1.0,False,front
+push_up/push-up_53,push_up,A185,dev,oblique,663,0.2,0.0,0.999,0.998,False,oblique
+push_up/push-up_54,push_up,A185,dev,front_or_back,778,10.5,0.0,1.0,0.986,False,front
+push_up/push-up_55,push_up,A185,dev,front_or_back,475,18.7,0.0,1.0,0.907,False,front
+push_up/push-up_56,push_up,A185,dev,front_or_back,584,19.0,0.0,1.0,0.996,False,front
+push_up/push-up_6,push_up,A171,dev,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_7,push_up,A171,dev,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_8,push_up,A171,dev,side,150,0.0,0.0,1.0,0.0,False,side
+push_up/push-up_9,push_up,A171,dev,side,150,0.0,0.0,1.0,0.0,False,side
+squat/squat_1,squat,A208,dev,front_or_back,587,1.7,0.0,1.0,0.983,False,front
+squat/squat_10,squat,A189,dev,side,175,0.0,0.0,0.999,0.411,False,side
+squat/squat_11,squat,A189,dev,oblique,144,0.7,0.0,1.0,0.958,False,oblique
+squat/squat_12,squat,A189,dev,oblique,113,0.0,0.0,1.0,0.018,False,oblique
+squat/squat_13,squat,A057,test,front_or_back,130,0.0,0.0,1.0,0.0,False,back
+squat/squat_14,squat,A189,dev,side,101,0.0,0.0,1.0,0.703,False,side
+squat/squat_15,squat,A189,dev,side,280,0.0,0.0,0.999,0.271,False,side
+squat/squat_16,squat,A189,dev,oblique,47,0.0,0.0,1.0,0.979,False,oblique
+squat/squat_17,squat,A210,dev,side,110,0.0,0.0,1.0,0.145,False,side
+squat/squat_18,squat,A210,dev,front_or_back,93,0.0,0.0,1.0,1.0,False,front
+squat/squat_19,squat,A210,dev,front_or_back,143,0.0,0.0,1.0,1.0,False,front
+squat/squat_2,squat,A208,dev,front_or_back,430,0.0,0.0,1.0,1.0,False,front
+squat/squat_20,squat,A211,dev,front_or_back,233,0.0,0.0,1.0,1.0,False,front
+squat/squat_21,squat,A212,test,front_or_back,348,3.7,0.0,0.998,0.964,False,front
+squat/squat_22,squat,A212,test,front_or_back,380,2.6,0.0,0.998,0.881,False,front
+squat/squat_23,squat,A212,test,front_or_back,432,6.2,0.0,0.999,0.998,False,front
+squat/squat_24,squat,A212,test,front_or_back,198,2.5,0.0,1.0,1.0,False,front
+squat/squat_25,squat,A213,dev,side,338,0.0,0.0,0.999,0.698,False,side
+squat/squat_26,squat,A213,dev,side,368,0.0,0.0,1.0,0.736,False,side
+squat/squat_27,squat,A214,dev,front_or_back,647,0.0,0.0,1.0,1.0,False,front
+squat/squat_28,squat,A215,dev,front_or_back,378,0.0,6.3,1.0,1.0,False,front
+squat/squat_29,squat,A189,dev,front_or_back,55,0.0,0.0,1.0,0.055,False,back
+squat/squat_3,squat,A208,dev,oblique,639,0.0,0.0,1.0,1.0,False,oblique
+squat/squat_4,squat,A208,dev,front_or_back,600,0.2,0.2,0.998,0.975,False,front
+squat/squat_5,squat,A208,dev,oblique,656,0.0,0.0,0.999,1.0,False,oblique
+squat/squat_6,squat,A208,dev,front_or_back,664,0.3,0.0,0.999,0.989,False,front
+squat/squat_7,squat,A209,dev,front_or_back,58,0.0,0.0,1.0,0.069,False,back
+squat/squat_8,squat,A189,dev,front_or_back,101,0.0,0.0,1.0,0.0,False,back
+squat/squat_9,squat,A189,dev,side,72,1.4,0.0,1.0,0.394,False,side
+tricep_dips/tricep dips_1,tricep_dips,A222,dev,oblique,594,0.2,0.0,0.997,0.976,False,oblique
+tricep_dips/tricep dips_10,tricep_dips,A226,dev,side,447,0.2,0.0,0.997,0.933,False,side
+tricep_dips/tricep dips_11,tricep_dips,A226,dev,side,369,0.0,0.0,0.998,0.875,False,side
+tricep_dips/tricep dips_12,tricep_dips,A227,test,oblique,55,0.0,0.0,1.0,1.0,False,oblique
+tricep_dips/tricep dips_13,tricep_dips,A227,test,oblique,110,0.0,0.0,1.0,1.0,False,oblique
+tricep_dips/tricep dips_14,tricep_dips,A228,test,oblique,162,0.0,0.0,1.0,1.0,False,oblique
+tricep_dips/tricep dips_15,tricep_dips,A227,test,oblique,195,0.0,0.0,1.0,1.0,False,oblique
+tricep_dips/tricep dips_16,tricep_dips,A121,dev,front_or_back,324,0.0,0.0,1.0,1.0,False,front
+tricep_dips/tricep dips_17,tricep_dips,A121,dev,oblique,669,0.0,0.0,1.0,1.0,False,oblique
+tricep_dips/tricep dips_18,tricep_dips,A121,dev,oblique,606,0.0,0.0,1.0,1.0,False,oblique
+tricep_dips/tricep dips_19,tricep_dips,A121,dev,front_or_back,501,0.0,0.0,1.0,0.0,False,back
+tricep_dips/tricep dips_2,tricep_dips,A222,dev,side,799,2.6,0.0,0.997,0.626,False,side
+tricep_dips/tricep dips_20,tricep_dips,A229,dev,side,297,0.0,0.0,0.999,0.165,False,side
+tricep_dips/tricep dips_3,tricep_dips,A223,dev,front_or_back,494,11.7,1.4,1.0,0.303,False,uncertain
+tricep_dips/tricep dips_4,tricep_dips,A223,dev,front_or_back,191,38.7,0.0,0.998,0.128,False,back
+tricep_dips/tricep dips_5,tricep_dips,A224,dev,oblique,348,0.0,0.0,0.982,1.0,False,oblique
+tricep_dips/tricep dips_6,tricep_dips,A224,dev,oblique,333,0.0,0.0,0.999,1.0,False,oblique
+tricep_dips/tricep dips_7,tricep_dips,A225,dev,front_or_back,321,4.4,0.0,1.0,0.98,False,front
+tricep_dips/tricep dips_8,tricep_dips,A225,dev,front_or_back,174,6.9,0.0,1.0,1.0,False,front
+tricep_dips/tricep dips_9,tricep_dips,A226,dev,side,390,9.5,0.3,0.998,0.946,False,side
+tricep_pushdown/tricep pushdown_1,tricep_pushdown,A230,dev,side,79,0.0,0.0,0.997,1.0,False,side
+tricep_pushdown/tricep pushdown_10,tricep_pushdown,A233,dev,oblique,90,0.0,0.0,1.0,0.767,False,oblique
+tricep_pushdown/tricep pushdown_11,tricep_pushdown,A234,test,side,91,0.0,0.0,1.0,0.0,False,side
+tricep_pushdown/tricep pushdown_12,tricep_pushdown,A234,test,side,98,0.0,0.0,1.0,0.0,False,side
+tricep_pushdown/tricep pushdown_13,tricep_pushdown,A235,dev,side,65,0.0,0.0,0.998,1.0,False,side
+tricep_pushdown/tricep pushdown_14,tricep_pushdown,A235,dev,side,52,0.0,0.0,0.997,1.0,False,side
+tricep_pushdown/tricep pushdown_15,tricep_pushdown,A235,dev,side,59,0.0,0.0,0.998,1.0,False,side
+tricep_pushdown/tricep pushdown_16,tricep_pushdown,A236,dev,side,87,0.0,0.0,0.999,0.828,False,side
+tricep_pushdown/tricep pushdown_17,tricep_pushdown,A236,dev,side,74,0.0,0.0,0.999,0.973,False,side
+tricep_pushdown/tricep pushdown_18,tricep_pushdown,A237,dev,side,91,0.0,0.0,0.995,0.44,False,side
+tricep_pushdown/tricep pushdown_19,tricep_pushdown,A238,dev,side,97,4.1,0.0,1.0,0.108,False,side
+tricep_pushdown/tricep pushdown_2,tricep_pushdown,A230,dev,side,77,0.0,0.0,0.996,1.0,False,side
+tricep_pushdown/tricep pushdown_20,tricep_pushdown,A230,dev,side,57,0.0,0.0,0.999,1.0,False,side
+tricep_pushdown/tricep pushdown_21,tricep_pushdown,A230,dev,side,50,0.0,0.0,1.0,1.0,False,side
+tricep_pushdown/tricep pushdown_22,tricep_pushdown,A239,dev,side,67,0.0,0.0,1.0,0.284,False,side
+tricep_pushdown/tricep pushdown_23,tricep_pushdown,A239,dev,side,64,0.0,0.0,1.0,0.312,False,side
+tricep_pushdown/tricep pushdown_24,tricep_pushdown,A240,test,side,87,0.0,0.0,0.997,0.816,False,side
+tricep_pushdown/tricep pushdown_25,tricep_pushdown,A240,test,side,70,0.0,0.0,0.999,0.743,False,side
+tricep_pushdown/tricep pushdown_26,tricep_pushdown,A240,test,side,74,0.0,0.0,1.0,0.068,False,side
+tricep_pushdown/tricep pushdown_27,tricep_pushdown,A240,test,side,78,0.0,0.0,1.0,0.013,False,side
+tricep_pushdown/tricep pushdown_28,tricep_pushdown,A240,test,oblique,90,0.0,0.0,1.0,1.0,False,oblique
+tricep_pushdown/tricep pushdown_29,tricep_pushdown,A240,test,oblique,83,0.0,0.0,1.0,1.0,False,oblique
+tricep_pushdown/tricep pushdown_3,tricep_pushdown,A231,dev,front_or_back,66,1.5,0.0,1.0,0.985,False,front
+tricep_pushdown/tricep pushdown_30,tricep_pushdown,A240,test,oblique,91,0.0,0.0,0.996,0.0,False,oblique
+tricep_pushdown/tricep pushdown_31,tricep_pushdown,A240,test,oblique,76,0.0,0.0,0.999,0.0,False,oblique
+tricep_pushdown/tricep pushdown_32,tricep_pushdown,A241,dev,front_or_back,85,7.1,0.0,0.981,0.127,False,back
+tricep_pushdown/tricep pushdown_33,tricep_pushdown,A241,dev,front_or_back,73,0.0,0.0,0.994,0.041,False,back
+tricep_pushdown/tricep pushdown_34,tricep_pushdown,A242,dev,front_or_back,61,0.0,0.0,0.994,1.0,False,front
+tricep_pushdown/tricep pushdown_35,tricep_pushdown,A242,dev,oblique,60,0.0,0.0,0.993,1.0,False,oblique
+tricep_pushdown/tricep pushdown_36,tricep_pushdown,A231,dev,front_or_back,55,0.0,0.0,0.999,1.0,False,front
+tricep_pushdown/tricep pushdown_37,tricep_pushdown,A231,dev,front_or_back,41,0.0,0.0,0.998,1.0,False,front
+tricep_pushdown/tricep pushdown_38,tricep_pushdown,A243,dev,side,102,0.0,0.0,0.999,1.0,False,side
+tricep_pushdown/tricep pushdown_39,tricep_pushdown,A243,dev,side,209,0.0,0.0,0.999,1.0,False,side
+tricep_pushdown/tricep pushdown_4,tricep_pushdown,A231,dev,front_or_back,56,0.0,0.0,0.997,0.0,False,back
+tricep_pushdown/tricep pushdown_40,tricep_pushdown,A243,dev,side,426,0.0,0.0,0.999,1.0,False,side
+tricep_pushdown/tricep pushdown_41,tricep_pushdown,A096,dev,oblique,222,11.3,0.0,0.979,0.904,False,oblique
+tricep_pushdown/tricep pushdown_42,tricep_pushdown,A096,dev,oblique,471,56.3,21.8,0.996,0.927,False,oblique
+tricep_pushdown/tricep pushdown_43,tricep_pushdown,A096,dev,side,194,0.0,0.0,1.0,0.825,False,side
+tricep_pushdown/tricep pushdown_44,tricep_pushdown,A096,dev,front_or_back,180,0.0,0.0,1.0,1.0,False,front
+tricep_pushdown/tricep pushdown_45,tricep_pushdown,A244,dev,oblique,201,0.0,0.0,1.0,1.0,False,oblique
+tricep_pushdown/tricep pushdown_46,tricep_pushdown,A238,dev,side,225,0.0,0.0,1.0,1.0,False,side
+tricep_pushdown/tricep pushdown_47,tricep_pushdown,A245,dev,side,99,0.0,0.0,1.0,0.808,False,side
+tricep_pushdown/tricep pushdown_48,tricep_pushdown,A245,dev,side,257,0.0,0.0,0.999,0.642,False,side
+tricep_pushdown/tricep pushdown_49,tricep_pushdown,A245,dev,side,468,0.0,0.0,1.0,0.628,False,side
+tricep_pushdown/tricep pushdown_5,tricep_pushdown,A231,dev,front_or_back,57,0.0,0.0,0.999,0.0,False,back
+tricep_pushdown/tricep pushdown_50,tricep_pushdown,A245,dev,side,192,0.0,0.0,1.0,0.0,False,side
+tricep_pushdown/tricep pushdown_6,tricep_pushdown,A232,dev,side,70,0.0,0.0,0.999,0.686,False,side
+tricep_pushdown/tricep pushdown_7,tricep_pushdown,A231,dev,front_or_back,90,0.0,0.0,1.0,1.0,False,front
+tricep_pushdown/tricep pushdown_8,tricep_pushdown,A231,dev,front_or_back,78,0.0,0.0,1.0,1.0,False,front
+tricep_pushdown/tricep pushdown_9,tricep_pushdown,A233,dev,side,30,0.0,0.0,0.999,0.467,False,side

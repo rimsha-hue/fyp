@@ -1,0 +1,11 @@
+,efficientgcn_a,efficientgcn_d,vjepa2_a,vjepa2_d
+barbell_biceps_curl,0.913,0.913,0.952,0.952
+chest_fly_machine,0.88,0.933,0.979,0.979
+deadlift,0.919,0.963,0.964,0.926
+lateral_raise,0.889,0.904,0.936,0.943
+leg_raises,0.938,0.95,0.923,0.923
+pull_up,0.939,0.92,0.893,0.92
+push_up,0.965,0.98,0.96,0.96
+squat,0.92,0.947,0.909,0.912
+tricep_dips,0.87,0.905,0.925,0.927
+tricep_pushdown,0.924,0.936,0.979,0.968

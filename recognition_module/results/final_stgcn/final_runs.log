@@ -1,0 +1,21 @@
+﻿2026-11-22T13:03:27 start final stgcn seed 0
+all-dev: training on 328 dev clips, no validation fold
+device cuda:0; train 328 clips / 3295 windows; val 0 clips / 0 windows; V=19
+epoch=1 lr=0.0250 train_loss=1.6753 train_acc=0.4055 sec=7.6000
+epoch=20 lr=0.0025 train_loss=0.1068 train_acc=0.9683 sec=8.2000
+epoch=65 lr=0.0003 train_loss=0.0495 train_acc=0.9845 sec=8.3000
+epoch=70 lr=0.0003 train_loss=0.0435 train_acc=0.9851 sec=8.3000
+epoch=80 lr=0.0003 train_loss=0.0433 train_acc=0.9863 sec=8.3000
+ALL-DEV done: 80 epochs, last.pt saved
+2026-11-22T13:14:35 end final stgcn seed 0 exit 0
+2026-11-22T13:14:35 start final stgcn seed 1
+all-dev: training on 328 dev clips, no validation fold
+device cuda:0; train 328 clips / 3295 windows; val 0 clips / 0 windows; V=19
+epoch=1 lr=0.0250 train_loss=1.7514 train_acc=0.3936 sec=7.6000
+epoch=20 lr=0.0025 train_loss=0.1137 train_acc=0.9652 sec=8.2000
+epoch=65 lr=0.0003 train_loss=0.0464 train_acc=0.9863 sec=8.5000
+epoch=70 lr=0.0003 train_loss=0.0466 train_acc=0.9838 sec=8.5000
+epoch=80 lr=0.0003 train_loss=0.0442 train_acc=0.9860 sec=8.6000
+ALL-DEV done: 80 epochs, last.pt saved
+2026-11-22T13:25:52 end final stgcn seed 1 exit 0
+ALL DONE final stgcn

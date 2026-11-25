@@ -1,0 +1,21 @@
+class,video,frames_v1,no_pose_v1,no_pose_v2,delta_no_pose,no_pose_pct_v1,no_pose_pct_v2,multi_person_v1,multi_person_v2
+decline_bench_press,dbp_6,758,352,32,-320,46.44,4.22,17,28
+incline_bench_press,incline bench press_32,937,370,172,-198,39.49,18.36,1,16
+decline_bench_press,dbp_5,801,603,436,-167,75.28,54.43,5,12
+incline_bench_press,incline bench press_28,792,314,155,-159,39.65,19.57,9,20
+tricep_dips,tricep dips_3,494,189,58,-131,38.26,11.74,32,62
+incline_bench_press,incline bench press_31,725,257,137,-120,35.45,18.9,8,18
+incline_bench_press,incline bench press_26,989,199,82,-117,20.12,8.29,7,15
+bench_press,bench press_39,755,233,121,-112,30.86,16.03,8,25
+hip_thrust,hip thrust_2,487,233,135,-98,47.84,27.72,4,15
+pull_up,pull up_6,308,113,17,-96,36.69,5.52,0,0
+decline_bench_press,dbp_7,718,267,174,-93,37.19,24.23,19,20
+squat,squat_22,380,93,10,-83,24.47,2.63,131,176
+incline_bench_press,incline bench press_30,887,156,75,-81,17.59,8.46,16,23
+tricep_pushdown,tricep pushdown_32,85,79,6,-73,92.94,7.06,0,0
+tricep_pushdown,tricep pushdown_33,73,70,0,-70,95.89,0.0,0,0
+decline_bench_press,dbp_11,327,67,0,-67,20.49,0.0,9,17
+romanian_deadlift,romanian deadlift_8,2558,723,657,-66,28.26,25.68,28,40
+bench_press,bench press_48,160,106,42,-64,66.25,26.25,3,13
+tricep_pushdown,tricep pushdown_17,74,63,0,-63,85.14,0.0,0,0
+decline_bench_press,dbp_2,421,73,12,-61,17.34,2.85,1,6

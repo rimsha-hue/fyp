@@ -1,0 +1,744 @@
+group_a,group_b,avg_sim,classes_a,classes_b,different_classes,videos_a,videos_b
+G294,G297,0.797,tricep_dips,tricep_dips,False,tricep dips_1,tricep dips_2
+G053,G234,0.797,incline_bench_press,incline_bench_press,False,incline bench press_10;incline bench press_11;incline bench press_15,incline bench press_9
+G038,G131,0.796,push_up,push_up,False,push-up_42;push-up_44;push-up_45;push-up_47,push-up_41;push-up_46
+G068,G293,0.795,t_bar_row,t_bar_row,False,t bar row_10;t bar row_11;t bar row_8,t bar row_9
+G038,G272,0.793,push_up,push_up,False,push-up_42;push-up_44;push-up_45;push-up_47,push-up_48
+G003,G006,0.793,lateral_raise,hammer_curl;tricep_pushdown,True,lateral raise_13;lateral raise_14;lateral raise_15;lateral raise_17;lateral raise_19;lateral raise_20;lateral raise_23;lateral raise_26;lateral raise_7;lateral raise_8,hammer curl_10;hammer curl_8;hammer curl_9;tricep pushdown_41;tricep pushdown_42;tricep pushdown_43;tricep pushdown_44
+G015,G216,0.79,hammer_curl;lateral_raise,hammer_curl,True,hammer curl_2;hammer curl_5;lateral raise_1;lateral raise_2;lateral raise_4;lateral raise_5,hammer curl_1
+G127,G255,0.789,pull_up,pull_up,False,pull up_14;pull up_18,pull up_15
+G058,G245,0.789,leg_extension,leg_extension,False,leg extension_13;leg extension_7;leg extension_8,leg extension_18
+G010,G076,0.788,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_20;barbell biceps curl_21;barbell biceps curl_22;barbell biceps curl_27;barbell biceps curl_28;barbell biceps curl_29,barbell biceps curl_18;barbell biceps curl_19
+G109,G234,0.788,incline_bench_press,incline_bench_press,False,incline bench press_16;incline bench press_17,incline bench press_9
+G215,G233,0.788,decline_bench_press,incline_bench_press,True,dbp_5,incline bench press_3
+G044,G298,0.787,tricep_pushdown,tricep_dips,True,tricep pushdown_47;tricep pushdown_48;tricep pushdown_49;tricep pushdown_50,tricep dips_20
+G018,G115,0.787,lateral_raise,lateral_raise,False,lateral raise_21;lateral raise_22;lateral raise_24;lateral raise_25;lateral raise_27;lateral raise_30,lateral raise_18;lateral raise_28
+G016,G022,0.787,lat_pulldown;tricep_dips,lat_pulldown,True,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19,lat pulldown_1;lat pulldown_16;lat pulldown_19;lat pulldown_20;lat pulldown_3
+G011,G233,0.786,bench_press;incline_bench_press,incline_bench_press,True,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,incline bench press_3
+G004,G130,0.786,push_up,push_up,False,push-up_1;push-up_2;push-up_3;push-up_4;push-up_5;push-up_6;push-up_7;push-up_8;push-up_9,push-up_36;push-up_38
+G094,G233,0.786,bench_press;incline_bench_press,incline_bench_press,True,bench press_7;incline bench press_33,incline bench press_3
+G056,G114,0.786,lat_pulldown,lat_pulldown,False,lat pulldown_23;lat pulldown_24;lat pulldown_5,lat pulldown_25;lat pulldown_6
+G008,G238,0.786,lat_pulldown,lat_pulldown,False,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,lat pulldown_43
+G016,G296,0.785,lat_pulldown;tricep_dips,tricep_dips,True,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19,tricep dips_16
+G002,G005,0.785,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_14;barbell biceps curl_15;barbell biceps curl_16;barbell biceps curl_17;barbell biceps curl_30;barbell biceps curl_31;barbell biceps curl_32;barbell biceps curl_33;barbell biceps curl_34;barbell biceps curl_35;barbell biceps curl_36,barbell biceps curl_23;barbell biceps curl_24;barbell biceps curl_25;barbell biceps curl_26;barbell biceps curl_37;barbell biceps curl_38;barbell biceps curl_39
+G024,G287,0.784,romanian_deadlift;squat,squat,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,squat_14
+G179,G230,0.784,bench_press,incline_bench_press,True,bench press_3,incline bench press_22
+G121,G123,0.784,leg_raises,leg_raises,False,leg raises_1;leg raises_6,leg raises_2;leg raises_5
+G033,G241,0.784,lat_pulldown;lateral_raise,lateral_raise,True,lat pulldown_39;lateral raise_11;lateral raise_12;lateral raise_9,lateral raise_10
+G235,G237,0.783,lat_pulldown,lat_pulldown,False,lat pulldown_33,lat pulldown_41
+G117,G119,0.783,leg_extension,leg_extension,False,leg extension_1;leg extension_4,leg extension_2;leg extension_5
+G139,G279,0.783,russian_twist,russian_twist,False,russian twist_11;russian twist_12,russian twist_13
+G047,G232,0.782,bench_press;incline_bench_press,incline_bench_press,True,bench press_57;incline bench press_1;incline bench press_14,incline bench press_29
+G021,G024,0.782,barbell_biceps_curl;lateral_raise,romanian_deadlift;squat,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15
+G025,G057,0.781,shoulder_press,lat_pulldown,True,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,lat pulldown_26;lat pulldown_27;lat pulldown_28
+G196,G197,0.78,chest_fly_machine,chest_fly_machine,False,chest fly machine_14,chest fly machine_15
+G037,G254,0.78,push_up,plank,True,push-up_15;push-up_16;push-up_22;push-up_24,plank_7
+G037,G128,0.78,push_up,push_up,False,push-up_15;push-up_16;push-up_22;push-up_24,push-up_19;push-up_21
+G050,G206,0.78,chest_fly_machine,chest_fly_machine,False,chest fly machine_19;chest fly machine_20;chest fly machine_21,chest fly machine_5
+G268,G270,0.779,push_up,push_up,False,push-up_32,push-up_35
+G300,G302,0.779,tricep_pushdown,tricep_pushdown,False,tricep pushdown_19,tricep pushdown_46
+G144,G146,0.778,squat,squat,False,squat_12;squat_9,squat_29;squat_8
+G128,G129,0.778,push_up,push_up,False,push-up_19;push-up_21,push-up_26;push-up_27
+G104,G105,0.777,hammer_curl,hammer_curl,False,hammer curl_3;hammer curl_6,hammer curl_4;hammer curl_7
+G132,G133,0.776,push_up,push_up,False,push-up_51;push-up_53,push-up_52;push-up_55
+G004,G280,0.776,push_up,russian_twist,True,push-up_1;push-up_2;push-up_3;push-up_4;push-up_5;push-up_6;push-up_7;push-up_8;push-up_9,russian twist_4
+G024,G144,0.776,romanian_deadlift;squat,squat,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,squat_12;squat_9
+G015,G116,0.775,hammer_curl;lateral_raise,lateral_raise,True,hammer curl_2;hammer curl_5;lateral raise_1;lateral raise_2;lateral raise_4;lateral raise_5,lateral raise_3;lateral raise_6
+G103,G233,0.775,decline_bench_press,incline_bench_press,True,dbp_8;dbp_9,incline bench press_3
+G179,G193,0.775,bench_press,bench_press,False,bench press_3,bench press_8
+G229,G233,0.775,incline_bench_press,incline_bench_press,False,incline bench press_21,incline bench press_3
+G003,G028,0.774,lateral_raise,barbell_biceps_curl,True,lateral raise_13;lateral raise_14;lateral raise_15;lateral raise_17;lateral raise_19;lateral raise_20;lateral raise_23;lateral raise_26;lateral raise_7;lateral raise_8,barbell biceps curl_51;barbell biceps curl_54;barbell biceps curl_57;barbell biceps curl_60
+G200,G284,0.774,chest_fly_machine,shoulder_press,True,chest fly machine_23,shoulder press_16
+G142,G231,0.773,shoulder_press,incline_bench_press,True,shoulder press_8;shoulder press_9,incline bench press_26
+G184,G186,0.773,bench_press,bench_press,False,bench press_45,bench press_49
+G043,G156,0.773,tricep_pushdown,tricep_pushdown,False,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29,tricep pushdown_26;tricep pushdown_27
+G006,G296,0.772,hammer_curl;tricep_pushdown,tricep_dips,True,hammer curl_10;hammer curl_8;hammer curl_9;tricep pushdown_41;tricep pushdown_42;tricep pushdown_43;tricep pushdown_44,tricep dips_16
+G050,G146,0.772,chest_fly_machine,squat,True,chest fly machine_19;chest fly machine_20;chest fly machine_21,squat_29;squat_8
+G124,G240,0.772,leg_raises,lat_pulldown,True,leg raises_20;leg raises_21,lat pulldown_51
+G008,G239,0.772,lat_pulldown,lat_pulldown,False,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,lat pulldown_45
+G049,G196,0.772,chest_fly_machine,chest_fly_machine,False,chest fly machine_16;chest fly machine_17;chest fly machine_18,chest fly machine_14
+G236,G239,0.771,lat_pulldown,lat_pulldown,False,lat pulldown_40,lat pulldown_45
+G135,G138,0.771,romanian_deadlift,romanian_deadlift,False,romanian deadlift_1;romanian deadlift_2,romanian deadlift_3;romanian deadlift_4
+G027,G160,0.77,tricep_pushdown,tricep_pushdown,False,tricep pushdown_3;tricep pushdown_36;tricep pushdown_37;tricep pushdown_7;tricep pushdown_8,tricep pushdown_4;tricep pushdown_5
+G117,G125,0.77,leg_extension,leg_raises,True,leg extension_1;leg extension_4,leg raises_3;leg raises_4
+G017,G033,0.77,lat_pulldown,lat_pulldown;lateral_raise,True,lat pulldown_32;lat pulldown_34;lat pulldown_35;lat pulldown_36;lat pulldown_37;lat pulldown_38,lat pulldown_39;lateral raise_11;lateral raise_12;lateral raise_9
+G104,G148,0.769,hammer_curl,t_bar_row,True,hammer curl_3;hammer curl_6,t bar row_4;t bar row_7
+G033,G205,0.769,lat_pulldown;lateral_raise,chest_fly_machine,True,lat pulldown_39;lateral raise_11;lateral raise_12;lateral raise_9,chest fly machine_4
+G043,G157,0.769,tricep_pushdown,tricep_pushdown,False,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29,tricep pushdown_30;tricep pushdown_31
+G130,G131,0.769,push_up,push_up,False,push-up_36;push-up_38,push-up_41;push-up_46
+G162,G163,0.769,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_41,barbell biceps curl_43
+G098,G099,0.768,deadlift,deadlift,False,deadlift_26;deadlift_31,deadlift_27;deadlift_30
+G003,G296,0.768,lateral_raise,tricep_dips,True,lateral raise_13;lateral raise_14;lateral raise_15;lateral raise_17;lateral raise_19;lateral raise_20;lateral raise_23;lateral raise_26;lateral raise_7;lateral raise_8,tricep dips_16
+G093,G179,0.768,bench_press,bench_press,False,bench press_60;bench press_61,bench press_3
+G131,G271,0.767,push_up,push_up,False,push-up_41;push-up_46,push-up_43
+G020,G105,0.767,squat,hammer_curl,True,squat_1;squat_2;squat_3;squat_4;squat_5;squat_6,hammer curl_4;hammer curl_7
+G024,G146,0.766,romanian_deadlift;squat,squat,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,squat_29;squat_8
+G025,G141,0.766,shoulder_press,shoulder_press,False,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,shoulder press_6;shoulder press_7
+G013,G206,0.766,chest_fly_machine,chest_fly_machine,False,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,chest fly machine_5
+G003,G171,0.765,lateral_raise,barbell_biceps_curl,True,lateral raise_13;lateral raise_14;lateral raise_15;lateral raise_17;lateral raise_19;lateral raise_20;lateral raise_23;lateral raise_26;lateral raise_7;lateral raise_8,barbell biceps curl_6
+G238,G239,0.765,lat_pulldown,lat_pulldown,False,lat pulldown_43,lat pulldown_45
+G122,G240,0.764,leg_raises,lat_pulldown,True,leg raises_18;leg raises_19,lat pulldown_51
+G165,G168,0.764,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_47,barbell biceps curl_55
+G077,G296,0.764,barbell_biceps_curl,tricep_dips,True,barbell biceps curl_2;barbell biceps curl_3,tricep dips_16
+G280,G281,0.764,russian_twist,russian_twist,False,russian twist_4,russian twist_5
+G030,G215,0.764,decline_bench_press,decline_bench_press,False,dbp_2;dbp_3;dbp_6;dbp_7,dbp_5
+G049,G197,0.763,chest_fly_machine,chest_fly_machine,False,chest fly machine_16;chest fly machine_17;chest fly machine_18,chest fly machine_15
+G037,G129,0.763,push_up,push_up,False,push-up_15;push-up_16;push-up_22;push-up_24,push-up_26;push-up_27
+G053,G231,0.763,incline_bench_press,incline_bench_press,False,incline bench press_10;incline bench press_11;incline bench press_15,incline bench press_26
+G125,G148,0.763,leg_raises,t_bar_row,True,leg raises_3;leg raises_4,t bar row_4;t bar row_7
+G085,G087,0.762,bench_press,bench_press,False,bench press_22;bench press_23,bench press_26;bench press_27
+G021,G097,0.762,barbell_biceps_curl;lateral_raise,deadlift,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,deadlift_12;deadlift_22
+G120,G148,0.762,leg_extension,t_bar_row,True,leg extension_3;leg extension_6,t bar row_4;t bar row_7
+G099,G209,0.762,deadlift,deadlift,False,deadlift_27;deadlift_30,deadlift_25
+G044,G302,0.762,tricep_pushdown,tricep_pushdown,False,tricep pushdown_47;tricep pushdown_48;tricep pushdown_49;tricep pushdown_50,tricep pushdown_46
+G006,G171,0.761,hammer_curl;tricep_pushdown,barbell_biceps_curl,True,hammer curl_10;hammer curl_8;hammer curl_9;tricep pushdown_41;tricep pushdown_42;tricep pushdown_43;tricep pushdown_44,barbell biceps curl_6
+G045,G074,0.761,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_1;barbell biceps curl_10;barbell biceps curl_8,barbell biceps curl_12;barbell biceps curl_7
+G084,G232,0.761,bench_press,incline_bench_press,True,bench press_19;bench press_20,incline bench press_29
+G131,G272,0.761,push_up,push_up,False,push-up_41;push-up_46,push-up_48
+G064,G266,0.76,push_up,push_up,False,push-up_28;push-up_30;push-up_34,push-up_29
+G075,G077,0.76,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_13;barbell biceps curl_40,barbell biceps curl_2;barbell biceps curl_3
+G011,G103,0.76,bench_press;incline_bench_press,decline_bench_press,True,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,dbp_8;dbp_9
+G240,G261,0.759,lat_pulldown,pull_up,True,lat pulldown_51,pull up_22
+G048,G146,0.759,bench_press;incline_bench_press;squat,squat,True,bench press_58;incline bench press_6;squat_13,squat_29;squat_8
+G021,G146,0.759,barbell_biceps_curl;lateral_raise,squat,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,squat_29;squat_8
+G011,G215,0.758,bench_press;incline_bench_press,decline_bench_press,True,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,dbp_5
+G249,G250,0.758,leg_raises,leg_raises,False,leg raises_16,leg raises_17
+G206,G245,0.758,chest_fly_machine,leg_extension,True,chest fly machine_5,leg extension_18
+G148,G298,0.758,t_bar_row,tricep_dips,True,t bar row_4;t bar row_7,tricep dips_20
+G047,G084,0.758,bench_press;incline_bench_press,bench_press,True,bench press_57;incline bench press_1;incline bench press_14,bench press_19;bench press_20
+G024,G043,0.758,romanian_deadlift;squat,tricep_pushdown,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29
+G098,G209,0.757,deadlift,deadlift,False,deadlift_26;deadlift_31,deadlift_25
+G146,G206,0.757,squat,chest_fly_machine,True,squat_29;squat_8,chest fly machine_5
+G094,G215,0.757,bench_press;incline_bench_press,decline_bench_press,True,bench press_7;incline bench press_33,dbp_5
+G095,G284,0.757,chest_fly_machine,shoulder_press,True,chest fly machine_27;chest fly machine_28,shoulder press_16
+G050,G230,0.757,chest_fly_machine,incline_bench_press,True,chest fly machine_19;chest fly machine_20;chest fly machine_21,incline bench press_22
+G206,G286,0.757,chest_fly_machine,shoulder_press,True,chest fly machine_5,shoulder press_5
+G121,G125,0.756,leg_raises,leg_raises,False,leg raises_1;leg raises_6,leg raises_3;leg raises_4
+G011,G094,0.756,bench_press;incline_bench_press,bench_press;incline_bench_press,False,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,bench press_7;incline bench press_33
+G185,G231,0.756,bench_press,incline_bench_press,True,bench press_46,incline bench press_26
+G094,G229,0.756,bench_press;incline_bench_press,incline_bench_press,True,bench press_7;incline bench press_33,incline bench press_21
+G200,G201,0.755,chest_fly_machine,chest_fly_machine,False,chest fly machine_23,chest fly machine_24
+G117,G120,0.755,leg_extension,leg_extension,False,leg extension_1;leg extension_4,leg extension_3;leg extension_6
+G195,G285,0.755,chest_fly_machine,shoulder_press,True,chest fly machine_1,shoulder press_17
+G093,G230,0.755,bench_press,incline_bench_press,True,bench press_60;bench press_61,incline bench press_22
+G255,G258,0.754,pull_up,pull_up,False,pull up_15,pull up_19
+G030,G233,0.754,decline_bench_press,incline_bench_press,True,dbp_2;dbp_3;dbp_6;dbp_7,incline bench press_3
+G074,G144,0.754,barbell_biceps_curl,squat,True,barbell biceps curl_12;barbell biceps curl_7,squat_12;squat_9
+G180,G228,0.754,bench_press,incline_bench_press,True,bench press_39,incline bench press_20
+G112,G234,0.754,incline_bench_press,incline_bench_press,False,incline bench press_7;incline bench press_8,incline bench press_9
+G146,G286,0.754,squat,shoulder_press,True,squat_29;squat_8,shoulder press_5
+G122,G171,0.754,leg_raises,barbell_biceps_curl,True,leg raises_18;leg raises_19,barbell biceps curl_6
+G047,G229,0.754,bench_press;incline_bench_press,incline_bench_press,True,bench press_57;incline bench press_1;incline bench press_14,incline bench press_21
+G093,G206,0.754,bench_press,chest_fly_machine,True,bench press_60;bench press_61,chest fly machine_5
+G001,G074,0.753,deadlift,barbell_biceps_curl,True,deadlift_10;deadlift_11;deadlift_13;deadlift_14;deadlift_15;deadlift_16;deadlift_17;deadlift_18;deadlift_19;deadlift_20;deadlift_21;deadlift_23;deadlift_24,barbell biceps curl_12;barbell biceps curl_7
+G011,G232,0.753,bench_press;incline_bench_press,incline_bench_press,True,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,incline bench press_29
+G019,G245,0.753,leg_extension,leg_extension,False,leg extension_19;leg extension_20;leg extension_21;leg extension_23;leg extension_24;leg extension_25,leg extension_18
+G063,G272,0.753,push_up,push_up,False,push-up_17;push-up_23;push-up_25,push-up_48
+G064,G267,0.753,push_up,push_up,False,push-up_28;push-up_30;push-up_34,push-up_31
+G026,G148,0.753,t_bar_row,t_bar_row,False,t bar row_1;t bar row_2;t bar row_3;t bar row_5;t bar row_6,t bar row_4;t bar row_7
+G008,G237,0.752,lat_pulldown,lat_pulldown,False,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,lat pulldown_41
+G122,G124,0.752,leg_raises,leg_raises,False,leg raises_18;leg raises_19,leg raises_20;leg raises_21
+G053,G109,0.752,incline_bench_press,incline_bench_press,False,incline bench press_10;incline bench press_11;incline bench press_15,incline bench press_16;incline bench press_17
+G215,G229,0.752,decline_bench_press,incline_bench_press,True,dbp_5,incline bench press_21
+G198,G204,0.752,chest_fly_machine,chest_fly_machine,False,chest fly machine_2,chest fly machine_3
+G048,G082,0.752,bench_press;incline_bench_press;squat,bench_press,True,bench press_58;incline bench press_6;squat_13,bench press_1;bench press_2
+G081,G170,0.751,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_53;barbell biceps curl_56,barbell biceps curl_59
+G177,G215,0.751,bench_press,decline_bench_press,True,bench press_18,dbp_5
+G003,G066,0.751,lateral_raise,russian_twist,True,lateral raise_13;lateral raise_14;lateral raise_15;lateral raise_17;lateral raise_19;lateral raise_20;lateral raise_23;lateral raise_26;lateral raise_7;lateral raise_8,russian twist_7;russian twist_8;russian twist_9
+G104,G297,0.751,hammer_curl,tricep_dips,True,hammer curl_3;hammer curl_6,tricep dips_2
+G103,G229,0.751,decline_bench_press,incline_bench_press,True,dbp_8;dbp_9,incline bench press_21
+G024,G209,0.751,romanian_deadlift;squat,deadlift,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,deadlift_25
+G180,G231,0.751,bench_press,incline_bench_press,True,bench press_39,incline bench press_26
+G298,G302,0.751,tricep_dips,tricep_pushdown,True,tricep dips_20,tricep pushdown_46
+G081,G167,0.75,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_53;barbell biceps curl_56,barbell biceps curl_52
+G177,G233,0.75,bench_press,incline_bench_press,True,bench press_18,incline bench press_3
+G042,G154,0.75,tricep_pushdown,tricep_pushdown,False,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,tricep pushdown_16;tricep pushdown_17
+G057,G159,0.75,lat_pulldown,tricep_pushdown,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,tricep pushdown_34;tricep pushdown_35
+G084,G229,0.749,bench_press,incline_bench_press,True,bench press_19;bench press_20,incline bench press_21
+G059,G247,0.749,leg_raises,leg_raises,False,leg raises_10;leg raises_12;leg raises_9,leg raises_13
+G024,G124,0.749,romanian_deadlift;squat,leg_raises,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,leg raises_20;leg raises_21
+G227,G233,0.749,incline_bench_press,incline_bench_press,False,incline bench press_2,incline bench press_3
+G026,G104,0.749,t_bar_row,hammer_curl,True,t bar row_1;t bar row_2;t bar row_3;t bar row_5;t bar row_6,hammer curl_3;hammer curl_6
+G142,G185,0.749,shoulder_press,bench_press,True,shoulder press_8;shoulder press_9,bench press_46
+G020,G104,0.749,squat,hammer_curl,True,squat_1;squat_2;squat_3;squat_4;squat_5;squat_6,hammer curl_3;hammer curl_6
+G098,G211,0.749,deadlift,deadlift,False,deadlift_26;deadlift_31,deadlift_29
+G142,G285,0.749,shoulder_press,shoulder_press,False,shoulder press_8;shoulder press_9,shoulder press_17
+G008,G017,0.749,lat_pulldown,lat_pulldown,False,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,lat pulldown_32;lat pulldown_34;lat pulldown_35;lat pulldown_36;lat pulldown_37;lat pulldown_38
+G016,G122,0.749,lat_pulldown;tricep_dips,leg_raises,True,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19,leg raises_18;leg raises_19
+G013,G057,0.748,chest_fly_machine,lat_pulldown,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,lat pulldown_26;lat pulldown_27;lat pulldown_28
+G053,G112,0.747,incline_bench_press,incline_bench_press,False,incline bench press_10;incline bench press_11;incline bench press_15,incline bench press_7;incline bench press_8
+G045,G144,0.747,barbell_biceps_curl,squat,True,barbell biceps curl_1;barbell biceps curl_10;barbell biceps curl_8,squat_12;squat_9
+G017,G236,0.747,lat_pulldown,lat_pulldown,False,lat pulldown_32;lat pulldown_34;lat pulldown_35;lat pulldown_36;lat pulldown_37;lat pulldown_38,lat pulldown_40
+G032,G054,0.747,lat_pulldown,lat_pulldown,False,lat pulldown_10;lat pulldown_12;lat pulldown_13;lat pulldown_9,lat pulldown_11;lat pulldown_14;lat pulldown_8
+G269,G270,0.747,push_up,push_up,False,push-up_33,push-up_35
+G278,G281,0.747,russian_twist,russian_twist,False,russian twist_10,russian twist_5
+G206,G230,0.747,chest_fly_machine,incline_bench_press,True,chest fly machine_5,incline bench press_22
+G019,G058,0.747,leg_extension,leg_extension,False,leg extension_19;leg extension_20;leg extension_21;leg extension_23;leg extension_24;leg extension_25,leg extension_13;leg extension_7;leg extension_8
+G004,G274,0.746,push_up,push_up,False,push-up_1;push-up_2;push-up_3;push-up_4;push-up_5;push-up_6;push-up_7;push-up_8;push-up_9,push-up_50
+G247,G248,0.746,leg_raises,leg_raises,False,leg raises_13,leg raises_14
+G148,G297,0.746,t_bar_row,tricep_dips,True,t bar row_4;t bar row_7,tricep dips_2
+G025,G290,0.746,shoulder_press,squat,True,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,squat_28
+G189,G233,0.746,bench_press,incline_bench_press,True,bench press_54,incline bench press_3
+G055,G238,0.746,lat_pulldown,lat_pulldown,False,lat pulldown_21;lat pulldown_22;lat pulldown_4,lat pulldown_43
+G094,G103,0.746,bench_press;incline_bench_press,decline_bench_press,True,bench press_7;incline bench press_33,dbp_8;dbp_9
+G239,G285,0.746,lat_pulldown,shoulder_press,True,lat pulldown_45,shoulder press_17
+G079,G165,0.746,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_46;barbell biceps curl_48,barbell biceps curl_47
+G266,G269,0.745,push_up,push_up,False,push-up_29,push-up_33
+G001,G168,0.745,deadlift,barbell_biceps_curl,True,deadlift_10;deadlift_11;deadlift_13;deadlift_14;deadlift_15;deadlift_16;deadlift_17;deadlift_18;deadlift_19;deadlift_20;deadlift_21;deadlift_23;deadlift_24,barbell biceps curl_55
+G229,G232,0.745,incline_bench_press,incline_bench_press,False,incline bench press_21,incline bench press_29
+G103,G232,0.745,decline_bench_press,incline_bench_press,True,dbp_8;dbp_9,incline bench press_29
+G189,G215,0.745,bench_press,decline_bench_press,True,bench press_54,dbp_5
+G004,G252,0.745,push_up,plank,True,push-up_1;push-up_2;push-up_3;push-up_4;push-up_5;push-up_6;push-up_7;push-up_8;push-up_9,plank_5
+G136,G275,0.745,romanian_deadlift,romanian_deadlift,False,romanian deadlift_11;romanian deadlift_14,romanian deadlift_10
+G065,G130,0.745,push_up,push_up,False,push-up_37;push-up_39;push-up_40,push-up_36;push-up_38
+G082,G146,0.745,bench_press,squat,True,bench press_1;bench press_2,squat_29;squat_8
+G058,G208,0.745,leg_extension,chest_fly_machine,True,leg extension_13;leg extension_7;leg extension_8,chest fly machine_7
+G144,G215,0.745,squat,decline_bench_press,True,squat_12;squat_9,dbp_5
+G109,G112,0.744,incline_bench_press,incline_bench_press,False,incline bench press_16;incline bench press_17,incline bench press_7;incline bench press_8
+G026,G120,0.744,t_bar_row,leg_extension,True,t bar row_1;t bar row_2;t bar row_3;t bar row_5;t bar row_6,leg extension_3;leg extension_6
+G111,G176,0.744,incline_bench_press,bench_press,True,incline bench press_4;incline bench press_5,bench press_17
+G024,G159,0.744,romanian_deadlift;squat,tricep_pushdown,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,tricep pushdown_34;tricep pushdown_35
+G245,G285,0.744,leg_extension,shoulder_press,True,leg extension_18,shoulder press_17
+G244,G245,0.744,leg_extension,leg_extension,False,leg extension_17,leg extension_18
+G161,G166,0.744,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_4,barbell biceps curl_5
+G146,G179,0.744,squat,bench_press,True,squat_29;squat_8,bench press_3
+G028,G169,0.744,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_51;barbell biceps curl_54;barbell biceps curl_57;barbell biceps curl_60,barbell biceps curl_58
+G094,G189,0.743,bench_press;incline_bench_press,bench_press,True,bench press_7;incline bench press_33,bench press_54
+G011,G229,0.743,bench_press;incline_bench_press,incline_bench_press,True,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,incline bench press_21
+G050,G179,0.743,chest_fly_machine,bench_press,True,chest fly machine_19;chest fly machine_20;chest fly machine_21,bench press_3
+G048,G230,0.743,bench_press;incline_bench_press;squat,incline_bench_press,True,bench press_58;incline bench press_6;squat_13,incline bench press_22
+G050,G093,0.743,chest_fly_machine,bench_press,True,chest fly machine_19;chest fly machine_20;chest fly machine_21,bench press_60;bench press_61
+G048,G144,0.743,bench_press;incline_bench_press;squat,squat,True,bench press_58;incline bench press_6;squat_13,squat_12;squat_9
+G008,G285,0.743,lat_pulldown,shoulder_press,True,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,shoulder press_17
+G044,G159,0.743,tricep_pushdown,tricep_pushdown,False,tricep pushdown_47;tricep pushdown_48;tricep pushdown_49;tricep pushdown_50,tricep pushdown_34;tricep pushdown_35
+G187,G188,0.743,bench_press,bench_press,False,bench press_50,bench press_51
+G253,G272,0.743,plank,push_up,True,plank_6,push-up_48
+G252,G280,0.742,plank,russian_twist,True,plank_5,russian twist_4
+G024,G137,0.742,romanian_deadlift;squat,romanian_deadlift,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,romanian deadlift_12;romanian deadlift_13
+G008,G205,0.742,lat_pulldown,chest_fly_machine,True,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,chest fly machine_4
+G288,G290,0.742,squat,squat,False,squat_20,squat_28
+G146,G230,0.742,squat,incline_bench_press,True,squat_29;squat_8,incline bench press_22
+G107,G224,0.742,hip_thrust,hip_thrust,False,hip thrust_3;hip thrust_4,hip thrust_2
+G206,G208,0.741,chest_fly_machine,chest_fly_machine,False,chest fly machine_5,chest fly machine_7
+G084,G226,0.741,bench_press,hip_thrust,True,bench press_19;bench press_20,hip thrust_6
+G025,G261,0.741,shoulder_press,pull_up,True,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,pull up_22
+G020,G148,0.741,squat,t_bar_row,True,squat_1;squat_2;squat_3;squat_4;squat_5;squat_6,t bar row_4;t bar row_7
+G120,G125,0.741,leg_extension,leg_raises,True,leg extension_3;leg extension_6,leg raises_3;leg raises_4
+G231,G234,0.741,incline_bench_press,incline_bench_press,False,incline bench press_26,incline bench press_9
+G265,G271,0.741,push_up,push_up,False,push-up_20,push-up_43
+G094,G111,0.74,bench_press;incline_bench_press,incline_bench_press,True,bench press_7;incline bench press_33,incline bench press_4;incline bench press_5
+G088,G177,0.74,bench_press,bench_press,False,bench press_30;bench press_35,bench press_18
+G001,G096,0.74,deadlift,deadlift,False,deadlift_10;deadlift_11;deadlift_13;deadlift_14;deadlift_15;deadlift_16;deadlift_17;deadlift_18;deadlift_19;deadlift_20;deadlift_21;deadlift_23;deadlift_24,deadlift_1;deadlift_2
+G082,G144,0.74,bench_press,squat,True,bench press_1;bench press_2,squat_12;squat_9
+G165,G255,0.739,barbell_biceps_curl,pull_up,True,barbell biceps curl_47,pull up_15
+G154,G159,0.739,tricep_pushdown,tricep_pushdown,False,tricep pushdown_16;tricep pushdown_17,tricep pushdown_34;tricep pushdown_35
+G034,G058,0.739,leg_extension,leg_extension,False,leg extension_10;leg extension_11;leg extension_14;leg extension_15,leg extension_13;leg extension_7;leg extension_8
+G107,G218,0.739,hip_thrust,hip_thrust,False,hip thrust_3;hip thrust_4,hip thrust_1
+G003,G151,0.739,lateral_raise,tricep_dips,True,lateral raise_13;lateral raise_14;lateral raise_15;lateral raise_17;lateral raise_19;lateral raise_20;lateral raise_23;lateral raise_26;lateral raise_7;lateral raise_8,tricep dips_7;tricep dips_8
+G100,G209,0.739,deadlift,deadlift,False,deadlift_6;deadlift_9,deadlift_25
+G025,G239,0.739,shoulder_press,lat_pulldown,True,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,lat pulldown_45
+G095,G200,0.738,chest_fly_machine,chest_fly_machine,False,chest fly machine_27;chest fly machine_28,chest fly machine_23
+G001,G088,0.738,deadlift,bench_press,True,deadlift_10;deadlift_11;deadlift_13;deadlift_14;deadlift_15;deadlift_16;deadlift_17;deadlift_18;deadlift_19;deadlift_20;deadlift_21;deadlift_23;deadlift_24,bench press_30;bench press_35
+G071,G295,0.738,tricep_dips,tricep_dips,False,tricep dips_12;tricep dips_13;tricep dips_15,tricep dips_14
+G236,G240,0.738,lat_pulldown,lat_pulldown,False,lat pulldown_40,lat pulldown_51
+G159,G302,0.738,tricep_pushdown,tricep_pushdown,False,tricep pushdown_34;tricep pushdown_35,tricep pushdown_46
+G206,G285,0.738,chest_fly_machine,shoulder_press,True,chest fly machine_5,shoulder press_17
+G011,G189,0.737,bench_press;incline_bench_press,bench_press,True,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,bench press_54
+G207,G208,0.737,chest_fly_machine,chest_fly_machine,False,chest fly machine_6,chest fly machine_7
+G008,G236,0.737,lat_pulldown,lat_pulldown,False,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,lat pulldown_40
+G016,G100,0.737,lat_pulldown;tricep_dips,deadlift,True,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19,deadlift_6;deadlift_9
+G131,G265,0.736,push_up,push_up,False,push-up_41;push-up_46,push-up_20
+G042,G043,0.736,tricep_pushdown,tricep_pushdown,False,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29
+G195,G203,0.736,chest_fly_machine,chest_fly_machine,False,chest fly machine_1,chest fly machine_26
+G044,G297,0.736,tricep_pushdown,tricep_dips,True,tricep pushdown_47;tricep pushdown_48;tricep pushdown_49;tricep pushdown_50,tricep dips_2
+G061,G254,0.736,plank,plank,False,plank_2;plank_3;plank_4,plank_7
+G103,G215,0.736,decline_bench_press,decline_bench_press,False,dbp_8;dbp_9,dbp_5
+G017,G205,0.736,lat_pulldown,chest_fly_machine,True,lat pulldown_32;lat pulldown_34;lat pulldown_35;lat pulldown_36;lat pulldown_37;lat pulldown_38,chest fly machine_4
+G047,G103,0.735,bench_press;incline_bench_press,decline_bench_press,True,bench press_57;incline bench press_1;incline bench press_14,dbp_8;dbp_9
+G245,G298,0.735,leg_extension,tricep_dips,True,leg extension_18,tricep dips_20
+G075,G296,0.735,barbell_biceps_curl,tricep_dips,True,barbell biceps curl_13;barbell biceps curl_40,tricep dips_16
+G108,G112,0.735,incline_bench_press,incline_bench_press,False,incline bench press_12;incline bench press_13,incline bench press_7;incline bench press_8
+G088,G189,0.735,bench_press,bench_press,False,bench press_30;bench press_35,bench press_54
+G153,G298,0.735,tricep_pushdown,tricep_dips,True,tricep pushdown_11;tricep pushdown_12,tricep dips_20
+G050,G082,0.735,chest_fly_machine,bench_press,True,chest fly machine_19;chest fly machine_20;chest fly machine_21,bench press_1;bench press_2
+G038,G130,0.735,push_up,push_up,False,push-up_42;push-up_44;push-up_45;push-up_47,push-up_36;push-up_38
+G034,G118,0.735,leg_extension,leg_extension,False,leg extension_10;leg extension_11;leg extension_14;leg extension_15,leg extension_12;leg extension_9
+G104,G120,0.735,hammer_curl,leg_extension,True,hammer curl_3;hammer curl_6,leg extension_3;leg extension_6
+G103,G144,0.735,decline_bench_press,squat,True,dbp_8;dbp_9,squat_12;squat_9
+G285,G286,0.735,shoulder_press,shoulder_press,False,shoulder press_17,shoulder press_5
+G069,G292,0.734,t_bar_row,t_bar_row,False,t bar row_18;t bar row_19;t bar row_21,t bar row_20
+G066,G278,0.734,russian_twist,russian_twist,False,russian twist_7;russian twist_8;russian twist_9,russian twist_10
+G059,G248,0.734,leg_raises,leg_raises,False,leg raises_10;leg raises_12;leg raises_9,leg raises_14
+G088,G094,0.734,bench_press,bench_press;incline_bench_press,True,bench press_30;bench press_35,bench press_7;incline bench press_33
+G015,G039,0.734,hammer_curl;lateral_raise,shoulder_press,True,hammer curl_2;hammer curl_5;lateral raise_1;lateral raise_2;lateral raise_4;lateral raise_5,shoulder press_1;shoulder press_2;shoulder press_3;shoulder press_4
+G057,G141,0.734,lat_pulldown,shoulder_press,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,shoulder press_6;shoulder press_7
+G137,G275,0.734,romanian_deadlift,romanian_deadlift,False,romanian deadlift_12;romanian deadlift_13,romanian deadlift_10
+G297,G298,0.734,tricep_dips,tricep_dips,False,tricep dips_2,tricep dips_20
+G024,G143,0.734,romanian_deadlift;squat,squat,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,squat_11;squat_16
+G044,G300,0.734,tricep_pushdown,tricep_pushdown,False,tricep pushdown_47;tricep pushdown_48;tricep pushdown_49;tricep pushdown_50,tricep pushdown_19
+G181,G192,0.734,bench_press,bench_press,False,bench press_42,bench press_6
+G105,G148,0.734,hammer_curl,t_bar_row,True,hammer curl_4;hammer curl_7,t bar row_4;t bar row_7
+G088,G233,0.734,bench_press,incline_bench_press,True,bench press_30;bench press_35,incline bench press_3
+G104,G121,0.733,hammer_curl,leg_raises,True,hammer curl_3;hammer curl_6,leg raises_1;leg raises_6
+G231,G244,0.733,incline_bench_press,leg_extension,True,incline bench press_26,leg extension_17
+G018,G021,0.733,lateral_raise,barbell_biceps_curl;lateral_raise,True,lateral raise_21;lateral raise_22;lateral raise_24;lateral raise_25;lateral raise_27;lateral raise_30,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16
+G117,G148,0.733,leg_extension,t_bar_row,True,leg extension_1;leg extension_4,t bar row_4;t bar row_7
+G240,G296,0.733,lat_pulldown,tricep_dips,True,lat pulldown_51,tricep dips_16
+G144,G209,0.733,squat,deadlift,True,squat_12;squat_9,deadlift_25
+G195,G239,0.732,chest_fly_machine,lat_pulldown,True,chest fly machine_1,lat pulldown_45
+G047,G226,0.732,bench_press;incline_bench_press,hip_thrust,True,bench press_57;incline bench press_1;incline bench press_14,hip thrust_6
+G104,G216,0.732,hammer_curl,hammer_curl,False,hammer curl_3;hammer curl_6,hammer curl_1
+G111,G181,0.732,incline_bench_press,bench_press,True,incline bench press_4;incline bench press_5,bench press_42
+G021,G287,0.732,barbell_biceps_curl;lateral_raise,squat,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,squat_14
+G024,G302,0.732,romanian_deadlift;squat,tricep_pushdown,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,tricep pushdown_46
+G057,G239,0.732,lat_pulldown,lat_pulldown,False,lat pulldown_26;lat pulldown_27;lat pulldown_28,lat pulldown_45
+G057,G206,0.732,lat_pulldown,chest_fly_machine,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,chest fly machine_5
+G112,G237,0.732,incline_bench_press,lat_pulldown,True,incline bench press_7;incline bench press_8,lat pulldown_41
+G236,G238,0.731,lat_pulldown,lat_pulldown,False,lat pulldown_40,lat pulldown_43
+G127,G258,0.731,pull_up,pull_up,False,pull up_14;pull up_18,pull up_19
+G013,G198,0.731,chest_fly_machine,chest_fly_machine,False,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,chest fly machine_2
+G098,G245,0.731,deadlift,leg_extension,True,deadlift_26;deadlift_31,leg extension_18
+G055,G236,0.731,lat_pulldown,lat_pulldown,False,lat pulldown_21;lat pulldown_22;lat pulldown_4,lat pulldown_40
+G050,G286,0.731,chest_fly_machine,shoulder_press,True,chest fly machine_19;chest fly machine_20;chest fly machine_21,shoulder press_5
+G254,G272,0.731,plank,push_up,True,plank_7,push-up_48
+G119,G120,0.731,leg_extension,leg_extension,False,leg extension_2;leg extension_5,leg extension_3;leg extension_6
+G219,G220,0.731,hip_thrust,hip_thrust,False,hip thrust_11,hip thrust_13
+G011,G289,0.731,bench_press;incline_bench_press,squat,True,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,squat_27
+G025,G039,0.731,shoulder_press,shoulder_press,False,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,shoulder press_1;shoulder press_2;shoulder press_3;shoulder press_4
+G093,G146,0.73,bench_press,squat,True,bench press_60;bench press_61,squat_29;squat_8
+G084,G103,0.73,bench_press,decline_bench_press,True,bench press_19;bench press_20,dbp_8;dbp_9
+G016,G077,0.73,lat_pulldown;tricep_dips,barbell_biceps_curl,True,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19,barbell biceps curl_2;barbell biceps curl_3
+G102,G233,0.73,decline_bench_press,incline_bench_press,True,dbp_10;dbp_11,incline bench press_3
+G115,G225,0.73,lateral_raise,hip_thrust,True,lateral raise_18;lateral raise_28,hip thrust_5
+G116,G216,0.73,lateral_raise,hammer_curl,True,lateral raise_3;lateral raise_6,hammer curl_1
+G035,G259,0.73,pull_up,pull_up,False,pull up_1;pull up_2;pull up_3;pull up_4,pull up_20
+G104,G298,0.73,hammer_curl,tricep_dips,True,hammer curl_3;hammer curl_6,tricep dips_20
+G122,G296,0.73,leg_raises,tricep_dips,True,leg raises_18;leg raises_19,tricep dips_16
+G057,G153,0.73,lat_pulldown,tricep_pushdown,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,tricep pushdown_11;tricep pushdown_12
+G058,G206,0.73,leg_extension,chest_fly_machine,True,leg extension_13;leg extension_7;leg extension_8,chest fly machine_5
+G066,G122,0.73,russian_twist,leg_raises,True,russian twist_7;russian twist_8;russian twist_9,leg raises_18;leg raises_19
+G168,G289,0.73,barbell_biceps_curl,squat,True,barbell biceps curl_55,squat_27
+G171,G296,0.73,barbell_biceps_curl,tricep_dips,True,barbell biceps curl_6,tricep dips_16
+G167,G170,0.73,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_52,barbell biceps curl_59
+G144,G230,0.73,squat,incline_bench_press,True,squat_12;squat_9,incline bench press_22
+G057,G285,0.729,lat_pulldown,shoulder_press,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,shoulder press_17
+G098,G145,0.729,deadlift,squat,True,deadlift_26;deadlift_31,squat_25;squat_26
+G008,G108,0.729,lat_pulldown,incline_bench_press,True,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,incline bench press_12;incline bench press_13
+G185,G192,0.729,bench_press,bench_press,False,bench press_46,bench press_6
+G192,G227,0.729,bench_press,incline_bench_press,True,bench press_6,incline bench press_2
+G142,G239,0.729,shoulder_press,lat_pulldown,True,shoulder press_8;shoulder press_9,lat pulldown_45
+G064,G268,0.729,push_up,push_up,False,push-up_28;push-up_30;push-up_34,push-up_32
+G085,G231,0.729,bench_press,incline_bench_press,True,bench press_22;bench press_23,incline bench press_26
+G025,G285,0.729,shoulder_press,shoulder_press,False,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,shoulder press_17
+G013,G025,0.729,chest_fly_machine,shoulder_press,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14
+G065,G271,0.728,push_up,push_up,False,push-up_37;push-up_39;push-up_40,push-up_43
+G017,G241,0.728,lat_pulldown,lateral_raise,True,lat pulldown_32;lat pulldown_34;lat pulldown_35;lat pulldown_36;lat pulldown_37;lat pulldown_38,lateral raise_10
+G059,G060,0.728,leg_raises,leg_raises,False,leg raises_10;leg raises_12;leg raises_9,leg raises_11;leg raises_15;leg raises_8
+G100,G144,0.728,deadlift,squat,True,deadlift_6;deadlift_9,squat_12;squat_9
+G128,G254,0.728,push_up,plank,True,push-up_19;push-up_21,plank_7
+G160,G303,0.728,tricep_pushdown,tricep_pushdown,False,tricep pushdown_4;tricep pushdown_5,tricep pushdown_6
+G021,G144,0.728,barbell_biceps_curl;lateral_raise,squat,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,squat_12;squat_9
+G137,G159,0.728,romanian_deadlift,tricep_pushdown,True,romanian deadlift_12;romanian deadlift_13,tricep pushdown_34;tricep pushdown_35
+G035,G036,0.728,pull_up,pull_up,False,pull up_1;pull up_2;pull up_3;pull up_4,pull up_10;pull up_11;pull up_12;pull up_13
+G042,G044,0.728,tricep_pushdown,tricep_pushdown,False,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,tricep pushdown_47;tricep pushdown_48;tricep pushdown_49;tricep pushdown_50
+G016,G154,0.728,lat_pulldown;tricep_dips,tricep_pushdown,True,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19,tricep pushdown_16;tricep pushdown_17
+G108,G109,0.728,incline_bench_press,incline_bench_press,False,incline bench press_12;incline bench press_13,incline bench press_16;incline bench press_17
+G063,G265,0.727,push_up,push_up,False,push-up_17;push-up_23;push-up_25,push-up_20
+G057,G154,0.727,lat_pulldown,tricep_pushdown,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,tricep pushdown_16;tricep pushdown_17
+G013,G159,0.727,chest_fly_machine,tricep_pushdown,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,tricep pushdown_34;tricep pushdown_35
+G004,G254,0.727,push_up,plank,True,push-up_1;push-up_2;push-up_3;push-up_4;push-up_5;push-up_6;push-up_7;push-up_8;push-up_9,plank_7
+G016,G146,0.727,lat_pulldown;tricep_dips,squat,True,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19,squat_29;squat_8
+G180,G185,0.727,bench_press,bench_press,False,bench press_39,bench press_46
+G004,G023,0.727,push_up,push_up,False,push-up_1;push-up_2;push-up_3;push-up_4;push-up_5;push-up_6;push-up_7;push-up_8;push-up_9,push-up_10;push-up_11;push-up_12;push-up_13;push-up_14
+G133,G151,0.727,push_up,tricep_dips,True,push-up_52;push-up_55,tricep dips_7;tricep dips_8
+G185,G228,0.727,bench_press,incline_bench_press,True,bench press_46,incline bench press_20
+G094,G177,0.727,bench_press;incline_bench_press,bench_press,True,bench press_7;incline bench press_33,bench press_18
+G030,G103,0.727,decline_bench_press,decline_bench_press,False,dbp_2;dbp_3;dbp_6;dbp_7,dbp_8;dbp_9
+G013,G016,0.727,chest_fly_machine,lat_pulldown;tricep_dips,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19
+G015,G104,0.727,hammer_curl;lateral_raise,hammer_curl,True,hammer curl_2;hammer curl_5;lateral raise_1;lateral raise_2;lateral raise_4;lateral raise_5,hammer curl_3;hammer curl_6
+G236,G261,0.727,lat_pulldown,pull_up,True,lat pulldown_40,pull up_22
+G108,G237,0.727,incline_bench_press,lat_pulldown,True,incline bench press_12;incline bench press_13,lat pulldown_41
+G088,G215,0.727,bench_press,decline_bench_press,True,bench press_30;bench press_35,dbp_5
+G056,G234,0.727,lat_pulldown,incline_bench_press,True,lat pulldown_23;lat pulldown_24;lat pulldown_5,incline bench press_9
+G252,G254,0.726,plank,plank,False,plank_5,plank_7
+G134,G253,0.726,push_up,plank,True,push-up_54;push-up_56,plank_6
+G030,G228,0.726,decline_bench_press,incline_bench_press,True,dbp_2;dbp_3;dbp_6;dbp_7,incline bench press_20
+G220,G226,0.726,hip_thrust,hip_thrust,False,hip thrust_13,hip thrust_6
+G013,G082,0.726,chest_fly_machine,bench_press,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,bench press_1;bench press_2
+G025,G237,0.726,shoulder_press,lat_pulldown,True,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,lat pulldown_41
+G120,G121,0.726,leg_extension,leg_raises,True,leg extension_3;leg extension_6,leg raises_1;leg raises_6
+G231,G285,0.726,incline_bench_press,shoulder_press,True,incline bench press_26,shoulder press_17
+G121,G297,0.725,leg_raises,tricep_dips,True,leg raises_1;leg raises_6,tricep dips_2
+G108,G234,0.725,incline_bench_press,incline_bench_press,False,incline bench press_12;incline bench press_13,incline bench press_9
+G034,G228,0.725,leg_extension,incline_bench_press,True,leg extension_10;leg extension_11;leg extension_14;leg extension_15,incline bench press_20
+G143,G144,0.725,squat,squat,False,squat_11;squat_16,squat_12;squat_9
+G047,G191,0.725,bench_press;incline_bench_press,bench_press,True,bench press_57;incline bench press_1;incline bench press_14,bench press_59
+G043,G302,0.725,tricep_pushdown,tricep_pushdown,False,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29,tricep pushdown_46
+G024,G145,0.725,romanian_deadlift;squat,squat,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,squat_25;squat_26
+G262,G263,0.725,pull_up,pull_up,False,pull up_8,pull up_9
+G048,G232,0.724,bench_press;incline_bench_press;squat,incline_bench_press,True,bench press_58;incline bench press_6;squat_13,incline bench press_29
+G254,G274,0.724,plank,push_up,True,plank_7,push-up_50
+G053,G228,0.724,incline_bench_press,incline_bench_press,False,incline bench press_10;incline bench press_11;incline bench press_15,incline bench press_20
+G009,G018,0.724,lateral_raise,lateral_raise,False,lateral raise_31;lateral raise_32;lateral raise_33;lateral raise_34;lateral raise_35;lateral raise_36;lateral raise_37,lateral raise_21;lateral raise_22;lateral raise_24;lateral raise_25;lateral raise_27;lateral raise_30
+G055,G108,0.724,lat_pulldown,incline_bench_press,True,lat pulldown_21;lat pulldown_22;lat pulldown_4,incline bench press_12;incline bench press_13
+G037,G063,0.724,push_up,push_up,False,push-up_15;push-up_16;push-up_22;push-up_24,push-up_17;push-up_23;push-up_25
+G162,G167,0.724,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_41,barbell biceps curl_52
+G267,G270,0.724,push_up,push_up,False,push-up_31,push-up_35
+G060,G247,0.724,leg_raises,leg_raises,False,leg raises_11;leg raises_15;leg raises_8,leg raises_13
+G011,G088,0.724,bench_press;incline_bench_press,bench_press,True,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,bench press_30;bench press_35
+G194,G233,0.724,bench_press,incline_bench_press,True,bench press_9,incline bench press_3
+G011,G177,0.723,bench_press;incline_bench_press,bench_press,True,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,bench press_18
+G191,G232,0.723,bench_press,incline_bench_press,True,bench press_59,incline bench press_29
+G124,G146,0.723,leg_raises,squat,True,leg raises_20;leg raises_21,squat_29;squat_8
+G037,G132,0.723,push_up,push_up,False,push-up_15;push-up_16;push-up_22;push-up_24,push-up_51;push-up_53
+G274,G280,0.723,push_up,russian_twist,True,push-up_50,russian twist_4
+G003,G077,0.723,lateral_raise,barbell_biceps_curl,True,lateral raise_13;lateral raise_14;lateral raise_15;lateral raise_17;lateral raise_19;lateral raise_20;lateral raise_23;lateral raise_26;lateral raise_7;lateral raise_8,barbell biceps curl_2;barbell biceps curl_3
+G105,G116,0.723,hammer_curl,lateral_raise,True,hammer curl_4;hammer curl_7,lateral raise_3;lateral raise_6
+G230,G286,0.723,incline_bench_press,shoulder_press,True,incline bench press_22,shoulder press_5
+G013,G020,0.723,chest_fly_machine,squat,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,squat_1;squat_2;squat_3;squat_4;squat_5;squat_6
+G115,G161,0.722,lateral_raise,barbell_biceps_curl,True,lateral raise_18;lateral raise_28,barbell biceps curl_4
+G105,G159,0.722,hammer_curl,tricep_pushdown,True,hammer curl_4;hammer curl_7,tricep pushdown_34;tricep pushdown_35
+G288,G289,0.722,squat,squat,False,squat_20,squat_27
+G124,G261,0.722,leg_raises,pull_up,True,leg raises_20;leg raises_21,pull up_22
+G156,G200,0.722,tricep_pushdown,chest_fly_machine,True,tricep pushdown_26;tricep pushdown_27,chest fly machine_23
+G011,G111,0.722,bench_press;incline_bench_press,incline_bench_press,True,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,incline bench press_4;incline bench press_5
+G053,G238,0.722,incline_bench_press,lat_pulldown,True,incline bench press_10;incline bench press_11;incline bench press_15,lat pulldown_43
+G044,G104,0.722,tricep_pushdown,hammer_curl,True,tricep pushdown_47;tricep pushdown_48;tricep pushdown_49;tricep pushdown_50,hammer curl_3;hammer curl_6
+G179,G286,0.722,bench_press,shoulder_press,True,bench press_3,shoulder press_5
+G008,G057,0.722,lat_pulldown,lat_pulldown,False,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,lat pulldown_26;lat pulldown_27;lat pulldown_28
+G088,G229,0.722,bench_press,incline_bench_press,True,bench press_30;bench press_35,incline bench press_21
+G149,G297,0.722,tricep_dips,tricep_dips,False,tricep dips_3;tricep dips_4,tricep dips_2
+G232,G233,0.721,incline_bench_press,incline_bench_press,False,incline bench press_29,incline bench press_3
+G113,G240,0.721,lat_pulldown,lat_pulldown,False,lat pulldown_15;lat pulldown_7,lat pulldown_51
+G057,G195,0.721,lat_pulldown,chest_fly_machine,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,chest fly machine_1
+G110,G232,0.721,incline_bench_press,incline_bench_press,False,incline bench press_18;incline bench press_19,incline bench press_29
+G084,G194,0.721,bench_press,bench_press,False,bench press_19;bench press_20,bench press_9
+G090,G176,0.721,bench_press,bench_press,False,bench press_4;bench press_5,bench press_17
+G057,G261,0.721,lat_pulldown,pull_up,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,pull up_22
+G233,G261,0.721,incline_bench_press,pull_up,True,incline bench press_3,pull up_22
+G099,G211,0.721,deadlift,deadlift,False,deadlift_27;deadlift_30,deadlift_29
+G024,G093,0.721,romanian_deadlift;squat,bench_press,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,bench press_60;bench press_61
+G043,G159,0.72,tricep_pushdown,tricep_pushdown,False,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29,tricep pushdown_34;tricep pushdown_35
+G200,G208,0.72,chest_fly_machine,chest_fly_machine,False,chest fly machine_23,chest fly machine_7
+G055,G237,0.72,lat_pulldown,lat_pulldown,False,lat pulldown_21;lat pulldown_22;lat pulldown_4,lat pulldown_41
+G024,G208,0.72,romanian_deadlift;squat,chest_fly_machine,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,chest fly machine_7
+G152,G302,0.72,tricep_pushdown,tricep_pushdown,False,tricep pushdown_10;tricep pushdown_9,tricep pushdown_46
+G043,G161,0.72,tricep_pushdown,barbell_biceps_curl,True,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29,barbell biceps curl_4
+G024,G050,0.72,romanian_deadlift;squat,chest_fly_machine,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,chest fly machine_19;chest fly machine_20;chest fly machine_21
+G057,G240,0.72,lat_pulldown,lat_pulldown,False,lat pulldown_26;lat pulldown_27;lat pulldown_28,lat pulldown_51
+G111,G233,0.72,incline_bench_press,incline_bench_press,False,incline bench press_4;incline bench press_5,incline bench press_3
+G025,G159,0.72,shoulder_press,tricep_pushdown,True,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,tricep pushdown_34;tricep pushdown_35
+G120,G123,0.72,leg_extension,leg_raises,True,leg extension_3;leg extension_6,leg raises_2;leg raises_5
+G019,G034,0.72,leg_extension,leg_extension,False,leg extension_19;leg extension_20;leg extension_21;leg extension_23;leg extension_24;leg extension_25,leg extension_10;leg extension_11;leg extension_14;leg extension_15
+G112,G233,0.72,incline_bench_press,incline_bench_press,False,incline bench press_7;incline bench press_8,incline bench press_3
+G004,G038,0.72,push_up,push_up,False,push-up_1;push-up_2;push-up_3;push-up_4;push-up_5;push-up_6;push-up_7;push-up_8;push-up_9,push-up_42;push-up_44;push-up_45;push-up_47
+G024,G042,0.72,romanian_deadlift;squat,tricep_pushdown,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21
+G137,G209,0.72,romanian_deadlift,deadlift,True,romanian deadlift_12;romanian deadlift_13,deadlift_25
+G146,G287,0.72,squat,squat,False,squat_29;squat_8,squat_14
+G163,G290,0.719,barbell_biceps_curl,squat,True,barbell biceps curl_43,squat_28
+G042,G057,0.719,tricep_pushdown,lat_pulldown,True,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,lat pulldown_26;lat pulldown_27;lat pulldown_28
+G183,G226,0.719,bench_press,hip_thrust,True,bench press_44,hip thrust_6
+G006,G122,0.719,hammer_curl;tricep_pushdown,leg_raises,True,hammer curl_10;hammer curl_8;hammer curl_9;tricep pushdown_41;tricep pushdown_42;tricep pushdown_43;tricep pushdown_44,leg raises_18;leg raises_19
+G058,G153,0.719,leg_extension,tricep_pushdown,True,leg extension_13;leg extension_7;leg extension_8,tricep pushdown_11;tricep pushdown_12
+G058,G118,0.719,leg_extension,leg_extension,False,leg extension_13;leg extension_7;leg extension_8,leg extension_12;leg extension_9
+G128,G274,0.719,push_up,push_up,False,push-up_19;push-up_21,push-up_50
+G021,G043,0.719,barbell_biceps_curl;lateral_raise,tricep_pushdown,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29
+G195,G231,0.719,chest_fly_machine,incline_bench_press,True,chest fly machine_1,incline bench press_26
+G009,G043,0.719,lateral_raise,tricep_pushdown,True,lateral raise_31;lateral raise_32;lateral raise_33;lateral raise_34;lateral raise_35;lateral raise_36;lateral raise_37,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29
+G153,G299,0.719,tricep_pushdown,tricep_pushdown,False,tricep pushdown_11;tricep pushdown_12,tricep pushdown_18
+G019,G206,0.719,leg_extension,chest_fly_machine,True,leg extension_19;leg extension_20;leg extension_21;leg extension_23;leg extension_24;leg extension_25,chest fly machine_5
+G042,G159,0.719,tricep_pushdown,tricep_pushdown,False,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,tricep pushdown_34;tricep pushdown_35
+G026,G298,0.719,t_bar_row,tricep_dips,True,t bar row_1;t bar row_2;t bar row_3;t bar row_5;t bar row_6,tricep dips_20
+G120,G298,0.719,leg_extension,tricep_dips,True,leg extension_3;leg extension_6,tricep dips_20
+G013,G193,0.719,chest_fly_machine,bench_press,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,bench press_8
+G030,G231,0.719,decline_bench_press,incline_bench_press,True,dbp_2;dbp_3;dbp_6;dbp_7,incline bench press_26
+G024,G122,0.719,romanian_deadlift;squat,leg_raises,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,leg raises_18;leg raises_19
+G100,G146,0.719,deadlift,squat,True,deadlift_6;deadlift_9,squat_29;squat_8
+G003,G063,0.719,lateral_raise,push_up,True,lateral raise_13;lateral raise_14;lateral raise_15;lateral raise_17;lateral raise_19;lateral raise_20;lateral raise_23;lateral raise_26;lateral raise_7;lateral raise_8,push-up_17;push-up_23;push-up_25
+G029,G185,0.718,bench_press;incline_bench_press,bench_press,True,bench press_28;incline bench press_23;incline bench press_24;incline bench press_25,bench press_46
+G093,G186,0.718,bench_press,bench_press,False,bench press_60;bench press_61,bench press_49
+G112,G231,0.718,incline_bench_press,incline_bench_press,False,incline bench press_7;incline bench press_8,incline bench press_26
+G074,G146,0.718,barbell_biceps_curl,squat,True,barbell biceps curl_12;barbell biceps curl_7,squat_29;squat_8
+G037,G038,0.718,push_up,push_up,False,push-up_15;push-up_16;push-up_22;push-up_24,push-up_42;push-up_44;push-up_45;push-up_47
+G205,G241,0.718,chest_fly_machine,lateral_raise,True,chest fly machine_4,lateral raise_10
+G050,G144,0.718,chest_fly_machine,squat,True,chest fly machine_19;chest fly machine_20;chest fly machine_21,squat_12;squat_9
+G177,G229,0.718,bench_press,incline_bench_press,True,bench press_18,incline bench press_21
+G148,G206,0.718,t_bar_row,chest_fly_machine,True,t bar row_4;t bar row_7,chest fly machine_5
+G152,G159,0.718,tricep_pushdown,tricep_pushdown,False,tricep pushdown_10;tricep pushdown_9,tricep pushdown_34;tricep pushdown_35
+G063,G253,0.718,push_up,plank,True,push-up_17;push-up_23;push-up_25,plank_6
+G009,G206,0.718,lateral_raise,chest_fly_machine,True,lateral raise_31;lateral raise_32;lateral raise_33;lateral raise_34;lateral raise_35;lateral raise_36;lateral raise_37,chest fly machine_5
+G020,G125,0.718,squat,leg_raises,True,squat_1;squat_2;squat_3;squat_4;squat_5;squat_6,leg raises_3;leg raises_4
+G011,G084,0.718,bench_press;incline_bench_press,bench_press,True,bench press_16;incline bench press_27;incline bench press_28;incline bench press_30;incline bench press_31;incline bench press_32,bench press_19;bench press_20
+G103,G111,0.718,decline_bench_press,incline_bench_press,True,dbp_8;dbp_9,incline bench press_4;incline bench press_5
+G101,G277,0.718,deadlift,romanian_deadlift,True,deadlift_7;deadlift_8,romanian deadlift_6
+G252,G274,0.718,plank,push_up,True,plank_5,push-up_50
+G137,G195,0.717,romanian_deadlift,chest_fly_machine,True,romanian deadlift_12;romanian deadlift_13,chest fly machine_1
+G179,G206,0.717,bench_press,chest_fly_machine,True,bench press_3,chest fly machine_5
+G013,G024,0.717,chest_fly_machine,romanian_deadlift;squat,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15
+G195,G298,0.717,chest_fly_machine,tricep_dips,True,chest fly machine_1,tricep dips_20
+G201,G284,0.717,chest_fly_machine,shoulder_press,True,chest fly machine_24,shoulder press_16
+G024,G045,0.717,romanian_deadlift;squat,barbell_biceps_curl,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,barbell biceps curl_1;barbell biceps curl_10;barbell biceps curl_8
+G119,G125,0.717,leg_extension,leg_raises,True,leg extension_2;leg extension_5,leg raises_3;leg raises_4
+G069,G105,0.717,t_bar_row,hammer_curl,True,t bar row_18;t bar row_19;t bar row_21,hammer curl_4;hammer curl_7
+G008,G055,0.717,lat_pulldown,lat_pulldown,False,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,lat pulldown_21;lat pulldown_22;lat pulldown_4
+G119,G121,0.717,leg_extension,leg_raises,True,leg extension_2;leg extension_5,leg raises_1;leg raises_6
+G156,G157,0.717,tricep_pushdown,tricep_pushdown,False,tricep pushdown_26;tricep pushdown_27,tricep pushdown_30;tricep pushdown_31
+G154,G300,0.717,tricep_pushdown,tricep_pushdown,False,tricep pushdown_16;tricep pushdown_17,tricep pushdown_19
+G063,G133,0.717,push_up,push_up,False,push-up_17;push-up_23;push-up_25,push-up_52;push-up_55
+G024,G098,0.717,romanian_deadlift;squat,deadlift,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,deadlift_26;deadlift_31
+G088,G232,0.716,bench_press,incline_bench_press,True,bench press_30;bench press_35,incline bench press_29
+G043,G146,0.716,tricep_pushdown,squat,True,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29,squat_29;squat_8
+G180,G233,0.716,bench_press,incline_bench_press,True,bench press_39,incline bench press_3
+G088,G096,0.716,bench_press,deadlift,True,bench press_30;bench press_35,deadlift_1;deadlift_2
+G016,G075,0.716,lat_pulldown;tricep_dips,barbell_biceps_curl,True,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19,barbell biceps curl_13;barbell biceps curl_40
+G137,G276,0.716,romanian_deadlift,romanian_deadlift,False,romanian deadlift_12;romanian deadlift_13,romanian deadlift_5
+G024,G206,0.716,romanian_deadlift;squat,chest_fly_machine,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,chest fly machine_5
+G017,G055,0.716,lat_pulldown,lat_pulldown,False,lat pulldown_32;lat pulldown_34;lat pulldown_35;lat pulldown_36;lat pulldown_37;lat pulldown_38,lat pulldown_21;lat pulldown_22;lat pulldown_4
+G018,G024,0.716,lateral_raise,romanian_deadlift;squat,True,lateral raise_21;lateral raise_22;lateral raise_24;lateral raise_25;lateral raise_27;lateral raise_30,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15
+G058,G298,0.716,leg_extension,tricep_dips,True,leg extension_13;leg extension_7;leg extension_8,tricep dips_20
+G162,G235,0.716,barbell_biceps_curl,lat_pulldown,True,barbell biceps curl_41,lat pulldown_33
+G030,G102,0.716,decline_bench_press,decline_bench_press,False,dbp_2;dbp_3;dbp_6;dbp_7,dbp_10;dbp_11
+G030,G180,0.716,decline_bench_press,bench_press,True,dbp_2;dbp_3;dbp_6;dbp_7,bench press_39
+G025,G235,0.716,shoulder_press,lat_pulldown,True,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,lat pulldown_33
+G025,G142,0.716,shoulder_press,shoulder_press,False,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,shoulder press_8;shoulder press_9
+G008,G025,0.715,lat_pulldown,shoulder_press,True,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14
+G055,G261,0.715,lat_pulldown,pull_up,True,lat pulldown_21;lat pulldown_22;lat pulldown_4,pull up_22
+G159,G300,0.715,tricep_pushdown,tricep_pushdown,False,tricep pushdown_34;tricep pushdown_35,tricep pushdown_19
+G132,G254,0.715,push_up,plank,True,push-up_51;push-up_53,plank_7
+G167,G168,0.715,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_52,barbell biceps curl_55
+G239,G261,0.715,lat_pulldown,pull_up,True,lat pulldown_45,pull up_22
+G026,G121,0.715,t_bar_row,leg_raises,True,t bar row_1;t bar row_2;t bar row_3;t bar row_5;t bar row_6,leg raises_1;leg raises_6
+G169,G170,0.715,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_58,barbell biceps curl_59
+G238,G285,0.715,lat_pulldown,shoulder_press,True,lat pulldown_43,shoulder press_17
+G192,G233,0.715,bench_press,incline_bench_press,True,bench press_6,incline bench press_3
+G016,G057,0.715,lat_pulldown;tricep_dips,lat_pulldown,True,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19,lat pulldown_26;lat pulldown_27;lat pulldown_28
+G003,G278,0.715,lateral_raise,russian_twist,True,lateral raise_13;lateral raise_14;lateral raise_15;lateral raise_17;lateral raise_19;lateral raise_20;lateral raise_23;lateral raise_26;lateral raise_7;lateral raise_8,russian twist_10
+G200,G283,0.715,chest_fly_machine,shoulder_press,True,chest fly machine_23,shoulder press_15
+G013,G154,0.714,chest_fly_machine,tricep_pushdown,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,tricep pushdown_16;tricep pushdown_17
+G020,G057,0.714,squat,lat_pulldown,True,squat_1;squat_2;squat_3;squat_4;squat_5;squat_6,lat pulldown_26;lat pulldown_27;lat pulldown_28
+G141,G290,0.714,shoulder_press,squat,True,shoulder press_6;shoulder press_7,squat_28
+G017,G285,0.714,lat_pulldown,shoulder_press,True,lat pulldown_32;lat pulldown_34;lat pulldown_35;lat pulldown_36;lat pulldown_37;lat pulldown_38,shoulder press_17
+G137,G302,0.714,romanian_deadlift,tricep_pushdown,True,romanian deadlift_12;romanian deadlift_13,tricep pushdown_46
+G194,G227,0.714,bench_press,incline_bench_press,True,bench press_9,incline bench press_2
+G013,G195,0.714,chest_fly_machine,chest_fly_machine,False,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,chest fly machine_1
+G042,G073,0.714,tricep_pushdown,tricep_pushdown,False,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,tricep pushdown_38;tricep pushdown_39;tricep pushdown_40
+G208,G245,0.714,chest_fly_machine,leg_extension,True,chest fly machine_7,leg extension_18
+G069,G231,0.714,t_bar_row,incline_bench_press,True,t bar row_18;t bar row_19;t bar row_21,incline bench press_26
+G195,G227,0.714,chest_fly_machine,incline_bench_press,True,chest fly machine_1,incline bench press_2
+G104,G302,0.714,hammer_curl,tricep_pushdown,True,hammer curl_3;hammer curl_6,tricep pushdown_46
+G004,G131,0.714,push_up,push_up,False,push-up_1;push-up_2;push-up_3;push-up_4;push-up_5;push-up_6;push-up_7;push-up_8;push-up_9,push-up_41;push-up_46
+G055,G124,0.713,lat_pulldown,leg_raises,True,lat pulldown_21;lat pulldown_22;lat pulldown_4,leg raises_20;leg raises_21
+G142,G244,0.713,shoulder_press,leg_extension,True,shoulder press_8;shoulder press_9,leg extension_17
+G055,G112,0.713,lat_pulldown,incline_bench_press,True,lat pulldown_21;lat pulldown_22;lat pulldown_4,incline bench press_7;incline bench press_8
+G122,G238,0.713,leg_raises,lat_pulldown,True,leg raises_18;leg raises_19,lat pulldown_43
+G042,G156,0.713,tricep_pushdown,tricep_pushdown,False,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,tricep pushdown_26;tricep pushdown_27
+G124,G153,0.713,leg_raises,tricep_pushdown,True,leg raises_20;leg raises_21,tricep pushdown_11;tricep pushdown_12
+G021,G100,0.713,barbell_biceps_curl;lateral_raise,deadlift,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,deadlift_6;deadlift_9
+G121,G148,0.713,leg_raises,t_bar_row,True,leg raises_1;leg raises_6,t bar row_4;t bar row_7
+G228,G231,0.713,incline_bench_press,incline_bench_press,False,incline bench press_20,incline bench press_26
+G042,G302,0.713,tricep_pushdown,tricep_pushdown,False,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,tricep pushdown_46
+G105,G297,0.713,hammer_curl,tricep_dips,True,hammer curl_4;hammer curl_7,tricep dips_2
+G043,G209,0.713,tricep_pushdown,deadlift,True,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29,deadlift_25
+G025,G055,0.712,shoulder_press,lat_pulldown,True,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,lat pulldown_21;lat pulldown_22;lat pulldown_4
+G003,G122,0.712,lateral_raise,leg_raises,True,lateral raise_13;lateral raise_14;lateral raise_15;lateral raise_17;lateral raise_19;lateral raise_20;lateral raise_23;lateral raise_26;lateral raise_7;lateral raise_8,leg raises_18;leg raises_19
+G026,G105,0.712,t_bar_row,hammer_curl,True,t bar row_1;t bar row_2;t bar row_3;t bar row_5;t bar row_6,hammer curl_4;hammer curl_7
+G062,G255,0.712,pull_up,pull_up,False,pull up_5;pull up_6;pull up_7,pull up_15
+G027,G300,0.712,tricep_pushdown,tricep_pushdown,False,tricep pushdown_3;tricep pushdown_36;tricep pushdown_37;tricep pushdown_7;tricep pushdown_8,tricep pushdown_19
+G215,G232,0.712,decline_bench_press,incline_bench_press,True,dbp_5,incline bench press_29
+G036,G249,0.712,pull_up,leg_raises,True,pull up_10;pull up_11;pull up_12;pull up_13,leg raises_16
+G141,G239,0.712,shoulder_press,lat_pulldown,True,shoulder press_6;shoulder press_7,lat pulldown_45
+G125,G297,0.712,leg_raises,tricep_dips,True,leg raises_3;leg raises_4,tricep dips_2
+G156,G302,0.712,tricep_pushdown,tricep_pushdown,False,tricep pushdown_26;tricep pushdown_27,tricep pushdown_46
+G004,G037,0.712,push_up,push_up,False,push-up_1;push-up_2;push-up_3;push-up_4;push-up_5;push-up_6;push-up_7;push-up_8;push-up_9,push-up_15;push-up_16;push-up_22;push-up_24
+G244,G285,0.711,leg_extension,shoulder_press,True,leg extension_17,shoulder press_17
+G045,G290,0.711,barbell_biceps_curl,squat,True,barbell biceps curl_1;barbell biceps curl_10;barbell biceps curl_8,squat_28
+G016,G171,0.711,lat_pulldown;tricep_dips,barbell_biceps_curl,True,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19,barbell biceps curl_6
+G130,G272,0.711,push_up,push_up,False,push-up_36;push-up_38,push-up_48
+G019,G120,0.711,leg_extension,leg_extension,False,leg extension_19;leg extension_20;leg extension_21;leg extension_23;leg extension_24;leg extension_25,leg extension_3;leg extension_6
+G180,G238,0.711,bench_press,lat_pulldown,True,bench press_39,lat pulldown_43
+G013,G227,0.711,chest_fly_machine,incline_bench_press,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,incline bench press_2
+G088,G103,0.711,bench_press,decline_bench_press,True,bench press_30;bench press_35,dbp_8;dbp_9
+G111,G185,0.711,incline_bench_press,bench_press,True,incline bench press_4;incline bench press_5,bench press_46
+G009,G146,0.711,lateral_raise,squat,True,lateral raise_31;lateral raise_32;lateral raise_33;lateral raise_34;lateral raise_35;lateral raise_36;lateral raise_37,squat_29;squat_8
+G096,G168,0.711,deadlift,barbell_biceps_curl,True,deadlift_1;deadlift_2,barbell biceps curl_55
+G070,G295,0.711,tricep_dips,tricep_dips,False,tricep dips_10;tricep dips_11;tricep dips_9,tricep dips_14
+G042,G157,0.71,tricep_pushdown,tricep_pushdown,False,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,tricep pushdown_30;tricep pushdown_31
+G042,G198,0.71,tricep_pushdown,chest_fly_machine,True,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,chest fly machine_2
+G073,G300,0.71,tricep_pushdown,tricep_pushdown,False,tricep pushdown_38;tricep pushdown_39;tricep pushdown_40,tricep pushdown_19
+G208,G285,0.71,chest_fly_machine,shoulder_press,True,chest fly machine_7,shoulder press_17
+G024,G057,0.71,romanian_deadlift;squat,lat_pulldown,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,lat pulldown_26;lat pulldown_27;lat pulldown_28
+G271,G272,0.71,push_up,push_up,False,push-up_43,push-up_48
+G091,G231,0.71,bench_press,incline_bench_press,True,bench press_40;bench press_41,incline bench press_26
+G136,G137,0.71,romanian_deadlift,romanian_deadlift,False,romanian deadlift_11;romanian deadlift_14,romanian deadlift_12;romanian deadlift_13
+G049,G057,0.71,chest_fly_machine,lat_pulldown,True,chest fly machine_16;chest fly machine_17;chest fly machine_18,lat pulldown_26;lat pulldown_27;lat pulldown_28
+G051,G096,0.71,deadlift,deadlift,False,deadlift_3;deadlift_4;deadlift_5,deadlift_1;deadlift_2
+G020,G044,0.71,squat,tricep_pushdown,True,squat_1;squat_2;squat_3;squat_4;squat_5;squat_6,tricep pushdown_47;tricep pushdown_48;tricep pushdown_49;tricep pushdown_50
+G019,G244,0.71,leg_extension,leg_extension,False,leg extension_19;leg extension_20;leg extension_21;leg extension_23;leg extension_24;leg extension_25,leg extension_17
+G055,G113,0.71,lat_pulldown,lat_pulldown,False,lat pulldown_21;lat pulldown_22;lat pulldown_4,lat pulldown_15;lat pulldown_7
+G237,G261,0.71,lat_pulldown,pull_up,True,lat pulldown_41,pull up_22
+G024,G152,0.71,romanian_deadlift;squat,tricep_pushdown,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,tricep pushdown_10;tricep pushdown_9
+G098,G302,0.71,deadlift,tricep_pushdown,True,deadlift_26;deadlift_31,tricep pushdown_46
+G143,G146,0.709,squat,squat,False,squat_11;squat_16,squat_29;squat_8
+G052,G200,0.709,hammer_curl,chest_fly_machine,True,hammer curl_17;hammer curl_18;hammer curl_19,chest fly machine_23
+G024,G148,0.709,romanian_deadlift;squat,t_bar_row,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,t bar row_4;t bar row_7
+G104,G123,0.709,hammer_curl,leg_raises,True,hammer curl_3;hammer curl_6,leg raises_2;leg raises_5
+G022,G024,0.709,lat_pulldown,romanian_deadlift;squat,True,lat pulldown_1;lat pulldown_16;lat pulldown_19;lat pulldown_20;lat pulldown_3,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15
+G082,G230,0.709,bench_press,incline_bench_press,True,bench press_1;bench press_2,incline bench press_22
+G058,G124,0.709,leg_extension,leg_raises,True,leg extension_13;leg extension_7;leg extension_8,leg raises_20;leg raises_21
+G058,G285,0.709,leg_extension,shoulder_press,True,leg extension_13;leg extension_7;leg extension_8,shoulder press_17
+G045,G233,0.709,barbell_biceps_curl,incline_bench_press,True,barbell biceps curl_1;barbell biceps curl_10;barbell biceps curl_8,incline bench press_3
+G045,G163,0.709,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_1;barbell biceps curl_10;barbell biceps curl_8,barbell biceps curl_43
+G173,G289,0.709,bench_press,squat,True,bench press_13,squat_27
+G028,G296,0.709,barbell_biceps_curl,tricep_dips,True,barbell biceps curl_51;barbell biceps curl_54;barbell biceps curl_57;barbell biceps curl_60,tricep dips_16
+G145,G251,0.709,squat,leg_raises,True,squat_25;squat_26,leg raises_7
+G144,G233,0.708,squat,incline_bench_press,True,squat_12;squat_9,incline bench press_3
+G024,G100,0.708,romanian_deadlift;squat,deadlift,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,deadlift_6;deadlift_9
+G049,G207,0.708,chest_fly_machine,chest_fly_machine,False,chest fly machine_16;chest fly machine_17;chest fly machine_18,chest fly machine_6
+G142,G195,0.708,shoulder_press,chest_fly_machine,True,shoulder press_8;shoulder press_9,chest fly machine_1
+G102,G103,0.708,decline_bench_press,decline_bench_press,False,dbp_10;dbp_11,dbp_8;dbp_9
+G181,G231,0.708,bench_press,incline_bench_press,True,bench press_42,incline bench press_26
+G095,G201,0.708,chest_fly_machine,chest_fly_machine,False,chest fly machine_27;chest fly machine_28,chest fly machine_24
+G153,G206,0.708,tricep_pushdown,chest_fly_machine,True,tricep pushdown_11;tricep pushdown_12,chest fly machine_5
+G174,G193,0.708,bench_press,bench_press,False,bench press_14,bench press_8
+G133,G134,0.708,push_up,push_up,False,push-up_52;push-up_55,push-up_54;push-up_56
+G088,G144,0.708,bench_press,squat,True,bench press_30;bench press_35,squat_12;squat_9
+G082,G159,0.708,bench_press,tricep_pushdown,True,bench press_1;bench press_2,tricep pushdown_34;tricep pushdown_35
+G036,G062,0.708,pull_up,pull_up,False,pull up_10;pull up_11;pull up_12;pull up_13,pull up_5;pull up_6;pull up_7
+G298,G299,0.708,tricep_dips,tricep_pushdown,True,tricep dips_20,tricep pushdown_18
+G255,G289,0.708,pull_up,squat,True,pull up_15,squat_27
+G084,G233,0.708,bench_press,incline_bench_press,True,bench press_19;bench press_20,incline bench press_3
+G237,G238,0.707,lat_pulldown,lat_pulldown,False,lat pulldown_41,lat pulldown_43
+G021,G209,0.707,barbell_biceps_curl;lateral_raise,deadlift,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,deadlift_25
+G012,G088,0.707,bench_press,bench_press,False,bench press_29;bench press_31;bench press_33;bench press_34;bench press_36;bench press_38,bench press_30;bench press_35
+G008,G013,0.707,lat_pulldown,chest_fly_machine,True,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9
+G077,G171,0.707,barbell_biceps_curl,barbell_biceps_curl,False,barbell biceps curl_2;barbell biceps curl_3,barbell biceps curl_6
+G020,G026,0.707,squat,t_bar_row,True,squat_1;squat_2;squat_3;squat_4;squat_5;squat_6,t bar row_1;t bar row_2;t bar row_3;t bar row_5;t bar row_6
+G229,G230,0.707,incline_bench_press,incline_bench_press,False,incline bench press_21,incline bench press_22
+G003,G169,0.707,lateral_raise,barbell_biceps_curl,True,lateral raise_13;lateral raise_14;lateral raise_15;lateral raise_17;lateral raise_19;lateral raise_20;lateral raise_23;lateral raise_26;lateral raise_7;lateral raise_8,barbell biceps curl_58
+G175,G176,0.707,bench_press,bench_press,False,bench press_15,bench press_17
+G025,G054,0.707,shoulder_press,lat_pulldown,True,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,lat pulldown_11;lat pulldown_14;lat pulldown_8
+G045,G288,0.707,barbell_biceps_curl,squat,True,barbell biceps curl_1;barbell biceps curl_10;barbell biceps curl_8,squat_20
+G154,G296,0.707,tricep_pushdown,tricep_dips,True,tricep pushdown_16;tricep pushdown_17,tricep dips_16
+G157,G161,0.707,tricep_pushdown,barbell_biceps_curl,True,tricep pushdown_30;tricep pushdown_31,barbell biceps curl_4
+G055,G122,0.707,lat_pulldown,leg_raises,True,lat pulldown_21;lat pulldown_22;lat pulldown_4,leg raises_18;leg raises_19
+G030,G227,0.707,decline_bench_press,incline_bench_press,True,dbp_2;dbp_3;dbp_6;dbp_7,incline bench press_2
+G037,G193,0.707,push_up,bench_press,True,push-up_15;push-up_16;push-up_22;push-up_24,bench press_8
+G009,G286,0.707,lateral_raise,shoulder_press,True,lateral raise_31;lateral raise_32;lateral raise_33;lateral raise_34;lateral raise_35;lateral raise_36;lateral raise_37,shoulder press_5
+G017,G239,0.706,lat_pulldown,lat_pulldown,False,lat pulldown_32;lat pulldown_34;lat pulldown_35;lat pulldown_36;lat pulldown_37;lat pulldown_38,lat pulldown_45
+G199,G200,0.706,chest_fly_machine,chest_fly_machine,False,chest fly machine_22,chest fly machine_23
+G039,G290,0.706,shoulder_press,squat,True,shoulder press_1;shoulder press_2;shoulder press_3;shoulder press_4,squat_28
+G036,G071,0.706,pull_up,tricep_dips,True,pull up_10;pull up_11;pull up_12;pull up_13,tricep dips_12;tricep dips_13;tricep dips_15
+G181,G233,0.706,bench_press,incline_bench_press,True,bench press_42,incline bench press_3
+G042,G145,0.706,tricep_pushdown,squat,True,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,squat_25;squat_26
+G127,G261,0.706,pull_up,pull_up,False,pull up_14;pull up_18,pull up_22
+G044,G057,0.706,tricep_pushdown,lat_pulldown,True,tricep pushdown_47;tricep pushdown_48;tricep pushdown_49;tricep pushdown_50,lat pulldown_26;lat pulldown_27;lat pulldown_28
+G057,G124,0.706,lat_pulldown,leg_raises,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,leg raises_20;leg raises_21
+G043,G098,0.706,tricep_pushdown,deadlift,True,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29,deadlift_26;deadlift_31
+G113,G122,0.706,lat_pulldown,leg_raises,True,lat pulldown_15;lat pulldown_7,leg raises_18;leg raises_19
+G144,G177,0.706,squat,bench_press,True,squat_12;squat_9,bench press_18
+G024,G115,0.706,romanian_deadlift;squat,lateral_raise,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,lateral raise_18;lateral raise_28
+G181,G185,0.706,bench_press,bench_press,False,bench press_42,bench press_46
+G089,G231,0.706,bench_press,incline_bench_press,True,bench press_32;bench press_37,incline bench press_26
+G082,G206,0.706,bench_press,chest_fly_machine,True,bench press_1;bench press_2,chest fly machine_5
+G006,G042,0.706,hammer_curl;tricep_pushdown,tricep_pushdown,True,hammer curl_10;hammer curl_8;hammer curl_9;tricep pushdown_41;tricep pushdown_42;tricep pushdown_43;tricep pushdown_44,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21
+G228,G238,0.705,incline_bench_press,lat_pulldown,True,incline bench press_20,lat pulldown_43
+G245,G302,0.705,leg_extension,tricep_pushdown,True,leg extension_18,tricep pushdown_46
+G141,G240,0.705,shoulder_press,lat_pulldown,True,shoulder press_6;shoulder press_7,lat pulldown_51
+G144,G227,0.705,squat,incline_bench_press,True,squat_12;squat_9,incline bench press_2
+G020,G159,0.705,squat,tricep_pushdown,True,squat_1;squat_2;squat_3;squat_4;squat_5;squat_6,tricep pushdown_34;tricep pushdown_35
+G004,G129,0.705,push_up,push_up,False,push-up_1;push-up_2;push-up_3;push-up_4;push-up_5;push-up_6;push-up_7;push-up_8;push-up_9,push-up_26;push-up_27
+G057,G227,0.705,lat_pulldown,incline_bench_press,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,incline bench press_2
+G057,G137,0.705,lat_pulldown,romanian_deadlift,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,romanian deadlift_12;romanian deadlift_13
+G053,G185,0.705,incline_bench_press,bench_press,True,incline bench press_10;incline bench press_11;incline bench press_15,bench press_46
+G043,G050,0.705,tricep_pushdown,chest_fly_machine,True,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29,chest fly machine_19;chest fly machine_20;chest fly machine_21
+G225,G265,0.705,hip_thrust,push_up,True,hip thrust_5,push-up_20
+G208,G238,0.705,chest_fly_machine,lat_pulldown,True,chest fly machine_7,lat pulldown_43
+G206,G298,0.705,chest_fly_machine,tricep_dips,True,chest fly machine_5,tricep dips_20
+G073,G154,0.705,tricep_pushdown,tricep_pushdown,False,tricep pushdown_38;tricep pushdown_39;tricep pushdown_40,tricep pushdown_16;tricep pushdown_17
+G121,G149,0.705,leg_raises,tricep_dips,True,leg raises_1;leg raises_6,tricep dips_3;tricep dips_4
+G013,G122,0.705,chest_fly_machine,leg_raises,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,leg raises_18;leg raises_19
+G006,G016,0.705,hammer_curl;tricep_pushdown,lat_pulldown;tricep_dips,True,hammer curl_10;hammer curl_8;hammer curl_9;tricep pushdown_41;tricep pushdown_42;tricep pushdown_43;tricep pushdown_44,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19
+G180,G194,0.705,bench_press,bench_press,False,bench press_39,bench press_9
+G053,G180,0.705,incline_bench_press,bench_press,True,incline bench press_10;incline bench press_11;incline bench press_15,bench press_39
+G054,G057,0.705,lat_pulldown,lat_pulldown,False,lat pulldown_11;lat pulldown_14;lat pulldown_8,lat pulldown_26;lat pulldown_27;lat pulldown_28
+G009,G115,0.705,lateral_raise,lateral_raise,False,lateral raise_31;lateral raise_32;lateral raise_33;lateral raise_34;lateral raise_35;lateral raise_36;lateral raise_37,lateral raise_18;lateral raise_28
+G021,G042,0.705,barbell_biceps_curl;lateral_raise,tricep_pushdown,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21
+G074,G177,0.704,barbell_biceps_curl,bench_press,True,barbell biceps curl_12;barbell biceps curl_7,bench press_18
+G258,G261,0.704,pull_up,pull_up,False,pull up_19,pull up_22
+G086,G192,0.704,bench_press,bench_press,False,bench press_24;bench press_25,bench press_6
+G016,G042,0.704,lat_pulldown;tricep_dips,tricep_pushdown,True,lat pulldown_17;lat pulldown_18;lat pulldown_2;tricep dips_17;tricep dips_18;tricep dips_19,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21
+G094,G232,0.704,bench_press;incline_bench_press,incline_bench_press,True,bench press_7;incline bench press_33,incline bench press_29
+G209,G275,0.704,deadlift,romanian_deadlift,True,deadlift_25,romanian deadlift_10
+G226,G275,0.704,hip_thrust,romanian_deadlift,True,hip thrust_6,romanian deadlift_10
+G195,G302,0.704,chest_fly_machine,tricep_pushdown,True,chest fly machine_1,tricep pushdown_46
+G153,G285,0.704,tricep_pushdown,shoulder_press,True,tricep pushdown_11;tricep pushdown_12,shoulder press_17
+G008,G029,0.704,lat_pulldown,bench_press;incline_bench_press,True,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,bench press_28;incline bench press_23;incline bench press_24;incline bench press_25
+G006,G240,0.704,hammer_curl;tricep_pushdown,lat_pulldown,True,hammer curl_10;hammer curl_8;hammer curl_9;tricep pushdown_41;tricep pushdown_42;tricep pushdown_43;tricep pushdown_44,lat pulldown_51
+G021,G145,0.704,barbell_biceps_curl;lateral_raise,squat,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,squat_25;squat_26
+G020,G024,0.704,squat,romanian_deadlift;squat,True,squat_1;squat_2;squat_3;squat_4;squat_5;squat_6,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15
+G141,G236,0.704,shoulder_press,lat_pulldown,True,shoulder press_6;shoulder press_7,lat pulldown_40
+G102,G229,0.704,decline_bench_press,incline_bench_press,True,dbp_10;dbp_11,incline bench press_21
+G021,G115,0.704,barbell_biceps_curl;lateral_raise,lateral_raise,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,lateral raise_18;lateral raise_28
+G021,G050,0.704,barbell_biceps_curl;lateral_raise,chest_fly_machine,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,chest fly machine_19;chest fly machine_20;chest fly machine_21
+G199,G208,0.704,chest_fly_machine,chest_fly_machine,False,chest fly machine_22,chest fly machine_7
+G130,G253,0.703,push_up,plank,True,push-up_36;push-up_38,plank_6
+G058,G244,0.703,leg_extension,leg_extension,False,leg extension_13;leg extension_7;leg extension_8,leg extension_17
+G033,G203,0.703,lat_pulldown;lateral_raise,chest_fly_machine,True,lat pulldown_39;lateral raise_11;lateral raise_12;lateral raise_9,chest fly machine_26
+G129,G140,0.703,push_up,russian_twist,True,push-up_26;push-up_27,russian twist_2;russian twist_3
+G017,G238,0.703,lat_pulldown,lat_pulldown,False,lat pulldown_32;lat pulldown_34;lat pulldown_35;lat pulldown_36;lat pulldown_37;lat pulldown_38,lat pulldown_43
+G237,G239,0.703,lat_pulldown,lat_pulldown,False,lat pulldown_41,lat pulldown_45
+G024,G154,0.703,romanian_deadlift;squat,tricep_pushdown,True,romanian deadlift_7;romanian deadlift_8;romanian deadlift_9;squat_10;squat_15,tricep pushdown_16;tricep pushdown_17
+G228,G233,0.703,incline_bench_press,incline_bench_press,False,incline bench press_20,incline bench press_3
+G099,G161,0.703,deadlift,barbell_biceps_curl,True,deadlift_27;deadlift_30,barbell biceps curl_4
+G240,G286,0.703,lat_pulldown,shoulder_press,True,lat pulldown_51,shoulder press_5
+G043,G145,0.703,tricep_pushdown,squat,True,tricep pushdown_24;tricep pushdown_25;tricep pushdown_28;tricep pushdown_29,squat_25;squat_26
+G154,G167,0.703,tricep_pushdown,barbell_biceps_curl,True,tricep pushdown_16;tricep pushdown_17,barbell biceps curl_52
+G176,G233,0.703,bench_press,incline_bench_press,True,bench press_17,incline bench press_3
+G025,G195,0.703,shoulder_press,chest_fly_machine,True,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,chest fly machine_1
+G065,G131,0.702,push_up,push_up,False,push-up_37;push-up_39;push-up_40,push-up_41;push-up_46
+G159,G195,0.702,tricep_pushdown,chest_fly_machine,True,tricep pushdown_34;tricep pushdown_35,chest fly machine_1
+G142,G180,0.702,shoulder_press,bench_press,True,shoulder press_8;shoulder press_9,bench press_39
+G050,G159,0.702,chest_fly_machine,tricep_pushdown,True,chest fly machine_19;chest fly machine_20;chest fly machine_21,tricep pushdown_34;tricep pushdown_35
+G103,G189,0.702,decline_bench_press,bench_press,True,dbp_8;dbp_9,bench press_54
+G236,G285,0.702,lat_pulldown,shoulder_press,True,lat pulldown_40,shoulder press_17
+G145,G146,0.702,squat,squat,False,squat_25;squat_26,squat_29;squat_8
+G083,G172,0.702,bench_press,bench_press,False,bench press_10;bench press_11,bench press_12
+G156,G161,0.702,tricep_pushdown,barbell_biceps_curl,True,tricep pushdown_26;tricep pushdown_27,barbell biceps curl_4
+G047,G144,0.702,bench_press;incline_bench_press,squat,True,bench press_57;incline bench press_1;incline bench press_14,squat_12;squat_9
+G047,G048,0.702,bench_press;incline_bench_press,bench_press;incline_bench_press;squat,True,bench press_57;incline bench press_1;incline bench press_14,bench press_58;incline bench press_6;squat_13
+G123,G297,0.702,leg_raises,tricep_dips,True,leg raises_2;leg raises_5,tricep dips_2
+G130,G280,0.702,push_up,russian_twist,True,push-up_36;push-up_38,russian twist_4
+G037,G272,0.702,push_up,push_up,False,push-up_15;push-up_16;push-up_22;push-up_24,push-up_48
+G037,G274,0.702,push_up,push_up,False,push-up_15;push-up_16;push-up_22;push-up_24,push-up_50
+G077,G100,0.702,barbell_biceps_curl,deadlift,True,barbell biceps curl_2;barbell biceps curl_3,deadlift_6;deadlift_9
+G013,G237,0.702,chest_fly_machine,lat_pulldown,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,lat pulldown_41
+G094,G176,0.702,bench_press;incline_bench_press,bench_press,True,bench press_7;incline bench press_33,bench press_17
+G077,G122,0.702,barbell_biceps_curl,leg_raises,True,barbell biceps curl_2;barbell biceps curl_3,leg raises_18;leg raises_19
+G009,G050,0.701,lateral_raise,chest_fly_machine,True,lateral raise_31;lateral raise_32;lateral raise_33;lateral raise_34;lateral raise_35;lateral raise_36;lateral raise_37,chest fly machine_19;chest fly machine_20;chest fly machine_21
+G144,G179,0.701,squat,bench_press,True,squat_12;squat_9,bench press_3
+G104,G137,0.701,hammer_curl,romanian_deadlift,True,hammer curl_3;hammer curl_6,romanian deadlift_12;romanian deadlift_13
+G021,G045,0.701,barbell_biceps_curl;lateral_raise,barbell_biceps_curl,True,barbell biceps curl_11;barbell biceps curl_61;barbell biceps curl_62;barbell biceps curl_9;lateral raise_16,barbell biceps curl_1;barbell biceps curl_10;barbell biceps curl_8
+G180,G183,0.701,bench_press,bench_press,False,bench press_39,bench press_44
+G073,G155,0.701,tricep_pushdown,tricep_pushdown,False,tricep pushdown_38;tricep pushdown_39;tricep pushdown_40,tricep pushdown_22;tricep pushdown_23
+G181,G239,0.701,bench_press,lat_pulldown,True,bench press_42,lat pulldown_45
+G038,G254,0.701,push_up,plank,True,push-up_42;push-up_44;push-up_45;push-up_47,plank_7
+G122,G193,0.701,leg_raises,bench_press,True,leg raises_18;leg raises_19,bench press_8
+G057,G198,0.701,lat_pulldown,chest_fly_machine,True,lat pulldown_26;lat pulldown_27;lat pulldown_28,chest fly machine_2
+G123,G125,0.701,leg_raises,leg_raises,False,leg raises_2;leg raises_5,leg raises_3;leg raises_4
+G042,G296,0.701,tricep_pushdown,tricep_dips,True,tricep pushdown_1;tricep pushdown_2;tricep pushdown_20;tricep pushdown_21,tricep dips_16
+G209,G230,0.701,deadlift,incline_bench_press,True,deadlift_25,incline bench press_22
+G008,G286,0.701,lat_pulldown,shoulder_press,True,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,shoulder press_5
+G006,G028,0.701,hammer_curl;tricep_pushdown,barbell_biceps_curl,True,hammer curl_10;hammer curl_8;hammer curl_9;tricep pushdown_41;tricep pushdown_42;tricep pushdown_43;tricep pushdown_44,barbell biceps curl_51;barbell biceps curl_54;barbell biceps curl_57;barbell biceps curl_60
+G030,G084,0.701,decline_bench_press,bench_press,True,dbp_2;dbp_3;dbp_6;dbp_7,bench press_19;bench press_20
+G112,G227,0.701,incline_bench_press,incline_bench_press,False,incline bench press_7;incline bench press_8,incline bench press_2
+G049,G240,0.7,chest_fly_machine,lat_pulldown,True,chest fly machine_16;chest fly machine_17;chest fly machine_18,lat pulldown_51
+G189,G229,0.7,bench_press,incline_bench_press,True,bench press_54,incline bench press_21
+G020,G297,0.7,squat,tricep_dips,True,squat_1;squat_2;squat_3;squat_4;squat_5;squat_6,tricep dips_2
+G209,G226,0.7,deadlift,hip_thrust,True,deadlift_25,hip thrust_6
+G022,G122,0.7,lat_pulldown,leg_raises,True,lat pulldown_1;lat pulldown_16;lat pulldown_19;lat pulldown_20;lat pulldown_3,leg raises_18;leg raises_19
+G008,G033,0.7,lat_pulldown,lat_pulldown;lateral_raise,True,lat pulldown_42;lat pulldown_44;lat pulldown_46;lat pulldown_47;lat pulldown_48;lat pulldown_49;lat pulldown_50,lat pulldown_39;lateral raise_11;lateral raise_12;lateral raise_9
+G013,G146,0.7,chest_fly_machine,squat,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,squat_29;squat_8
+G027,G303,0.7,tricep_pushdown,tricep_pushdown,False,tricep pushdown_3;tricep pushdown_36;tricep pushdown_37;tricep pushdown_7;tricep pushdown_8,tricep pushdown_6
+G013,G285,0.7,chest_fly_machine,shoulder_press,True,chest fly machine_10;chest fly machine_11;chest fly machine_12;chest fly machine_13;chest fly machine_8;chest fly machine_9,shoulder press_17
+G115,G200,0.7,lateral_raise,chest_fly_machine,True,lateral raise_18;lateral raise_28,chest fly machine_23
+G025,G198,0.7,shoulder_press,chest_fly_machine,True,shoulder press_10;shoulder press_11;shoulder press_12;shoulder press_13;shoulder press_14,chest fly machine_2

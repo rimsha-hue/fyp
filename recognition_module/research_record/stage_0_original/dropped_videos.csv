@@ -1,0 +1,22 @@
+class,video,frames,no_pose,no_pose_pct,longest_gap,multi_person,name
+barbell_biceps_curl,barbell biceps curl_20,56,51,91.07,16,0,barbell_biceps_curl/barbell biceps curl_20
+barbell_biceps_curl,barbell biceps curl_21,58,49,84.48,25,1,barbell_biceps_curl/barbell biceps curl_21
+barbell_biceps_curl,barbell biceps curl_22,58,42,72.41,18,1,barbell_biceps_curl/barbell biceps curl_22
+barbell_biceps_curl,barbell biceps curl_27,55,44,80.0,15,1,barbell_biceps_curl/barbell biceps curl_27
+barbell_biceps_curl,barbell biceps curl_28,61,46,75.41,14,2,barbell_biceps_curl/barbell biceps curl_28
+barbell_biceps_curl,barbell biceps curl_29,58,47,81.03,21,0,barbell_biceps_curl/barbell biceps curl_29
+bench_press,bench press_16,72,67,93.06,25,0,bench_press/bench press_16
+bench_press,bench press_50,50,46,92.0,16,0,bench_press/bench press_50
+bench_press,bench press_55,30,28,93.33,17,0,bench_press/bench press_55
+bench_press,bench press_56,107,82,76.64,17,1,bench_press/bench press_56
+decline_bench_press,dbp_1,541,488,90.2,148,0,decline_bench_press/dbp_1
+decline_bench_press,dbp_12,125,103,82.4,21,0,decline_bench_press/dbp_12
+decline_bench_press,dbp_5,801,603,75.28,157,5,decline_bench_press/dbp_5
+incline_bench_press,incline bench press_12,65,50,76.92,13,0,incline_bench_press/incline bench press_12
+lat_pulldown,lat pulldown_25,98,94,95.92,32,0,lat_pulldown/lat pulldown_25
+lat_pulldown,lat pulldown_6,101,100,99.01,98,0,lat_pulldown/lat pulldown_6
+leg_extension,leg extension_14,98,98,100.0,98,0,leg_extension/leg extension_14
+leg_extension,leg extension_22,186,169,90.86,42,0,leg_extension/leg extension_22
+tricep_pushdown,tricep pushdown_17,74,63,85.14,23,0,tricep_pushdown/tricep pushdown_17
+tricep_pushdown,tricep pushdown_32,85,79,92.94,34,0,tricep_pushdown/tricep pushdown_32
+tricep_pushdown,tricep pushdown_33,73,70,95.89,56,0,tricep_pushdown/tricep pushdown_33

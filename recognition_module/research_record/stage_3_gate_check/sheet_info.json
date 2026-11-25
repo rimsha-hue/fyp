@@ -1,0 +1,27 @@
+{
+  "seed": 0,
+  "n_per_group": 100,
+  "selection": "pose0",
+  "quality_config": {
+    "frame_margin": 0.15,
+    "min_torso_img": 0.04,
+    "min_torso_visibility": 0.3,
+    "bone_tolerance": 0.5,
+    "max_bone_outliers": 2,
+    "spike_dist": 0.6,
+    "min_frames_for_stats": 5
+  },
+  "population": {
+    "accepted_frames": 133964,
+    "rejected_frames": 3040,
+    "multi_person_frames": 7181
+  },
+  "labels_A": "C = correct, P = partly wrong, W = wrong pose/person, U = cannot tell",
+  "labels_B": "number of the pose on the exerciser, 0 = none, U = unsure",
+  "B_sampling": "<= 2 random frames per clip with >= 2 poses, then 100 at random (seed 0, own generator)",
+  "B_pool": {
+    "clips_with_multi_person": 204,
+    "multi_person_frames": 7181,
+    "pool_after_cap": 371
+  }
+}

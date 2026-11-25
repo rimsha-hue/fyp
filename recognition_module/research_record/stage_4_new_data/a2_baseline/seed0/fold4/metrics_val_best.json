@@ -1,0 +1,22 @@
+{
+  "n": 58,
+  "top1": 0.9827586206896551,
+  "macro_f1": 0.9804511278195488,
+  "macro_over": "present",
+  "classes_absent": [],
+  "weighted_f1": 0.9819808141042261,
+  "top1_ci95": [
+    0.9332954545454546,
+    1.0
+  ],
+  "macro_f1_ci95": [
+    0.8947368421052632,
+    1.0
+  ],
+  "bootstrap_unit": "subject",
+  "clips_without_windows": [],
+  "n_eval": 58,
+  "level": "clip",
+  "clip_score": "mean of window logits",
+  "note": "clips without windows count as errors"
+}

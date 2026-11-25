@@ -1,0 +1,27 @@
+plan_id,video,keep_s,reason
+I001,deadlift/new_deadlift_01_DKD7cf0RQXf,8.00-32.50,"report: 0-8 s intro (putting on belt, drinking)"
+I002,deadlift/new_deadlift_02_DbGaxc3OzZm,0.00-15.50,report: walks off after 15.5 s
+I005,deadlift/new_deadlift_05_DeuKUSHCAqt,0.00-7.70; 7.70-14.40; 14.40-20.13; 20.13-25.97,"camera angle changes at 7.70, 14.40, 20.13 s (frame difference; report said ~7.5, ~14, ~20.5 s) -> one part per angle (no window across a cut); max 3 parts per video, the 3 longest kept"
+I006,deadlift/new_deadlift_06_DerufzhIdXM,0.00-47.00,report: man walks into frame at ~47 s
+I008,deadlift/new_deadlift_08_DRPOX8WAijF,4.00-19.50,report: talking close-ups 0-4 s and 19.5 s+
+I009,deadlift/new_deadlift_09_De6KHh1z_eN,2.50-31.40,report: 0-2.5 s walking in
+I010,deadlift/new_deadlift_10_DZIRPsvv7me,0.00-24.00,report: walking 24 s+
+I012,deadlift/new_deadlift_12_DbVVsSqMk1q,0.00-40.00,report: walks off after ~40 s
+I013,lateral_raise/new_lateral_raise_01_Dak_6q6t8iz,3.00-12.33,report: 0-3 s selfie intro
+I015,lateral_raise/new_lateral_raise_03_DdVPWHCN50n,5.00-17.00,report: 0-5 s picking up dumbbells
+I016,lateral_raise/new_lateral_raise_04_DbWFQ5fIjAm,12.00-18.97,"report: 0-12 s only hands attaching a strap, no body"
+I017,lateral_raise/new_lateral_raise_05_DOQQsu0CIp6,6.00-24.00,"report: 0-5 s wrong-way swinging demo, 24 s+ putting weights down"
+I019,lateral_raise/new_lateral_raise_07_Dc0zgDWOteQ,1.50-9.50,"report: 0-1.5 s walking in; 9.5-12 s changing weights; 12-21 s raises above the head (different movement); 21-33 s pulses / standing"
+I020,lateral_raise/new_lateral_raise_08_DfNNmUhJXo3,1.00-12.50,report: 0-1 s getting ready
+I021,lateral_raise/new_lateral_raise_09_DYh9HdHA-9y,4.00-11.00,report: 1-4 s talking close-up
+I022,squat/new_squat_01_DasVYRtRgEu,3.00-17.70,report: 0-3 s walking in
+I024,squat/new_squat_03_DeOPDswy6hf,3.00-13.50,"report: 0-3 s intro, 13.5 s+ talking to camera"
+I025,squat/new_squat_04_DcblyciuHUh,15.00-34.00,"report: 0-15 s setting up the bar, squats ~15-34 s"
+I027,squat/new_squat_06_DfkLlE7tt7A,4.00-12.00,"report: 0-4 s unracking, 12-16 s plate hides her body, 18 s+ re-racking (16-18 s < 3 s, not kept)"
+I028,squat/new_squat_07_DfanO40TIR7,0.00-31.00,report: 31 s+ selfie and shaky camera
+I029,squat/new_squat_08_DP6xZE4kSxx,3.50-11.00,"report: 0-3.5 s picking up dumbbell, cut to another angle at ~11 s"
+I033,squat/new_squat_12_De2oT9fsvS7,0.00-16.50,report: 16.5 s+ putting dumbbell down
+I034,squat/new_squat_13_Dch3vDPimui,2.00-17.57,report: 0-2 s standing / talking
+I037,squat/new_squat_16_DSm8EqrAbT3,4.00-15.53,report: 0-4 s standing with title text
+I039,squat/new_squat_18_Dc2uIdSOIIf,0.00-3.00,"Rimsha 2026-11-20: 3-10 s is a held squat pose (not squat motion) -> only the first rep 0-3 s kept; segments not joined"
+I042,squat/new_squat_21_DXwlYkmzWl9,0.00-7.00,report: 7 s+ selfie with a second person

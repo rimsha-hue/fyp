@@ -1,0 +1,20 @@
+2026-11-25 14:56  {'cpu': '11th Gen Intel(R) Core(TM) i9-11900H @ 2.50GHz', 'physical_cores': 8, 'logical_cores': 16, 'torch_threads_default': 8, 'torch': '2.6.0+cu124', 'mediapipe': '0.10.35', 'opencv': '5.0.0', 'python': '3.11.9', 'os': 'Windows-10-10.0.26200-SP0', 'device': 'cpu', 'cuda_visible': False, 'gpu': None, 'CUDA_VISIBLE_DEVICES': '-1'}
+read squat_1.MOV: 587 frames at 29.97 fps, sent as 960x540 JPEG
+read barbell biceps curl_45.mp4: 421 frames at 29.97 fps, sent as 960x540 JPEG
+read tricep pushdown_42.mp4: 471 frames at 30.00 fps, sent as 960x540 JPEG
+read lateral raise_5.MOV: 585 frames at 29.97 fps, sent as 960x540 JPEG
+read push-up_53.mp4: 663 frames at 29.97 fps, sent as 960x540 JPEG
+  part 1, 1 worker(s): {'n': 400, 'median_ms': 85.64, 'p90_ms': 96.52, 'mean_ms': 86.8, 'pose_fps': 11.52}
+  part 1, 2 worker(s): {'n': 400, 'median_ms': 125.1, 'p90_ms': 146.58, 'mean_ms': 126.02, 'pose_fps': 15.85}
+  part 2: {'preprocessing': {'n': 155, 'median_ms': 14.83, 'p90_ms': 23.19, 'mean_ms': 17.04}, 'model_inside_compute': {'n': 145, 'median_ms': 84.03, 'p90_ms': 94.06, 'mean_ms': 87.41}, 'updates': 165, 'status_counts': {'no_body': 10, 'ok': 155}}
+  part 3, torch threads 8: {'live_d': {'n': 155, 'median_ms': 83.94, 'p90_ms': 90.14, 'mean_ms': 85.69}, 'light': {'n': 155, 'median_ms': 20.42, 'p90_ms': 22.99, 'mean_ms': 20.92}}
+  part 3, torch threads 1: {'live_d': {'n': 155, 'median_ms': 70.05, 'p90_ms': 79.44, 'mean_ms': 73.36}, 'light': {'n': 155, 'median_ms': 17.99, 'p90_ms': 29.99, 'mean_ms': 20.46}}
+  part 3, torch threads 2: {'live_d': {'n': 155, 'median_ms': 67.47, 'p90_ms': 93.35, 'mean_ms': 75.28}, 'light': {'n': 155, 'median_ms': 16.2, 'p90_ms': 17.09, 'mean_ms': 16.41}}
+  part 3, torch threads 4: {'live_d': {'n': 155, 'median_ms': 69.67, 'p90_ms': 73.55, 'mean_ms': 70.63}, 'light': {'n': 155, 'median_ms': 17.23, 'p90_ms': 18.79, 'mean_ms': 17.55}}
+  part 4: {'video': 'squat_1.MOV', 'frames': 587, 'wall_s': 33.36, 'fps': 17.6, 'sets': ['squat']}
+  part 4: {'video': 'barbell biceps curl_45.mp4', 'frames': 421, 'wall_s': 27.85, 'fps': 15.12, 'sets': ['barbell_biceps_curl']}
+  part 4: {'video': 'tricep pushdown_42.mp4', 'frames': 471, 'wall_s': 21.88, 'fps': 21.53, 'sets': ['tricep_pushdown']}
+  part 4: {'video': 'lateral raise_5.MOV', 'frames': 585, 'wall_s': 39.51, 'fps': 14.81, 'sets': ['lateral_raise']}
+  part 4: {'video': 'push-up_53.mp4', 'frames': 663, 'wall_s': 44.57, 'fps': 14.88, 'sets': ['push_up']}
+  part 5: {'video': 'chest fly machine_26.mp4', 'duration_s': 31.53, 'frames': 756, 'pose_s': 78.79, 'live_replay_s': 7.06, 'clip_option_d_s': 54.34, 'clip_option_d_windows': 886, 'clip_option_d_label': 'chest_fly_machine', 'total_s': 140.2, 'total_per_video_second': 4.45, 'note': 'pose on the native frames (recognize_video), 2 workers'}
+wrote <repo>/results\stage_12_recognition_export\cpu_benchmark.json

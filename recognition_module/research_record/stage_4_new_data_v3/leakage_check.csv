@@ -1,0 +1,43 @@
+test_max_sim,test_clip,test_subject,dev_max_sim,dev_clip,dev_subject,may_be_test,may_be_dev,person,decision,subject_id
+0.636,deadlift/deadlift_32,A086,0.702,tricep_pushdown/tricep pushdown_23,A239,False,False,ig_001,new ID,N028
+0.709,deadlift/deadlift_25,A081,0.725,deadlift/deadlift_9,A077,False,False,ig_002,new ID,N029
+0.615,deadlift/deadlift_25,A081,0.653,deadlift/deadlift_28,A084,False,False,ig_003,new ID,N030
+0.634,barbell_biceps_curl/barbell biceps curl_19,A008,0.677,lateral_raise/lateral raise_18,A133,False,False,ig_004,new ID,N031
+0.73,deadlift/deadlift_25,A081,0.767,deadlift/deadlift_14,A079,False,False,ig_005,new ID,N032
+0.707,deadlift/deadlift_25,A081,0.693,deadlift/deadlift_30,A083,False,False,ig_006,new ID,N033
+0.697,deadlift/deadlift_25,A081,0.758,deadlift/deadlift_27,A083,False,False,ig_007,new ID,N034
+0.733,deadlift/deadlift_25,A081,0.716,lateral_raise/lateral raise_33,A135,False,False,ig_008,new ID,N035
+0.646,deadlift/deadlift_25,A081,0.634,deadlift/deadlift_27,A083,False,False,ig_009,new ID,N036
+0.659,lateral_raise/lateral raise_12,A130,0.69,deadlift/deadlift_29,A085,False,False,ig_010,new ID,N037
+0.64,deadlift/deadlift_25,A081,0.655,deadlift/deadlift_12,A080,False,False,ig_011,new ID,N038
+0.658,deadlift/deadlift_25,A081,0.732,deadlift/deadlift_21,A079,False,False,ig_002,new ID,N029
+0.717,tricep_pushdown/tricep pushdown_27,A240,0.761,lateral_raise/lateral raise_33,A135,False,False,ig_012,new ID,N039
+0.695,tricep_pushdown/tricep pushdown_24,A240,0.744,lateral_raise/lateral raise_34,A135,False,False,ig_013,new ID,N040
+0.657,lateral_raise/lateral raise_12,A130,0.708,barbell_biceps_curl/barbell biceps curl_4,A003,False,False,ig_014,new ID,N041
+0.715,tricep_pushdown/tricep pushdown_26,A240,0.705,chest_fly_machine/chest fly machine_26,A073,False,False,ig_015,new ID,N042
+0.74,tricep_pushdown/tricep pushdown_24,A240,0.763,deadlift/deadlift_26,A082,False,False,ig_016,new ID,N043
+0.703,tricep_pushdown/tricep pushdown_26,A240,0.702,tricep_pushdown/tricep pushdown_43,A096,False,False,ig_017,new ID,N044
+0.676,tricep_pushdown/tricep pushdown_25,A240,0.708,barbell_biceps_curl/barbell biceps curl_11,A006,False,False,ig_018,new ID,N045
+0.645,lateral_raise/lateral raise_10,A130,0.632,barbell_biceps_curl/barbell biceps curl_4,A003,False,False,ig_019,new ID,N046
+0.654,tricep_pushdown/tricep pushdown_26,A240,0.686,tricep_dips/tricep dips_3,A223,False,False,ig_020,new ID,N047
+0.711,tricep_pushdown/tricep pushdown_25,A240,0.706,squat/squat_10,A189,False,False,ig_021,new ID,N048
+0.673,tricep_pushdown/tricep pushdown_25,A240,0.716,chest_fly_machine/chest fly machine_19,A064,False,False,ig_022,new ID,N049
+0.689,deadlift/deadlift_25,A081,0.701,squat/squat_2,A208,False,False,ig_023,new ID,N050
+0.759,tricep_pushdown/tricep pushdown_25,A240,0.762,deadlift/deadlift_26,A082,False,False,ig_024,new ID,N051
+0.703,tricep_pushdown/tricep pushdown_25,A240,0.762,squat/squat_29,A189,False,False,ig_025,new ID,N052
+0.631,push_up/push-up_24,A173,0.666,squat/squat_10,A189,False,False,ig_026,new ID,N053
+0.723,deadlift/deadlift_25,A081,0.725,squat/squat_29,A189,False,False,ig_027,new ID,N054
+0.69,push_up/push-up_16,A173,0.719,lateral_raise/lateral raise_24,A133,False,False,ig_028,new ID,N055
+0.737,tricep_pushdown/tricep pushdown_25,A240,0.735,squat/squat_25,A213,False,False,ig_029,new ID,N056
+0.689,tricep_pushdown/tricep pushdown_29,A240,0.731,squat/squat_10,A189,False,False,ig_030,new ID,N057
+0.608,squat/squat_23,A212,0.672,squat/squat_26,A213,False,False,ig_030,new ID,N057
+0.69,deadlift/deadlift_25,A081,0.692,squat/squat_10,A189,False,False,ig_031,new ID,N058
+0.625,push_up/push-up_24,A173,0.676,barbell_biceps_curl/barbell biceps curl_4,A003,False,False,ig_032,new ID,N059
+0.615,tricep_pushdown/tricep pushdown_25,A240,0.653,barbell_biceps_curl/barbell biceps curl_11,A006,False,False,ig_033,new ID,N060
+0.637,push_up/push-up_24,A173,0.704,push_up/push-up_9,A171,False,False,ig_034,new ID,N061
+0.622,push_up/push-up_27,A173,0.732,squat/squat_18,A210,False,False,ig_035,new ID,N062
+0.692,leg_raises/leg raises_7,A147,0.721,squat/squat_26,A213,False,False,ig_036,new ID,N063
+0.605,push_up/push-up_24,A173,0.743,squat/squat_17,A210,False,False,ig_037,new ID,N064
+0.592,tricep_pushdown/tricep pushdown_25,A240,0.701,tricep_pushdown/tricep pushdown_23,A239,False,False,ig_038,new ID,N065
+0.674,tricep_pushdown/tricep pushdown_25,A240,0.675,lateral_raise/lateral raise_28,A133,False,False,ig_039,new ID,N066
+0.679,tricep_pushdown/tricep pushdown_28,A240,0.708,squat/squat_10,A189,False,False,ig_040,new ID,N067

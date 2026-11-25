@@ -1,0 +1,23 @@
+class,precision,recall,f1,support,note
+barbell_biceps_curl,1.0,0.833,0.909,12,
+bench_press,0.75,0.818,0.783,11,
+chest_fly_machine,1.0,1.0,1.0,6,
+deadlift,0.714,0.833,0.769,6,
+decline_bench_press,1.0,0.5,0.667,2,insufficient data (<3 eval samples)
+hammer_curl,0.667,1.0,0.8,4,
+hip_thrust,1.0,0.75,0.857,4,
+incline_bench_press,0.8,0.667,0.727,6,
+lat_pulldown,0.818,0.9,0.857,10,
+lateral_raise,1.0,0.857,0.923,7,
+leg_extension,0.8,1.0,0.889,4,
+leg_raises,1.0,1.0,1.0,4,
+plank,1.0,1.0,1.0,1,insufficient data (<3 eval samples)
+pull_up,1.0,0.6,0.75,5,
+push_up,1.0,1.0,1.0,11,
+romanian_deadlift,1.0,1.0,1.0,3,
+russian_twist,1.0,1.0,1.0,3,
+shoulder_press,0.75,1.0,0.857,3,
+squat,1.0,1.0,1.0,6,
+t_bar_row,0.75,0.75,0.75,4,
+tricep_dips,1.0,1.0,1.0,4,
+tricep_pushdown,0.889,1.0,0.941,8,

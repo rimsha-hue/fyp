@@ -1,0 +1,41 @@
+plan_id,video,clips_before_s,clips_after_s,frames_before,frames_after,rule,reason,changed
+N001,squat/new_squat_air_front_01,0.00-8.47,0.00-8.47,254,254,motion + card trim,,False
+N004,squat/new_squat_barbell_side_01,3.40-55.00,3.40-55.00,1290,1290,motion + card trim,,False
+N006,squat/new_squat_goblet_side_01,0.13-8.34,0.13-8.34,246,246,motion + card trim,,False
+N007,squat/new_squat_smith_side_01,0.00-5.62,0.00-5.62,337,337,motion + card trim,,False
+N008,squat/new_squat_smith_front_01,0.00-12.97,0.00-12.97,388,388,whole file (decision),,False
+N014,barbell_biceps_curl/new_curl_db_front_01,0.00-27.83,10.01-27.83,834,534,reviewed cut,"talking to the camera 0-3 s, walks to the dumbbell rack 4-9 s; curls from 10 s",True
+N015,barbell_biceps_curl/new_curl_db_side_01,0.00-10.63,0.00-10.63,318,318,motion + card trim,,False
+N016,barbell_biceps_curl/new_curl_cable_front_01,0.00-11.38,0.00-11.38,341,341,motion + card trim,,False
+N017,tricep_pushdown/new_tricep_rope_front_01,42.00-58.00,dropped,384,0,dropped,duplicate footage of tricep pushdown_43 (dev A096; footage_dups.csv),True
+N018,tricep_pushdown/new_tricep_bar_side_01,0.00-15.84,0.00-9.16; 11.40-15.84,396,340,motion + card trim,,True
+N019,tricep_pushdown/new_tricep_rope_side_02,30.36-57.12,30.00-57.12,669,678,note,,True
+N020,tricep_pushdown/new_tricep_straightbar_front_01,0.12-12.21,0.12-12.21,290,290,motion + card trim,,False
+N023,tricep_pushdown/new_tricep_vbar_front_01,0.27-46.95,0.27-46.95,1399,1399,motion + card trim,,False
+N062,tricep_pushdown/new_tricep_vbar_side_01,3.27-27.87,3.27-27.87,738,738,motion + card trim,,False
+N024,tricep_pushdown/new_tricep_single_side_01,0.00-10.04,0.00-10.04,241,241,motion + card trim,,False
+N025,push_up/new_pushup_std_side_01,90.99-122.09; 140.24-155.76; 201.10-213.75,90.99-122.09,1776,932,reviewed cut,old c2 140.24-155.76: blurred title card 141-143 s + close-up of the back (shoulder-blade demo) 144-155 s -> dropped; old c3 201.10-213.75: SUBSCRIBE end screen -> dropped,True
+N026,push_up/new_pushup_std_side_02,0.00-39.91,0.00-39.91,1196,1196,motion + card trim,,False
+N027,push_up/new_pushup_knee_side_01,0.36-10.52,0.36-10.52,254,254,motion + card trim,,False
+N028,push_up/new_pushup_wide_side_01,19.53-37.87,19.53-37.87,550,550,motion + card trim,,False
+N029,push_up/new_pushup_diamond_front_01,0.13-10.34,0.13-10.34,245,245,motion + card trim,,False
+N030,pull_up/new_pullup_wide_front_01,0.08-11.30,0.08-11.30,269,269,motion + card trim,,False
+N031,pull_up/new_pullup_band_front_01,0.96-39.96,0.96-39.96,935,935,motion + card trim,,False
+N032,pull_up/new_chinup_close_back_01,28.13-53.35,27.99-51.99,756,719,note start + reviewed end,note 'star from 0:28' (start exact); note gives no end: after the last rep he stands facing the camera talking from 52 s to the end (71.5 s),True
+N034,pull_up/new_pullup_band_side_01,0.23-13.20,0.23-13.20,389,389,motion + card trim,,False
+N035,deadlift/new_deadlift_conv_side_01,16.27-54.85,16.02-57.02,925,983,note,,True
+N036,deadlift/new_deadlift_conv_front_01,0.33-16.02,0.00-16.02,376,384,note,,True
+N038,deadlift/new_deadlift_sumo_side_01,27.32-57.81,26.99-60.56,731,805,note,,True
+N039,deadlift/new_deadlift_sumo_front_01,1.42-26.99,0.00-26.99,613,647,note,,True
+N040,lateral_raise/new_latraise_db_front_01,1.20-16.58,1.20-16.58,461,461,motion + card trim,,False
+N041,lateral_raise/new_latraise_db_front_02,5.27-52.99,27.99-50.48,1430,674,reviewed cut,"logo 4-5 s, talking close-up with lower third 6-19 s, picks up dumbbells / stands talking 20-27 s; raises 28-50 s; puts them down 51-53 s",True
+N044,lateral_raise/new_latraise_cable_front_01,21.00-32.55,21.00-32.55,693,693,note,,False
+N046,chest_fly_machine/new_chestfly_pecdeck_front_02,5.27-16.62; 22.99-32.63; 37.90-68.64,27.49-32.63,1550,154,reviewed cut,"old c1 5.27-16.62: logo + talking close-up (lower third) -> dropped; old c2 starts with him standing beside the machine explaining, sits at 27 s; old c3 37.90-68.64 = duplicate footage of chest fly machine_8..13 (dev A067)",True
+N050,leg_raises/new_legraise_hanging_front_01,0.00-7.53,0.00-7.53,226,226,motion + card trim,,False
+N052,leg_raises/new_legraise_lying_side_01,5.27-38.71; 38.71-72.17,15.02-72.21,2005,1714,reviewed cut,"logo 4-5 s, sits talking with lower third 6-12 s, lies down 13-14 s; leg raises 15-72 s (now 57.2 s -> one clip)",True
+N054,leg_raises/new_legraise_chair_side_01,0.00-29.81,0.00-29.81,1787,1787,motion + card trim,,False
+N055,tricep_dips/new_dips_parallel_side_01,5.29-29.12,6.00-28.50,572,540,reviewed cut,"logo 4 s, dark title card 5 s, dark end card 29 s (pose still detected on the dark frames, so the automatic card trim misses them)",True
+N057,tricep_dips/new_dips_assisted_parallel_side_01,0.27-37.34,0.27-37.34,1111,1111,motion + card trim,,False
+N058,tricep_dips/new_dips_bench_side_01,0.03-26.73,0.03-26.73,800,800,motion + card trim,,False
+N059,tricep_dips/new_dips_bench_front_01,5.27-55.59; 61.66-106.37,17.98-55.59; 61.66-91.99,2848,2036,reviewed cut,"logo 4-5 s, talking close-up with lower third 6-15 s, gets onto the bench 16-17 s; 93-106 s sits facing the camera talking",True
+N060,leg_raises/new_kneeraise_hanging_side_01,0.37-8.24,0.37-8.24,236,236,motion + card trim,,False

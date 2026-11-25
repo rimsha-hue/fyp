@@ -1,0 +1,192 @@
+﻿2026-11-20T23:44:00 start qgate seed 0 fold 0
+device cuda:0; train 297 clips / 3133 windows; val 76 clips / 1349 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0024 train_acc=0.9997 val_loss=0.3249 val_top1=0.9605 val_macro_f1=0.9351 val_win_top1=0.9259 val_win_macro_f1=0.9079 sec=11.4000
+VAL best (epoch 17): clip top1 0.9868 macro-F1 0.9810 CI [0.8923076923076924, 1.0] | window top1 0.9459 macro-F1 0.9261
+VAL last (epoch 35): clip top1 0.9605 macro-F1 0.9351 CI [0.8198632154882155, 1.0] | window top1 0.9259 macro-F1 0.9079
+2026-11-20T23:51:08 end qgate seed 0 fold 0 exit 0
+2026-11-20T23:51:08 start qgate seed 0 fold 1
+device cuda:0; train 297 clips / 3217 windows; val 76 clips / 1220 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0026 train_acc=1.0000 val_loss=0.7564 val_top1=0.8553 val_macro_f1=0.8555 val_win_top1=0.8377 val_win_macro_f1=0.7933 sec=11.9000
+VAL best (epoch 6): clip top1 0.9474 macro-F1 0.9404 CI [0.8222084178498986, 0.988087542087542] | window top1 0.7730 macro-F1 0.7485
+VAL last (epoch 35): clip top1 0.8553 macro-F1 0.8555 CI [0.7793509385967825, 0.9386810515873016] | window top1 0.8377 macro-F1 0.7933
+2026-11-20T23:58:29 end qgate seed 0 fold 1 exit 0
+2026-11-20T23:58:29 start qgate seed 0 fold 2
+device cuda:0; train 299 clips / 3239 windows; val 74 clips / 1243 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0037 train_acc=0.9994 val_loss=0.6383 val_top1=0.9054 val_macro_f1=0.9017 val_win_top1=0.8978 val_win_macro_f1=0.8827 sec=12.0000
+VAL best (epoch 17): clip top1 0.9189 macro-F1 0.9128 CI [0.77286284421239, 0.9857919472502805] | window top1 0.8576 macro-F1 0.8264
+VAL last (epoch 35): clip top1 0.9054 macro-F1 0.9017 CI [0.7673395366710583, 0.980246913580247] | window top1 0.8978 macro-F1 0.8827
+2026-11-21T00:05:58 end qgate seed 0 fold 2 exit 0
+2026-11-21T00:05:58 start qgate seed 0 fold 3
+device cuda:0; train 301 clips / 3383 windows; val 72 clips / 1002 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0035 train_acc=0.9997 val_loss=0.3921 val_top1=0.9028 val_macro_f1=0.9027 val_win_top1=0.9281 val_win_macro_f1=0.9010 sec=12.3000
+VAL best (epoch 3): clip top1 0.9167 macro-F1 0.9309 CI [0.8166604915154467, 0.989453869047619] | window top1 0.9042 macro-F1 0.8775
+VAL last (epoch 35): clip top1 0.9028 macro-F1 0.9027 CI [0.7514197860962566, 0.9824561403508771] | window top1 0.9281 macro-F1 0.9010
+2026-11-21T00:13:34 end qgate seed 0 fold 3 exit 0
+2026-11-21T00:13:34 start qgate seed 0 fold 4
+device cuda:0; train 298 clips / 3252 windows; val 75 clips / 1170 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0020 train_acc=1.0000 val_loss=0.5325 val_top1=0.9733 val_macro_f1=0.9721 val_win_top1=0.8718 val_win_macro_f1=0.8636 sec=12.1000
+VAL best (epoch 13): clip top1 0.9867 macro-F1 0.9875 CI [0.9764705882352942, 1.0] | window top1 0.8838 macro-F1 0.8683
+VAL last (epoch 35): clip top1 0.9733 macro-F1 0.9721 CI [0.8443943556443556, 1.0] | window top1 0.8718 macro-F1 0.8636
+2026-11-21T00:21:01 end qgate seed 0 fold 4 exit 0
+2026-11-21T00:21:01 start qgate seed 1 fold 0
+device cuda:0; train 297 clips / 3133 windows; val 76 clips / 1349 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0039 train_acc=0.9997 val_loss=0.2425 val_top1=0.9737 val_macro_f1=0.9576 val_win_top1=0.9422 val_win_macro_f1=0.9212 sec=11.6000
+VAL best (epoch 13): clip top1 0.9868 macro-F1 0.9810 CI [0.8923076923076924, 1.0] | window top1 0.9303 macro-F1 0.9106
+VAL last (epoch 35): clip top1 0.9737 macro-F1 0.9576 CI [0.8671744791666667, 1.0] | window top1 0.9422 macro-F1 0.9212
+2026-11-21T00:28:24 end qgate seed 1 fold 0 exit 0
+2026-11-21T00:28:24 start qgate seed 1 fold 1
+device cuda:0; train 297 clips / 3217 windows; val 76 clips / 1220 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0037 train_acc=0.9994 val_loss=0.8053 val_top1=0.8684 val_macro_f1=0.8557 val_win_top1=0.8525 val_win_macro_f1=0.7925 sec=12.3000
+VAL best (epoch 6): clip top1 0.9211 macro-F1 0.9145 CI [0.8031835672487847, 0.9886363636363636] | window top1 0.8205 macro-F1 0.7858
+VAL last (epoch 35): clip top1 0.8684 macro-F1 0.8557 CI [0.7211960483156137, 0.9333333333333332] | window top1 0.8525 macro-F1 0.7925
+2026-11-21T00:35:47 end qgate seed 1 fold 1 exit 0
+2026-11-21T00:35:47 start qgate seed 1 fold 2
+device cuda:0; train 299 clips / 3239 windows; val 74 clips / 1243 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0048 train_acc=0.9988 val_loss=0.7125 val_top1=0.8784 val_macro_f1=0.8739 val_win_top1=0.8552 val_win_macro_f1=0.8352 sec=12.0000
+VAL best (epoch 5): clip top1 0.9054 macro-F1 0.8988 CI [0.804589420995671, 0.9688084066471162] | window top1 0.8085 macro-F1 0.7784
+VAL last (epoch 35): clip top1 0.8784 macro-F1 0.8739 CI [0.7455040708535507, 0.9613976261801017] | window top1 0.8552 macro-F1 0.8352
+2026-11-21T00:43:14 end qgate seed 1 fold 2 exit 0
+2026-11-21T00:43:14 start qgate seed 1 fold 3
+device cuda:0; train 301 clips / 3383 windows; val 72 clips / 1002 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0063 train_acc=0.9979 val_loss=0.3746 val_top1=0.9028 val_macro_f1=0.8751 val_win_top1=0.9142 val_win_macro_f1=0.8931 sec=12.4000
+VAL best (epoch 22): clip top1 0.9583 macro-F1 0.9634 CI [0.8641823361823361, 1.0] | window top1 0.9401 macro-F1 0.9319
+VAL last (epoch 35): clip top1 0.9028 macro-F1 0.8751 CI [0.7163875924422799, 0.9647573315667942] | window top1 0.9142 macro-F1 0.8931
+2026-11-21T00:50:54 end qgate seed 1 fold 3 exit 0
+2026-11-21T00:50:54 start qgate seed 1 fold 4
+device cuda:0; train 298 clips / 3252 windows; val 75 clips / 1170 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0030 train_acc=0.9994 val_loss=0.6488 val_top1=0.9467 val_macro_f1=0.9425 val_win_top1=0.8581 val_win_macro_f1=0.8517 sec=12.0000
+VAL best (epoch 7): clip top1 0.9733 macro-F1 0.9770 CI [0.9136837121212122, 1.0] | window top1 0.8795 macro-F1 0.8748
+VAL last (epoch 35): clip top1 0.9467 macro-F1 0.9425 CI [0.823205324374055, 1.0] | window top1 0.8581 macro-F1 0.8517
+2026-11-21T00:58:20 end qgate seed 1 fold 4 exit 0
+2026-11-21T00:58:20 start wce seed 0 fold 0
+device cuda:0; train 297 clips / 3144 windows; val 76 clips / 1349 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0040 train_acc=0.9990 val_loss=0.3796 val_top1=0.9474 val_macro_f1=0.9138 val_win_top1=0.9244 val_win_macro_f1=0.9039 sec=11.7000
+VAL best (epoch 15): clip top1 0.9868 macro-F1 0.9810 CI [0.8923076923076924, 1.0] | window top1 0.9340 macro-F1 0.9078
+VAL last (epoch 35): clip top1 0.9474 macro-F1 0.9138 CI [0.7648196526009593, 0.9807647907647907] | window top1 0.9244 macro-F1 0.9039
+2026-11-21T01:05:38 end wce seed 0 fold 0 exit 0
+2026-11-21T01:05:38 start wce seed 0 fold 1
+device cuda:0; train 297 clips / 3228 windows; val 76 clips / 1220 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0042 train_acc=0.9991 val_loss=0.6611 val_top1=0.9211 val_macro_f1=0.9236 val_win_top1=0.8697 val_win_macro_f1=0.8253 sec=11.9000
+VAL best (epoch 30): clip top1 0.9474 macro-F1 0.9475 CI [0.8461538461538461, 0.992] | window top1 0.8746 macro-F1 0.8337
+VAL last (epoch 35): clip top1 0.9211 macro-F1 0.9236 CI [0.8044122428192055, 0.9791179337231969] | window top1 0.8697 macro-F1 0.8253
+2026-11-21T01:13:01 end wce seed 0 fold 1 exit 0
+2026-11-21T01:13:01 start wce seed 0 fold 2
+device cuda:0; train 299 clips / 3241 windows; val 74 clips / 1253 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0043 train_acc=0.9991 val_loss=0.7910 val_top1=0.8919 val_macro_f1=0.8874 val_win_top1=0.8667 val_win_macro_f1=0.8545 sec=12.0000
+VAL best (epoch 10): clip top1 0.9189 macro-F1 0.9156 CI [0.8396117895878967, 0.9630443722943723] | window top1 0.7342 macro-F1 0.7309
+VAL last (epoch 35): clip top1 0.8919 macro-F1 0.8874 CI [0.7569343434343435, 0.9675198510284827] | window top1 0.8667 macro-F1 0.8545
+2026-11-21T01:20:28 end wce seed 0 fold 2 exit 0
+2026-11-21T01:20:28 start wce seed 0 fold 3
+device cuda:0; train 301 clips / 3392 windows; val 72 clips / 1015 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0039 train_acc=0.9991 val_loss=0.5286 val_top1=0.9167 val_macro_f1=0.8867 val_win_top1=0.9005 val_win_macro_f1=0.8599 sec=12.4000
+VAL best (epoch 16): clip top1 0.9306 macro-F1 0.9495 CI [0.8576236572069905, 1.0] | window top1 0.9143 macro-F1 0.8809
+VAL last (epoch 35): clip top1 0.9167 macro-F1 0.8867 CI [0.7380574878726539, 0.975970635962394] | window top1 0.9005 macro-F1 0.8599
+2026-11-21T01:28:10 end wce seed 0 fold 3 exit 0
+2026-11-21T01:28:10 start wce seed 0 fold 4
+device cuda:0; train 298 clips / 3263 windows; val 75 clips / 1171 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0034 train_acc=0.9991 val_loss=0.6583 val_top1=0.9600 val_macro_f1=0.9524 val_win_top1=0.8728 val_win_macro_f1=0.8468 sec=12.1000
+VAL best (epoch 9): clip top1 0.9867 macro-F1 0.9875 CI [0.9764705882352942, 1.0] | window top1 0.8907 macro-F1 0.8864
+VAL last (epoch 35): clip top1 0.9600 macro-F1 0.9524 CI [0.931057518115942, 1.0] | window top1 0.8728 macro-F1 0.8468
+2026-11-21T01:35:38 end wce seed 0 fold 4 exit 0
+2026-11-21T01:35:38 start wce seed 1 fold 0
+device cuda:0; train 297 clips / 3144 windows; val 76 clips / 1349 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0040 train_acc=0.9994 val_loss=0.2772 val_top1=0.9737 val_macro_f1=0.9560 val_win_top1=0.9400 val_win_macro_f1=0.9200 sec=11.7000
+VAL best (epoch 9): clip top1 0.9737 macro-F1 0.9705 CI [0.880287871853547, 1.0] | window top1 0.8984 macro-F1 0.8650
+VAL last (epoch 35): clip top1 0.9737 macro-F1 0.9560 CI [0.8522622053872054, 1.0] | window top1 0.9400 macro-F1 0.9200
+2026-11-21T01:42:55 end wce seed 1 fold 0 exit 0
+2026-11-21T01:42:55 start wce seed 1 fold 1
+device cuda:0; train 297 clips / 3228 windows; val 76 clips / 1220 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0034 train_acc=0.9994 val_loss=0.8765 val_top1=0.9079 val_macro_f1=0.9046 val_win_top1=0.8328 val_win_macro_f1=0.7655 sec=11.9000
+VAL best (epoch 12): clip top1 0.9474 macro-F1 0.9460 CI [0.7996218529277741, 0.9865397395002659] | window top1 0.8598 macro-F1 0.8267
+VAL last (epoch 35): clip top1 0.9079 macro-F1 0.9046 CI [0.7599293424344375, 0.974025974025974] | window top1 0.8328 macro-F1 0.7655
+2026-11-21T01:50:20 end wce seed 1 fold 1 exit 0
+2026-11-21T01:50:20 start wce seed 1 fold 2
+device cuda:0; train 299 clips / 3241 windows; val 74 clips / 1253 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0054 train_acc=0.9988 val_loss=1.1868 val_top1=0.8784 val_macro_f1=0.8764 val_win_top1=0.7869 val_win_macro_f1=0.7688 sec=12.1000
+VAL best (epoch 20): clip top1 0.9324 macro-F1 0.9297 CI [0.8062748015873017, 1.0] | window top1 0.8739 macro-F1 0.8848
+VAL last (epoch 35): clip top1 0.8784 macro-F1 0.8764 CI [0.749387077294686, 0.9657167277167279] | window top1 0.7869 macro-F1 0.7688
+2026-11-21T01:57:48 end wce seed 1 fold 2 exit 0
+2026-11-21T01:57:48 start wce seed 1 fold 3
+device cuda:0; train 301 clips / 3392 windows; val 72 clips / 1015 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0053 train_acc=0.9979 val_loss=0.4906 val_top1=0.9028 val_macro_f1=0.9000 val_win_top1=0.9084 val_win_macro_f1=0.8662 sec=12.4000
+VAL best (epoch 13): clip top1 0.9444 macro-F1 0.9459 CI [0.8313432539682539, 1.0] | window top1 0.9163 macro-F1 0.8745
+VAL last (epoch 35): clip top1 0.9028 macro-F1 0.9000 CI [0.7322577210598044, 0.9729264745670996] | window top1 0.9084 macro-F1 0.8662
+2026-11-21T02:05:30 end wce seed 1 fold 3 exit 0
+2026-11-21T02:05:30 start wce seed 1 fold 4
+device cuda:0; train 298 clips / 3263 windows; val 75 clips / 1171 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0037 train_acc=0.9991 val_loss=0.5370 val_top1=0.9867 val_macro_f1=0.9875 val_win_top1=0.8540 val_win_macro_f1=0.8438 sec=12.0000
+VAL best (epoch 30): clip top1 0.9867 macro-F1 0.9875 CI [0.9764705882352942, 1.0] | window top1 0.8591 macro-F1 0.8499
+VAL last (epoch 35): clip top1 0.9867 macro-F1 0.9875 CI [0.9764705882352942, 1.0] | window top1 0.8540 macro-F1 0.8438
+2026-11-21T02:12:59 end wce seed 1 fold 4 exit 0
+ALL DONE qgate wce
+2026-11-21T09:17:55 start cap40 seed 0 fold 0
+cap-person-windows 40: 3144 -> 2617 train windows; capped groups: {'A016/0': 49, 'A067/1': 42, 'A064/1': 45, 'A079/2': 72, 'A132/3': 77, 'A133/3': 83, 'A135/3': 117, 'A148/4': 73, 'A159/5': 80, 'A171/6': 77, 'A181/6': 42, 'A208/7': 120, 'A189/7': 66, 'A226/8': 60, 'A121/8': 79, 'A245/9': 69, 'A096/9': 56}
+device cuda:0; train 297 clips / 2617 windows; val 76 clips / 1349 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0064 train_acc=0.9981 val_loss=0.2981 val_top1=0.9737 val_macro_f1=0.9560 val_win_top1=0.9214 val_win_macro_f1=0.8780 sec=11.5000
+VAL best (epoch 13): clip top1 0.9868 macro-F1 0.9810 CI [0.8923076923076924, 1.0] | window top1 0.9281 macro-F1 0.9005
+VAL last (epoch 35): clip top1 0.9737 macro-F1 0.9560 CI [0.8522622053872054, 1.0] | window top1 0.9214 macro-F1 0.8780
+2026-11-21T09:25:08 end cap40 seed 0 fold 0 exit 0
+2026-11-21T09:25:08 start cap40 seed 0 fold 1
+cap-person-windows 40: 3228 -> 2663 train windows; capped groups: {'A016/0': 49, 'A067/1': 42, 'A064/1': 45, 'A094/3': 120, 'A132/3': 77, 'A133/3': 83, 'A145/4': 80, 'A148/4': 73, 'A159/5': 80, 'A171/6': 77, 'A181/6': 42, 'A185/6': 106, 'A208/7': 120, 'A189/7': 66, 'A226/8': 60, 'A245/9': 69, 'A096/9': 56}
+device cuda:0; train 297 clips / 2663 windows; val 76 clips / 1220 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0049 train_acc=0.9992 val_loss=0.9094 val_top1=0.8947 val_macro_f1=0.8744 val_win_top1=0.8016 val_win_macro_f1=0.7618 sec=12.2000
+VAL best (epoch 8): clip top1 0.9474 macro-F1 0.9382 CI [0.8130464130096484, 0.986749226006192] | window top1 0.8582 macro-F1 0.8148
+VAL last (epoch 35): clip top1 0.8947 macro-F1 0.8744 CI [0.7380029589935813, 0.9445532365119961] | window top1 0.8016 macro-F1 0.7618
+2026-11-21T09:32:32 end cap40 seed 0 fold 1 exit 0
+2026-11-21T09:32:32 start cap40 seed 0 fold 2
+cap-person-windows 40: 3241 -> 2713 train windows; capped groups: {'A067/1': 42, 'A064/1': 45, 'A079/2': 72, 'A094/3': 120, 'A132/3': 77, 'A135/3': 117, 'A145/4': 80, 'A148/4': 73, 'A159/5': 80, 'A181/6': 42, 'A185/6': 106, 'A189/7': 66, 'A226/8': 60, 'A121/8': 79, 'A245/9': 69}
+device cuda:0; train 299 clips / 2713 windows; val 74 clips / 1253 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0046 train_acc=0.9989 val_loss=1.1248 val_top1=0.9054 val_macro_f1=0.9025 val_win_top1=0.7989 val_win_macro_f1=0.7840 sec=13.0000
+VAL best (epoch 12): clip top1 0.9324 macro-F1 0.9270 CI [0.8367270512138933, 0.9824915824915826] | window top1 0.8204 macro-F1 0.7833
+VAL last (epoch 35): clip top1 0.9054 macro-F1 0.9025 CI [0.7618447394173348, 0.980246913580247] | window top1 0.7989 macro-F1 0.7840
+2026-11-21T09:41:24 end cap40 seed 0 fold 2 exit 0
+2026-11-21T09:41:24 start cap40 seed 0 fold 3
+cap-person-windows 40: 3392 -> 2743 train windows; capped groups: {'A016/0': 49, 'A067/1': 42, 'A079/2': 72, 'A094/3': 120, 'A133/3': 83, 'A135/3': 117, 'A145/4': 80, 'A148/4': 73, 'A159/5': 80, 'A171/6': 77, 'A185/6': 106, 'A208/7': 120, 'A189/7': 66, 'A121/8': 79, 'A245/9': 69, 'A096/9': 56}
+device cuda:0; train 301 clips / 2743 windows; val 72 clips / 1015 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0058 train_acc=0.9989 val_loss=0.5359 val_top1=0.8889 val_macro_f1=0.8853 val_win_top1=0.8946 val_win_macro_f1=0.8636 sec=10.1000
+VAL best (epoch 12): clip top1 0.9028 macro-F1 0.9201 CI [0.8098210246150328, 0.9740301916221034] | window top1 0.8946 macro-F1 0.8601
+VAL last (epoch 35): clip top1 0.8889 macro-F1 0.8853 CI [0.7265190840258775, 0.9625090606418004] | window top1 0.8946 macro-F1 0.8636
+2026-11-21T10:10:22 end cap40 seed 0 fold 3 exit 0
+2026-11-21T10:10:22 start cap40 seed 0 fold 4
+cap-person-windows 40: 3263 -> 2680 train windows; capped groups: {'A016/0': 49, 'A064/1': 45, 'A079/2': 72, 'A094/3': 120, 'A132/3': 77, 'A133/3': 83, 'A135/3': 117, 'A145/4': 80, 'A171/6': 77, 'A181/6': 42, 'A185/6': 106, 'A208/7': 120, 'A226/8': 60, 'A121/8': 79, 'A096/9': 56}
+device cuda:0; train 298 clips / 2680 windows; val 75 clips / 1171 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0031 train_acc=0.9996 val_loss=0.7714 val_top1=0.8933 val_macro_f1=0.8890 val_win_top1=0.8412 val_win_macro_f1=0.8195 sec=8.8000
+VAL best (epoch 5): clip top1 0.9733 macro-F1 0.9763 CI [0.9250573292448292, 1.0] | window top1 0.8975 macro-F1 0.8854
+VAL last (epoch 35): clip top1 0.8933 macro-F1 0.8890 CI [0.7620827749728006, 0.9714340190170361] | window top1 0.8412 macro-F1 0.8195
+2026-11-21T10:16:42 end cap40 seed 0 fold 4 exit 0
+2026-11-21T10:16:42 start cap40 seed 1 fold 0
+cap-person-windows 40: 3144 -> 2617 train windows; capped groups: {'A016/0': 49, 'A067/1': 42, 'A064/1': 45, 'A079/2': 72, 'A132/3': 77, 'A133/3': 83, 'A135/3': 117, 'A148/4': 73, 'A159/5': 80, 'A171/6': 77, 'A181/6': 42, 'A208/7': 120, 'A189/7': 66, 'A226/8': 60, 'A121/8': 79, 'A245/9': 69, 'A096/9': 56}
+device cuda:0; train 297 clips / 2617 windows; val 76 clips / 1349 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0044 train_acc=0.9988 val_loss=0.3134 val_top1=0.9737 val_macro_f1=0.9560 val_win_top1=0.9303 val_win_macro_f1=0.9037 sec=9.0000
+VAL best (epoch 19): clip top1 0.9737 macro-F1 0.9592 CI [0.8716192755255255, 1.0] | window top1 0.9422 macro-F1 0.9097
+VAL last (epoch 35): clip top1 0.9737 macro-F1 0.9560 CI [0.8522622053872054, 1.0] | window top1 0.9303 macro-F1 0.9037
+2026-11-21T10:22:45 end cap40 seed 1 fold 0 exit 0
+2026-11-21T10:22:45 start cap40 seed 1 fold 1
+cap-person-windows 40: 3228 -> 2663 train windows; capped groups: {'A016/0': 49, 'A067/1': 42, 'A064/1': 45, 'A094/3': 120, 'A132/3': 77, 'A133/3': 83, 'A145/4': 80, 'A148/4': 73, 'A159/5': 80, 'A171/6': 77, 'A181/6': 42, 'A185/6': 106, 'A208/7': 120, 'A189/7': 66, 'A226/8': 60, 'A245/9': 69, 'A096/9': 56}
+device cuda:0; train 297 clips / 2663 windows; val 76 clips / 1220 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0049 train_acc=0.9992 val_loss=0.8135 val_top1=0.8947 val_macro_f1=0.8780 val_win_top1=0.8410 val_win_macro_f1=0.7782 sec=8.3000
+VAL best (epoch 12): clip top1 0.9342 macro-F1 0.9243 CI [0.7505608104485814, 0.979098162037079] | window top1 0.8648 macro-F1 0.8058
+VAL last (epoch 35): clip top1 0.8947 macro-F1 0.8780 CI [0.7077591429928568, 0.965763124465789] | window top1 0.8410 macro-F1 0.7782
+2026-11-21T10:28:06 end cap40 seed 1 fold 1 exit 0
+2026-11-21T10:28:06 start cap40 seed 1 fold 2
+cap-person-windows 40: 3241 -> 2713 train windows; capped groups: {'A067/1': 42, 'A064/1': 45, 'A079/2': 72, 'A094/3': 120, 'A132/3': 77, 'A135/3': 117, 'A145/4': 80, 'A148/4': 73, 'A159/5': 80, 'A181/6': 42, 'A185/6': 106, 'A189/7': 66, 'A226/8': 60, 'A121/8': 79, 'A245/9': 69}
+device cuda:0; train 299 clips / 2713 windows; val 74 clips / 1253 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0039 train_acc=0.9989 val_loss=0.7698 val_top1=0.9054 val_macro_f1=0.8999 val_win_top1=0.8500 val_win_macro_f1=0.8360 sec=8.4000
+VAL best (epoch 16): clip top1 0.9189 macro-F1 0.9180 CI [0.7889545444603759, 0.9904828042328042] | window top1 0.8587 macro-F1 0.8547
+VAL last (epoch 35): clip top1 0.9054 macro-F1 0.8999 CI [0.778944158697962, 0.975378078817734] | window top1 0.8500 macro-F1 0.8360
+2026-11-21T10:33:33 end cap40 seed 1 fold 2 exit 0
+2026-11-21T10:33:33 start cap40 seed 1 fold 3
+cap-person-windows 40: 3392 -> 2743 train windows; capped groups: {'A016/0': 49, 'A067/1': 42, 'A079/2': 72, 'A094/3': 120, 'A133/3': 83, 'A135/3': 117, 'A145/4': 80, 'A148/4': 73, 'A159/5': 80, 'A171/6': 77, 'A185/6': 106, 'A208/7': 120, 'A189/7': 66, 'A121/8': 79, 'A245/9': 69, 'A096/9': 56}
+device cuda:0; train 301 clips / 2743 windows; val 72 clips / 1015 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0042 train_acc=0.9996 val_loss=0.5658 val_top1=0.9444 val_macro_f1=0.9415 val_win_top1=0.9172 val_win_macro_f1=0.8713 sec=8.0000
+VAL best (epoch 12): clip top1 0.9444 macro-F1 0.9535 CI [0.8712109658678286, 1.0] | window top1 0.9300 macro-F1 0.8972
+VAL last (epoch 35): clip top1 0.9444 macro-F1 0.9415 CI [0.8157591540404041, 1.0] | window top1 0.9172 macro-F1 0.8713
+2026-11-21T10:38:39 end cap40 seed 1 fold 3 exit 0
+2026-11-21T10:38:39 start cap40 seed 1 fold 4
+cap-person-windows 40: 3263 -> 2680 train windows; capped groups: {'A016/0': 49, 'A064/1': 45, 'A079/2': 72, 'A094/3': 120, 'A132/3': 77, 'A133/3': 83, 'A135/3': 117, 'A145/4': 80, 'A171/6': 77, 'A181/6': 42, 'A185/6': 106, 'A208/7': 120, 'A226/8': 60, 'A121/8': 79, 'A096/9': 56}
+device cuda:0; train 298 clips / 2680 windows; val 75 clips / 1171 windows; V=19
+epoch=35 lr=0.0000 train_loss=0.0031 train_acc=1.0000 val_loss=0.5654 val_top1=0.9867 val_macro_f1=0.9875 val_win_top1=0.8728 val_win_macro_f1=0.8681 sec=8.1000
+VAL best (epoch 29): clip top1 0.9867 macro-F1 0.9889 CI [0.9458184523809523, 1.0] | window top1 0.8736 macro-F1 0.8708
+VAL last (epoch 35): clip top1 0.9867 macro-F1 0.9875 CI [0.9764705882352942, 1.0] | window top1 0.8728 macro-F1 0.8681
+2026-11-21T10:43:53 end cap40 seed 1 fold 4 exit 0
+ALL DONE cap40

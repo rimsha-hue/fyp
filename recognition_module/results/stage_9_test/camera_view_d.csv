@@ -1,0 +1,16 @@
+arm,camera_view,clips,acc,macro_f1,errors
+efficientgcn,front_or_back,22,0.9545,0.9365,1
+efficientgcn,oblique,25,0.88,0.8944,3
+efficientgcn,side,21,0.7619,0.7412,5
+ctrgcn,front_or_back,22,0.9091,0.9365,2
+ctrgcn,oblique,25,0.84,0.8641,4
+ctrgcn,side,21,0.8571,0.8743,3
+stgcn,front_or_back,22,0.9545,0.9556,1
+stgcn,oblique,25,0.72,0.7199,7
+stgcn,side,21,0.7619,0.7346,5
+original,front_or_back,22,0.9545,0.9711,1
+original,oblique,25,0.92,0.9333,2
+original,side,21,0.7619,0.7346,5
+vjepa2,front_or_back,22,1.0,1.0,0
+vjepa2,oblique,25,1.0,1.0,0
+vjepa2,side,21,1.0,1.0,0

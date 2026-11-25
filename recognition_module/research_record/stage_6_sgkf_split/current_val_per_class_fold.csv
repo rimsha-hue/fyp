@@ -1,0 +1,11 @@
+class,fold0,fold1,fold2,fold3,fold4,v3_train_only_youtube,v3_train_only_instagram
+barbell_biceps_curl,18,8,8,8,8,3,0
+chest_fly_machine,4,6,4,4,4,1,0
+deadlift,4,3,13,4,3,0,15
+lateral_raise,0,10,7,7,8,3,9
+leg_raises,2,2,2,6,4,4,0
+pull_up,4,4,4,4,4,4,0
+push_up,8,9,8,11,8,5,0
+squat,6,3,3,3,9,5,21
+tricep_dips,3,3,4,4,2,5,0
+tricep_pushdown,8,8,8,8,8,7,0

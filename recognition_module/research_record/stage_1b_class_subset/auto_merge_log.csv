@@ -1,0 +1,312 @@
+rule,a,b,draft_a,draft_b,sim,detail,new_link
+R1_sheet,tricep_dips/tricep dips_1,tricep_dips/tricep dips_2,S273,S274,0.797,M001_G294_G297.jpg,True
+R1_sheet,incline_bench_press/incline bench press_10,incline_bench_press/incline bench press_9,S130,S129,0.797,M002_G053_G234.jpg,True
+R1_sheet,incline_bench_press/incline bench press_11,incline_bench_press/incline bench press_9,S130,S129,0.797,M002_G053_G234.jpg,False
+R1_sheet,incline_bench_press/incline bench press_15,incline_bench_press/incline bench press_9,S130,S129,0.797,M002_G053_G234.jpg,False
+R1_sheet,push_up/push-up_42,push_up/push-up_41,S222,S221,0.796,M003_G038_G131.jpg,True
+R1_sheet,push_up/push-up_42,push_up/push-up_46,S222,S221,0.796,M003_G038_G131.jpg,False
+R1_sheet,push_up/push-up_44,push_up/push-up_41,S222,S221,0.796,M003_G038_G131.jpg,False
+R1_sheet,push_up/push-up_44,push_up/push-up_46,S222,S221,0.796,M003_G038_G131.jpg,False
+R1_sheet,push_up/push-up_45,push_up/push-up_41,S222,S221,0.796,M003_G038_G131.jpg,False
+R1_sheet,push_up/push-up_45,push_up/push-up_46,S222,S221,0.796,M003_G038_G131.jpg,False
+R1_sheet,push_up/push-up_47,push_up/push-up_41,S222,S221,0.796,M003_G038_G131.jpg,False
+R1_sheet,push_up/push-up_47,push_up/push-up_46,S222,S221,0.796,M003_G038_G131.jpg,False
+R1_sheet,t_bar_row/t bar row_10,t_bar_row/t bar row_9,S267,S268,0.795,M004_G068_G293.jpg,True
+R1_sheet,t_bar_row/t bar row_11,t_bar_row/t bar row_9,S267,S268,0.795,M004_G068_G293.jpg,False
+R1_sheet,t_bar_row/t bar row_8,t_bar_row/t bar row_9,S267,S268,0.795,M004_G068_G293.jpg,False
+R1_sheet,push_up/push-up_42,push_up/push-up_48,S222,S224,0.793,M005_G038_G272.jpg,True
+R1_sheet,push_up/push-up_44,push_up/push-up_48,S222,S224,0.793,M005_G038_G272.jpg,False
+R1_sheet,push_up/push-up_45,push_up/push-up_48,S222,S224,0.793,M005_G038_G272.jpg,False
+R1_sheet,push_up/push-up_47,push_up/push-up_48,S222,S224,0.793,M005_G038_G272.jpg,False
+R1_sheet,hammer_curl/hammer curl_2,hammer_curl/hammer curl_1,S106,S105,0.79,M007_G015_G216.jpg,True
+R1_sheet,hammer_curl/hammer curl_5,hammer_curl/hammer curl_1,S106,S105,0.79,M007_G015_G216.jpg,False
+R1_sheet,pull_up/pull up_14,pull_up/pull up_15,S197,S198,0.789,M008_G127_G255.jpg,True
+R1_sheet,pull_up/pull up_18,pull_up/pull up_15,S197,S198,0.789,M008_G127_G255.jpg,False
+R1_sheet,leg_extension/leg extension_13,leg_extension/leg extension_18,S168,S173,0.789,M009_G058_G245.jpg,True
+R1_sheet,leg_extension/leg extension_7,leg_extension/leg extension_18,S168,S173,0.789,M009_G058_G245.jpg,False
+R1_sheet,leg_extension/leg extension_8,leg_extension/leg extension_18,S168,S173,0.789,M009_G058_G245.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_20,barbell_biceps_curl/barbell biceps curl_18,S011,S010,0.788,M010_G010_G076.jpg,True
+R1_sheet,barbell_biceps_curl/barbell biceps curl_20,barbell_biceps_curl/barbell biceps curl_19,S011,S010,0.788,M010_G010_G076.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_21,barbell_biceps_curl/barbell biceps curl_18,S011,S010,0.788,M010_G010_G076.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_21,barbell_biceps_curl/barbell biceps curl_19,S011,S010,0.788,M010_G010_G076.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_22,barbell_biceps_curl/barbell biceps curl_18,S011,S010,0.788,M010_G010_G076.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_22,barbell_biceps_curl/barbell biceps curl_19,S011,S010,0.788,M010_G010_G076.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_27,barbell_biceps_curl/barbell biceps curl_18,S011,S010,0.788,M010_G010_G076.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_27,barbell_biceps_curl/barbell biceps curl_19,S011,S010,0.788,M010_G010_G076.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_28,barbell_biceps_curl/barbell biceps curl_18,S011,S010,0.788,M010_G010_G076.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_28,barbell_biceps_curl/barbell biceps curl_19,S011,S010,0.788,M010_G010_G076.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_29,barbell_biceps_curl/barbell biceps curl_18,S011,S010,0.788,M010_G010_G076.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_29,barbell_biceps_curl/barbell biceps curl_19,S011,S010,0.788,M010_G010_G076.jpg,False
+R1_sheet,incline_bench_press/incline bench press_16,incline_bench_press/incline bench press_9,S132,S129,0.788,M011_G109_G234.jpg,True
+R1_sheet,incline_bench_press/incline bench press_17,incline_bench_press/incline bench press_9,S132,S129,0.788,M011_G109_G234.jpg,False
+R1_sheet,lateral_raise/lateral raise_21,lateral_raise/lateral raise_18,S162,S161,0.787,M014_G018_G115.jpg,True
+R1_sheet,lateral_raise/lateral raise_21,lateral_raise/lateral raise_28,S162,S161,0.787,M014_G018_G115.jpg,False
+R1_sheet,lateral_raise/lateral raise_22,lateral_raise/lateral raise_18,S162,S161,0.787,M014_G018_G115.jpg,False
+R1_sheet,lateral_raise/lateral raise_22,lateral_raise/lateral raise_28,S162,S161,0.787,M014_G018_G115.jpg,False
+R1_sheet,lateral_raise/lateral raise_24,lateral_raise/lateral raise_18,S162,S161,0.787,M014_G018_G115.jpg,False
+R1_sheet,lateral_raise/lateral raise_24,lateral_raise/lateral raise_28,S162,S161,0.787,M014_G018_G115.jpg,False
+R1_sheet,lateral_raise/lateral raise_25,lateral_raise/lateral raise_18,S162,S161,0.787,M014_G018_G115.jpg,False
+R1_sheet,lateral_raise/lateral raise_25,lateral_raise/lateral raise_28,S162,S161,0.787,M014_G018_G115.jpg,False
+R1_sheet,lateral_raise/lateral raise_27,lateral_raise/lateral raise_18,S162,S161,0.787,M014_G018_G115.jpg,False
+R1_sheet,lateral_raise/lateral raise_27,lateral_raise/lateral raise_28,S162,S161,0.787,M014_G018_G115.jpg,False
+R1_sheet,lateral_raise/lateral raise_30,lateral_raise/lateral raise_18,S162,S161,0.787,M014_G018_G115.jpg,False
+R1_sheet,lateral_raise/lateral raise_30,lateral_raise/lateral raise_28,S162,S161,0.787,M014_G018_G115.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_17,lat_pulldown/lat pulldown_1,S140,S139,0.787,M015_G016_G022.jpg,True
+R1_sheet,lat_pulldown/lat pulldown_17,lat_pulldown/lat pulldown_16,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_17,lat_pulldown/lat pulldown_19,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_17,lat_pulldown/lat pulldown_20,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_17,lat_pulldown/lat pulldown_3,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_18,lat_pulldown/lat pulldown_1,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_18,lat_pulldown/lat pulldown_16,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_18,lat_pulldown/lat pulldown_19,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_18,lat_pulldown/lat pulldown_20,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_18,lat_pulldown/lat pulldown_3,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_2,lat_pulldown/lat pulldown_1,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_2,lat_pulldown/lat pulldown_16,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_2,lat_pulldown/lat pulldown_19,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_2,lat_pulldown/lat pulldown_20,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_2,lat_pulldown/lat pulldown_3,S140,S139,0.787,M015_G016_G022.jpg,False
+R1_sheet,incline_bench_press/incline bench press_27,incline_bench_press/incline bench press_3,S038,S126,0.786,M016_G011_G233.jpg,True
+R1_sheet,incline_bench_press/incline bench press_28,incline_bench_press/incline bench press_3,S038,S126,0.786,M016_G011_G233.jpg,False
+R1_sheet,incline_bench_press/incline bench press_30,incline_bench_press/incline bench press_3,S038,S126,0.786,M016_G011_G233.jpg,False
+R1_sheet,incline_bench_press/incline bench press_31,incline_bench_press/incline bench press_3,S038,S126,0.786,M016_G011_G233.jpg,False
+R1_sheet,incline_bench_press/incline bench press_32,incline_bench_press/incline bench press_3,S038,S126,0.786,M016_G011_G233.jpg,False
+R1_sheet,push_up/push-up_1,push_up/push-up_36,S205,S219,0.786,M017_G004_G130.jpg,True
+R1_sheet,push_up/push-up_1,push_up/push-up_38,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_2,push_up/push-up_36,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_2,push_up/push-up_38,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_3,push_up/push-up_36,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_3,push_up/push-up_38,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_4,push_up/push-up_36,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_4,push_up/push-up_38,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_5,push_up/push-up_36,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_5,push_up/push-up_38,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_6,push_up/push-up_36,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_6,push_up/push-up_38,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_7,push_up/push-up_36,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_7,push_up/push-up_38,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_8,push_up/push-up_36,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_8,push_up/push-up_38,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_9,push_up/push-up_36,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,push_up/push-up_9,push_up/push-up_38,S205,S219,0.786,M017_G004_G130.jpg,False
+R1_sheet,incline_bench_press/incline bench press_33,incline_bench_press/incline bench press_3,S030,S126,0.786,M018_G094_G233.jpg,True
+R1_sheet,lat_pulldown/lat pulldown_23,lat_pulldown/lat pulldown_25,S142,S143,0.786,M019_G056_G114.jpg,True
+R1_sheet,lat_pulldown/lat pulldown_23,lat_pulldown/lat pulldown_6,S142,S143,0.786,M019_G056_G114.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_24,lat_pulldown/lat pulldown_25,S142,S143,0.786,M019_G056_G114.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_24,lat_pulldown/lat pulldown_6,S142,S143,0.786,M019_G056_G114.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_5,lat_pulldown/lat pulldown_25,S142,S143,0.786,M019_G056_G114.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_5,lat_pulldown/lat pulldown_6,S142,S143,0.786,M019_G056_G114.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_42,lat_pulldown/lat pulldown_43,S154,S155,0.786,M020_G008_G238.jpg,True
+R1_sheet,lat_pulldown/lat pulldown_44,lat_pulldown/lat pulldown_43,S154,S155,0.786,M020_G008_G238.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_46,lat_pulldown/lat pulldown_43,S154,S155,0.786,M020_G008_G238.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_47,lat_pulldown/lat pulldown_43,S154,S155,0.786,M020_G008_G238.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_48,lat_pulldown/lat pulldown_43,S154,S155,0.786,M020_G008_G238.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_49,lat_pulldown/lat pulldown_43,S154,S155,0.786,M020_G008_G238.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_50,lat_pulldown/lat pulldown_43,S154,S155,0.786,M020_G008_G238.jpg,False
+R1_sheet,tricep_dips/tricep dips_17,tricep_dips/tricep dips_16,S140,S281,0.785,M021_G016_G296.jpg,True
+R1_sheet,tricep_dips/tricep dips_18,tricep_dips/tricep dips_16,S140,S281,0.785,M021_G016_G296.jpg,False
+R1_sheet,tricep_dips/tricep dips_19,tricep_dips/tricep dips_16,S140,S281,0.785,M021_G016_G296.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_14,barbell_biceps_curl/barbell biceps curl_23,S009,S012,0.785,M022_G002_G005.jpg,True
+R1_sheet,barbell_biceps_curl/barbell biceps curl_14,barbell_biceps_curl/barbell biceps curl_24,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_14,barbell_biceps_curl/barbell biceps curl_25,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_14,barbell_biceps_curl/barbell biceps curl_26,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_14,barbell_biceps_curl/barbell biceps curl_37,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_14,barbell_biceps_curl/barbell biceps curl_38,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_14,barbell_biceps_curl/barbell biceps curl_39,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_15,barbell_biceps_curl/barbell biceps curl_23,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_15,barbell_biceps_curl/barbell biceps curl_24,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_15,barbell_biceps_curl/barbell biceps curl_25,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_15,barbell_biceps_curl/barbell biceps curl_26,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_15,barbell_biceps_curl/barbell biceps curl_37,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_15,barbell_biceps_curl/barbell biceps curl_38,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_15,barbell_biceps_curl/barbell biceps curl_39,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_16,barbell_biceps_curl/barbell biceps curl_23,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_16,barbell_biceps_curl/barbell biceps curl_24,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_16,barbell_biceps_curl/barbell biceps curl_25,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_16,barbell_biceps_curl/barbell biceps curl_26,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_16,barbell_biceps_curl/barbell biceps curl_37,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_16,barbell_biceps_curl/barbell biceps curl_38,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_16,barbell_biceps_curl/barbell biceps curl_39,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_17,barbell_biceps_curl/barbell biceps curl_23,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_17,barbell_biceps_curl/barbell biceps curl_24,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_17,barbell_biceps_curl/barbell biceps curl_25,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_17,barbell_biceps_curl/barbell biceps curl_26,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_17,barbell_biceps_curl/barbell biceps curl_37,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_17,barbell_biceps_curl/barbell biceps curl_38,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_17,barbell_biceps_curl/barbell biceps curl_39,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_30,barbell_biceps_curl/barbell biceps curl_23,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_30,barbell_biceps_curl/barbell biceps curl_24,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_30,barbell_biceps_curl/barbell biceps curl_25,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_30,barbell_biceps_curl/barbell biceps curl_26,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_30,barbell_biceps_curl/barbell biceps curl_37,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_30,barbell_biceps_curl/barbell biceps curl_38,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_30,barbell_biceps_curl/barbell biceps curl_39,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_31,barbell_biceps_curl/barbell biceps curl_23,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_31,barbell_biceps_curl/barbell biceps curl_24,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_31,barbell_biceps_curl/barbell biceps curl_25,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_31,barbell_biceps_curl/barbell biceps curl_26,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_31,barbell_biceps_curl/barbell biceps curl_37,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_31,barbell_biceps_curl/barbell biceps curl_38,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_31,barbell_biceps_curl/barbell biceps curl_39,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_32,barbell_biceps_curl/barbell biceps curl_23,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_32,barbell_biceps_curl/barbell biceps curl_24,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_32,barbell_biceps_curl/barbell biceps curl_25,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_32,barbell_biceps_curl/barbell biceps curl_26,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_32,barbell_biceps_curl/barbell biceps curl_37,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_32,barbell_biceps_curl/barbell biceps curl_38,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_32,barbell_biceps_curl/barbell biceps curl_39,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_33,barbell_biceps_curl/barbell biceps curl_23,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_33,barbell_biceps_curl/barbell biceps curl_24,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_33,barbell_biceps_curl/barbell biceps curl_25,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_33,barbell_biceps_curl/barbell biceps curl_26,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_33,barbell_biceps_curl/barbell biceps curl_37,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_33,barbell_biceps_curl/barbell biceps curl_38,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_33,barbell_biceps_curl/barbell biceps curl_39,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_34,barbell_biceps_curl/barbell biceps curl_23,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_34,barbell_biceps_curl/barbell biceps curl_24,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_34,barbell_biceps_curl/barbell biceps curl_25,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_34,barbell_biceps_curl/barbell biceps curl_26,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_34,barbell_biceps_curl/barbell biceps curl_37,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_34,barbell_biceps_curl/barbell biceps curl_38,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_34,barbell_biceps_curl/barbell biceps curl_39,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_35,barbell_biceps_curl/barbell biceps curl_23,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_35,barbell_biceps_curl/barbell biceps curl_24,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_35,barbell_biceps_curl/barbell biceps curl_25,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_35,barbell_biceps_curl/barbell biceps curl_26,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_35,barbell_biceps_curl/barbell biceps curl_37,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_35,barbell_biceps_curl/barbell biceps curl_38,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_35,barbell_biceps_curl/barbell biceps curl_39,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_36,barbell_biceps_curl/barbell biceps curl_23,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_36,barbell_biceps_curl/barbell biceps curl_24,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_36,barbell_biceps_curl/barbell biceps curl_25,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_36,barbell_biceps_curl/barbell biceps curl_26,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_36,barbell_biceps_curl/barbell biceps curl_37,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_36,barbell_biceps_curl/barbell biceps curl_38,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,barbell_biceps_curl/barbell biceps curl_36,barbell_biceps_curl/barbell biceps curl_39,S009,S012,0.785,M022_G002_G005.jpg,False
+R1_sheet,squat/squat_10,squat/squat_14,S234,S258,0.784,M023_G024_G287.jpg,True
+R1_sheet,squat/squat_15,squat/squat_14,S234,S258,0.784,M023_G024_G287.jpg,False
+R1_sheet,leg_raises/leg raises_1,leg_raises/leg raises_2,S176,S177,0.784,M025_G121_G123.jpg,True
+R1_sheet,leg_raises/leg raises_1,leg_raises/leg raises_5,S176,S177,0.784,M025_G121_G123.jpg,False
+R1_sheet,leg_raises/leg raises_6,leg_raises/leg raises_2,S176,S177,0.784,M025_G121_G123.jpg,False
+R1_sheet,leg_raises/leg raises_6,leg_raises/leg raises_5,S176,S177,0.784,M025_G121_G123.jpg,False
+R1_sheet,lateral_raise/lateral raise_11,lateral_raise/lateral raise_10,S151,S160,0.784,M026_G033_G241.jpg,True
+R1_sheet,lateral_raise/lateral raise_12,lateral_raise/lateral raise_10,S151,S160,0.784,M026_G033_G241.jpg,False
+R1_sheet,lateral_raise/lateral raise_9,lateral_raise/lateral raise_10,S151,S160,0.784,M026_G033_G241.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_33,lat_pulldown/lat pulldown_41,S150,S153,0.783,M027_G235_G237.jpg,True
+R1_sheet,leg_extension/leg extension_1,leg_extension/leg extension_2,S165,S166,0.783,M028_G117_G119.jpg,True
+R1_sheet,leg_extension/leg extension_1,leg_extension/leg extension_5,S165,S166,0.783,M028_G117_G119.jpg,False
+R1_sheet,leg_extension/leg extension_4,leg_extension/leg extension_2,S165,S166,0.783,M028_G117_G119.jpg,False
+R1_sheet,leg_extension/leg extension_4,leg_extension/leg extension_5,S165,S166,0.783,M028_G117_G119.jpg,False
+R1_sheet,russian_twist/russian twist_11,russian_twist/russian twist_13,S244,S245,0.783,M029_G139_G279.jpg,True
+R1_sheet,russian_twist/russian twist_12,russian_twist/russian twist_13,S244,S245,0.783,M029_G139_G279.jpg,False
+R1_sheet,incline_bench_press/incline bench press_1,incline_bench_press/incline bench press_29,S064,S138,0.782,M030_G047_G232.jpg,True
+R1_sheet,incline_bench_press/incline bench press_14,incline_bench_press/incline bench press_29,S064,S138,0.782,M030_G047_G232.jpg,False
+R1_sheet,chest_fly_machine/chest fly machine_14,chest_fly_machine/chest fly machine_15,S076,S077,0.78,M033_G196_G197.jpg,True
+R1_sheet,push_up/push-up_15,push_up/push-up_19,S207,S210,0.78,M035_G037_G128.jpg,True
+R1_sheet,push_up/push-up_15,push_up/push-up_21,S207,S210,0.78,M035_G037_G128.jpg,False
+R1_sheet,push_up/push-up_16,push_up/push-up_19,S207,S210,0.78,M035_G037_G128.jpg,False
+R1_sheet,push_up/push-up_16,push_up/push-up_21,S207,S210,0.78,M035_G037_G128.jpg,False
+R1_sheet,push_up/push-up_22,push_up/push-up_19,S207,S210,0.78,M035_G037_G128.jpg,False
+R1_sheet,push_up/push-up_22,push_up/push-up_21,S207,S210,0.78,M035_G037_G128.jpg,False
+R1_sheet,push_up/push-up_24,push_up/push-up_19,S207,S210,0.78,M035_G037_G128.jpg,False
+R1_sheet,push_up/push-up_24,push_up/push-up_21,S207,S210,0.78,M035_G037_G128.jpg,False
+R1_sheet,chest_fly_machine/chest fly machine_19,chest_fly_machine/chest fly machine_5,S079,S072,0.78,M036_G050_G206.jpg,True
+R1_sheet,chest_fly_machine/chest fly machine_20,chest_fly_machine/chest fly machine_5,S079,S072,0.78,M036_G050_G206.jpg,False
+R1_sheet,chest_fly_machine/chest fly machine_21,chest_fly_machine/chest fly machine_5,S079,S072,0.78,M036_G050_G206.jpg,False
+R1_sheet,push_up/push-up_32,push_up/push-up_35,S216,S218,0.779,M037_G268_G270.jpg,True
+R1_sheet,tricep_pushdown/tricep pushdown_19,tricep_pushdown/tricep pushdown_46,S292,S301,0.779,M038_G300_G302.jpg,True
+R1_sheet,squat/squat_12,squat/squat_29,S257,S256,0.778,M039_G144_G146.jpg,True
+R1_sheet,squat/squat_12,squat/squat_8,S257,S256,0.778,M039_G144_G146.jpg,False
+R1_sheet,squat/squat_9,squat/squat_29,S257,S256,0.778,M039_G144_G146.jpg,False
+R1_sheet,squat/squat_9,squat/squat_8,S257,S256,0.778,M039_G144_G146.jpg,False
+R1_sheet,push_up/push-up_19,push_up/push-up_26,S210,S212,0.778,M040_G128_G129.jpg,True
+R1_sheet,push_up/push-up_19,push_up/push-up_27,S210,S212,0.778,M040_G128_G129.jpg,False
+R1_sheet,push_up/push-up_21,push_up/push-up_26,S210,S212,0.778,M040_G128_G129.jpg,False
+R1_sheet,push_up/push-up_21,push_up/push-up_27,S210,S212,0.778,M040_G128_G129.jpg,False
+R1_sheet,hammer_curl/hammer curl_3,hammer_curl/hammer curl_4,S107,S108,0.777,M041_G104_G105.jpg,True
+R1_sheet,hammer_curl/hammer curl_3,hammer_curl/hammer curl_7,S107,S108,0.777,M041_G104_G105.jpg,False
+R1_sheet,hammer_curl/hammer curl_6,hammer_curl/hammer curl_4,S107,S108,0.777,M041_G104_G105.jpg,False
+R1_sheet,hammer_curl/hammer curl_6,hammer_curl/hammer curl_7,S107,S108,0.777,M041_G104_G105.jpg,False
+R1_sheet,push_up/push-up_51,push_up/push-up_52,S227,S228,0.776,M042_G132_G133.jpg,True
+R1_sheet,push_up/push-up_51,push_up/push-up_55,S227,S228,0.776,M042_G132_G133.jpg,False
+R1_sheet,push_up/push-up_53,push_up/push-up_52,S227,S228,0.776,M042_G132_G133.jpg,False
+R1_sheet,push_up/push-up_53,push_up/push-up_55,S227,S228,0.776,M042_G132_G133.jpg,False
+R1_sheet,squat/squat_10,squat/squat_12,S234,S257,0.776,M044_G024_G144.jpg,True
+R1_sheet,squat/squat_10,squat/squat_9,S234,S257,0.776,M044_G024_G144.jpg,False
+R1_sheet,squat/squat_15,squat/squat_12,S234,S257,0.776,M044_G024_G144.jpg,False
+R1_sheet,squat/squat_15,squat/squat_9,S234,S257,0.776,M044_G024_G144.jpg,False
+R1_sheet,lateral_raise/lateral raise_1,lateral_raise/lateral raise_3,S106,S158,0.775,M045_G015_G116.jpg,True
+R1_sheet,lateral_raise/lateral raise_1,lateral_raise/lateral raise_6,S106,S158,0.775,M045_G015_G116.jpg,False
+R1_sheet,lateral_raise/lateral raise_2,lateral_raise/lateral raise_3,S106,S158,0.775,M045_G015_G116.jpg,False
+R1_sheet,lateral_raise/lateral raise_2,lateral_raise/lateral raise_6,S106,S158,0.775,M045_G015_G116.jpg,False
+R1_sheet,lateral_raise/lateral raise_4,lateral_raise/lateral raise_3,S106,S158,0.775,M045_G015_G116.jpg,False
+R1_sheet,lateral_raise/lateral raise_4,lateral_raise/lateral raise_6,S106,S158,0.775,M045_G015_G116.jpg,False
+R1_sheet,lateral_raise/lateral raise_5,lateral_raise/lateral raise_3,S106,S158,0.775,M045_G015_G116.jpg,False
+R1_sheet,lateral_raise/lateral raise_5,lateral_raise/lateral raise_6,S106,S158,0.775,M045_G015_G116.jpg,False
+R1_sheet,bench_press/bench press_3,bench_press/bench press_8,S027,S031,0.775,M047_G179_G193.jpg,True
+R1_sheet,incline_bench_press/incline bench press_21,incline_bench_press/incline bench press_3,S135,S126,0.775,M048_G229_G233.jpg,True
+R1_sheet,bench_press/bench press_45,bench_press/bench press_49,S055,S059,0.773,M052_G184_G186.jpg,True
+R1_sheet,tricep_pushdown/tricep pushdown_24,tricep_pushdown/tricep pushdown_26,S294,S295,0.773,M053_G043_G156.jpg,True
+R1_sheet,tricep_pushdown/tricep pushdown_24,tricep_pushdown/tricep pushdown_27,S294,S295,0.773,M053_G043_G156.jpg,False
+R1_sheet,tricep_pushdown/tricep pushdown_25,tricep_pushdown/tricep pushdown_26,S294,S295,0.773,M053_G043_G156.jpg,False
+R1_sheet,tricep_pushdown/tricep pushdown_25,tricep_pushdown/tricep pushdown_27,S294,S295,0.773,M053_G043_G156.jpg,False
+R1_sheet,tricep_pushdown/tricep pushdown_28,tricep_pushdown/tricep pushdown_26,S294,S295,0.773,M053_G043_G156.jpg,False
+R1_sheet,tricep_pushdown/tricep pushdown_28,tricep_pushdown/tricep pushdown_27,S294,S295,0.773,M053_G043_G156.jpg,False
+R1_sheet,tricep_pushdown/tricep pushdown_29,tricep_pushdown/tricep pushdown_26,S294,S295,0.773,M053_G043_G156.jpg,False
+R1_sheet,tricep_pushdown/tricep pushdown_29,tricep_pushdown/tricep pushdown_27,S294,S295,0.773,M053_G043_G156.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_42,lat_pulldown/lat pulldown_45,S154,S156,0.772,M057_G008_G239.jpg,True
+R1_sheet,lat_pulldown/lat pulldown_44,lat_pulldown/lat pulldown_45,S154,S156,0.772,M057_G008_G239.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_46,lat_pulldown/lat pulldown_45,S154,S156,0.772,M057_G008_G239.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_47,lat_pulldown/lat pulldown_45,S154,S156,0.772,M057_G008_G239.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_48,lat_pulldown/lat pulldown_45,S154,S156,0.772,M057_G008_G239.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_49,lat_pulldown/lat pulldown_45,S154,S156,0.772,M057_G008_G239.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_50,lat_pulldown/lat pulldown_45,S154,S156,0.772,M057_G008_G239.jpg,False
+R1_sheet,chest_fly_machine/chest fly machine_16,chest_fly_machine/chest fly machine_14,S078,S076,0.772,M058_G049_G196.jpg,True
+R1_sheet,chest_fly_machine/chest fly machine_17,chest_fly_machine/chest fly machine_14,S078,S076,0.772,M058_G049_G196.jpg,False
+R1_sheet,chest_fly_machine/chest fly machine_18,chest_fly_machine/chest fly machine_14,S078,S076,0.772,M058_G049_G196.jpg,False
+R1_sheet,lat_pulldown/lat pulldown_40,lat_pulldown/lat pulldown_45,S152,S156,0.771,M059_G236_G239.jpg,True
+R1_sheet,romanian_deadlift/romanian deadlift_1,romanian_deadlift/romanian deadlift_3,S230,S231,0.771,M060_G135_G138.jpg,True
+R1_sheet,romanian_deadlift/romanian deadlift_1,romanian_deadlift/romanian deadlift_4,S230,S231,0.771,M060_G135_G138.jpg,False
+R1_sheet,romanian_deadlift/romanian deadlift_2,romanian_deadlift/romanian deadlift_3,S230,S231,0.771,M060_G135_G138.jpg,False
+R1_sheet,romanian_deadlift/romanian deadlift_2,romanian_deadlift/romanian deadlift_4,S230,S231,0.771,M060_G135_G138.jpg,False
+R2_nn1,barbell_biceps_curl/barbell biceps curl_40,barbell_biceps_curl/barbell biceps curl_3,S008,S002,0.808,,True
+R2_nn1,barbell_biceps_curl/barbell biceps curl_7,barbell_biceps_curl/barbell biceps curl_1,S006,S001,0.849,,True
+R2_nn1,hammer_curl/hammer curl_1,hammer_curl/hammer curl_2,S105,S106,0.84,,False
+R2_nn1,incline_bench_press/incline bench press_29,incline_bench_press/incline bench press_32,S138,S038,0.809,,True
+R2_nn1,incline_bench_press/incline bench press_3,incline_bench_press/incline bench press_31,S126,S038,0.806,,False
+R2_nn1,incline_bench_press/incline bench press_9,incline_bench_press/incline bench press_17,S129,S132,0.814,,False
+R2_nn1,lat_pulldown/lat pulldown_40,lat_pulldown/lat pulldown_32,S152,S149,0.833,,True
+R2_nn1,lat_pulldown/lat pulldown_41,lat_pulldown/lat pulldown_47,S153,S154,0.813,,True
+R2_nn1,lat_pulldown/lat pulldown_45,lat_pulldown/lat pulldown_44,S156,S154,0.8,,False
+R2_nn1,lateral_raise/lateral raise_10,lateral_raise/lateral raise_11,S160,S151,0.811,,False
+R2_nn1,lateral_raise/lateral raise_28,lateral_raise/lateral raise_25,S161,S162,0.888,,False
+R2_nn1,leg_extension/leg extension_18,leg_extension/leg extension_8,S173,S168,0.815,,False
+R2_nn1,push_up/push-up_31,push_up/push-up_34,S215,S213,0.824,,True
+R2_nn1,push_up/push-up_48,push_up/push-up_47,S224,S222,0.839,,False
+R2_nn1,t_bar_row/t bar row_9,t_bar_row/t bar row_8,S268,S267,0.818,,False
+R2_nn1,tricep_dips/tricep dips_16,tricep_dips/tricep dips_18,S281,S140,0.841,,False
+R3_adjacent,hammer_curl/hammer curl_1,hammer_curl/hammer curl_2,S105,S106,0.84,same_res_fps=False; continuity=0.476,False
+R3_adjacent,hammer_curl/hammer curl_3,hammer_curl/hammer curl_4,S107,S108,0.841,same_res_fps=True; continuity=0.223,False
+R3_adjacent,lat_pulldown/lat pulldown_1,lat_pulldown/lat pulldown_2,S139,S140,0.823,same_res_fps=True; continuity=0.137,False
+R3_adjacent,lat_pulldown/lat pulldown_2,lat_pulldown/lat pulldown_3,S140,S139,0.814,same_res_fps=True; continuity=0.334,False
+R3_adjacent,lat_pulldown/lat pulldown_16,lat_pulldown/lat pulldown_17,S139,S140,0.821,same_res_fps=True; continuity=0.11,False
+R3_adjacent,lat_pulldown/lat pulldown_18,lat_pulldown/lat pulldown_19,S140,S139,0.814,same_res_fps=True; continuity=0.353,False
+R3_adjacent,lat_pulldown/lat pulldown_24,lat_pulldown/lat pulldown_25,S142,S143,0.832,same_res_fps=True; continuity=0.028,False
+R3_adjacent,lat_pulldown/lat pulldown_44,lat_pulldown/lat pulldown_45,S154,S156,0.8,same_res_fps=True; continuity=0.172,False
+R3_adjacent,lateral_raise/lateral raise_10,lateral_raise/lateral raise_11,S160,S151,0.811,same_res_fps=True; continuity=0.297,False
+R3_adjacent,lateral_raise/lateral raise_27,lateral_raise/lateral raise_28,S162,S161,0.827,same_res_fps=True; continuity=0.348,False
+R3_adjacent,leg_extension/leg extension_1,leg_extension/leg extension_2,S165,S166,0.805,same_res_fps=True; continuity=0.195,False
+R3_adjacent,push_up/push-up_22,push_up/push-up_23,S207,S208,0.801,same_res_fps=True; continuity=0.101,True
+R3_adjacent,push_up/push-up_41,push_up/push-up_42,S221,S222,0.81,same_res_fps=True; continuity=0.2,False
+R3_adjacent,push_up/push-up_46,push_up/push-up_47,S221,S222,0.823,same_res_fps=True; continuity=0.385,False
+R3_adjacent,push_up/push-up_47,push_up/push-up_48,S222,S224,0.839,same_res_fps=True; continuity=0.112,False
+R3_adjacent,push_up/push-up_54,push_up/push-up_55,S229,S228,0.802,same_res_fps=True; continuity=0.01,True
+R3_adjacent,t_bar_row/t bar row_3,t_bar_row/t bar row_4,S265,S266,0.812,same_res_fps=True; continuity=0.084,True
+R3_adjacent,t_bar_row/t bar row_8,t_bar_row/t bar row_9,S267,S268,0.818,same_res_fps=True; continuity=0.162,False
+R3_adjacent,t_bar_row/t bar row_9,t_bar_row/t bar row_10,S268,S267,0.802,same_res_fps=True; continuity=0.176,False
+R3_adjacent,tricep_dips/tricep dips_16,tricep_dips/tricep dips_17,S281,S140,0.817,same_res_fps=True; continuity=0.146,False
+R3_adjacent,tricep_pushdown/tricep pushdown_3,tricep_pushdown/tricep pushdown_4,S284,S285,0.827,same_res_fps=True; continuity=0.273,True
+R3_adjacent,tricep_pushdown/tricep pushdown_29,tricep_pushdown/tricep pushdown_30,S294,S296,0.813,same_res_fps=True; continuity=0.19,True
+R4_channel,lat_pulldown/lat pulldown_6,lat_pulldown/lat pulldown_23,S143,S142,,watermark wm_002,False
+R4_channel,lat_pulldown/lat pulldown_6,lat_pulldown/lat pulldown_24,S143,S142,,watermark wm_002,False
+R4_channel,leg_raises/leg raises_8,leg_raises/leg raises_13,S180,S181,,watermark wm_003,True

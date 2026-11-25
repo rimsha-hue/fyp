@@ -1,0 +1,161 @@
+{
+  "folds_found": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "classes": [
+    "barbell_biceps_curl",
+    "chest_fly_machine",
+    "deadlift",
+    "lateral_raise",
+    "leg_raises",
+    "pull_up",
+    "push_up",
+    "squat",
+    "tricep_dips",
+    "tricep_pushdown"
+  ],
+  "level": "validation only",
+  "clip_score": "mean of window logits",
+  "macro_f1_over": "classes present in each val fold",
+  "train_acc_note": "train_acc is window-level, in training mode (mirror augmentation on), from train_log.csv",
+  "aggregate": {
+    "best": {
+      "clip_top1": {
+        "mean": 0.9380337929118243,
+        "sd": 0.04756550109405854,
+        "n": 5
+      },
+      "clip_macro_f1": {
+        "mean": 0.9377485854015266,
+        "sd": 0.055070308185236116,
+        "n": 5
+      },
+      "window_top1": {
+        "mean": 0.8813857399383462,
+        "sd": 0.054309879226629776,
+        "n": 5
+      },
+      "window_macro_f1": {
+        "mean": 0.8609529637018454,
+        "sd": 0.05615622794164302,
+        "n": 5
+      },
+      "train_acc_window": {
+        "mean": 0.9782801643257862,
+        "sd": 0.020682610298108455,
+        "n": 5
+      },
+      "gap_window": {
+        "mean": 0.09689442438744016,
+        "sd": 0.05696431819765417,
+        "n": 5
+      },
+      "gap_clip": {
+        "mean": 0.040246371413962236,
+        "sd": 0.057793540118951506,
+        "n": 5
+      },
+      "epoch": {
+        "mean": 15.6,
+        "sd": 5.029910535983717,
+        "n": 5
+      }
+    },
+    "last": {
+      "clip_top1": {
+        "mean": 0.9110049432296765,
+        "sd": 0.05214050754411243,
+        "n": 5
+      },
+      "clip_macro_f1": {
+        "mean": 0.9045356711742049,
+        "sd": 0.04736226857822038,
+        "n": 5
+      },
+      "window_top1": {
+        "mean": 0.8741785104768633,
+        "sd": 0.06136407185303969,
+        "n": 5
+      },
+      "window_macro_f1": {
+        "mean": 0.840392899051545,
+        "sd": 0.068637994906791,
+        "n": 5
+      },
+      "train_acc_window": {
+        "mean": 0.9995686951880629,
+        "sd": 0.00038798109139393997,
+        "n": 5
+      },
+      "gap_window": {
+        "mean": 0.12539018471119975,
+        "sd": 0.061552264157501216,
+        "n": 5
+      },
+      "gap_clip": {
+        "mean": 0.08856375195838655,
+        "sd": 0.05222895715034965,
+        "n": 5
+      },
+      "epoch": {
+        "mean": 35.0,
+        "sd": 0.0,
+        "n": 5
+      }
+    }
+  },
+  "pooled_out_of_fold": {
+    "best": {
+      "n": 291,
+      "top1": 0.9381443298969072,
+      "top1_ci95": [
+        0.9014061341734618,
+        0.9678734167438987
+      ],
+      "macro_f1": 0.9423052446920938,
+      "macro_f1_ci95": [
+        0.8919393919474742,
+        0.968611350310361
+      ],
+      "bootstrap_unit": "subject",
+      "n_eval": 291,
+      "level": "clip, pooled out-of-fold",
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "checkpoint": "best"
+    },
+    "last": {
+      "n": 291,
+      "top1": 0.9106529209621993,
+      "top1_ci95": [
+        0.8662201469687691,
+        0.9501945455843507
+      ],
+      "macro_f1": 0.9081484982992529,
+      "macro_f1_ci95": [
+        0.8340312717802941,
+        0.9445004266755068
+      ],
+      "bootstrap_unit": "subject",
+      "n_eval": 291,
+      "level": "clip, pooled out-of-fold",
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "checkpoint": "last"
+    }
+  }
+}

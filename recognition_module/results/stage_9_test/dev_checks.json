@@ -1,0 +1,160 @@
+{
+  "stamp": "20261122_163106",
+  "prechecks": {
+    "test_hash": "9c5a1976",
+    "checkpoints": {
+      "efficientgcn_s0": "4bd0704b722c6a68edb150e9dcac0545a2960794b16e186fba0f88c69762e85b",
+      "efficientgcn_s1": "6aa30435251f38bac7281b4526297d6ebddf9dded533b461c1f0e41132609b88",
+      "ctrgcn_s0": "295a937401261be1b2f5def440a8ad87467c86d7ba2d3061fff585be324ae3b2",
+      "ctrgcn_s1": "a57d79f48e2ad3e5497c0b4d02b56fed4e7227eda5860f82a8d0804d859ae9b6",
+      "stgcn_s0": "4a109063e95ee2add39dba7bb6a556ec2b143d0cad9cefa4a01d4cd03e7e26ce",
+      "stgcn_s1": "a695adedbc52eb52f8d73d8dbd25b15875dd7112b232513462654906310d2be0",
+      "original_s0": "848fb0289e89ff05a3888d05f58e98cd88055f52040774c5a784091c6d2e3f26",
+      "original_s1": "2fb5367418f474bc7d10aafe565ea3ce8bd585bdff2d78350c5f9fcb45806a17",
+      "vjepa2_s0": "cf3cc0dc7f58146762b6824e84309db596ddd1386b78c7fee15f3f12dc22761e",
+      "vjepa2_s1": "89c00f9652c9c06974feb750e0f7b696129b54f5b31ccd852c49bcf5eb0fa615"
+    },
+    "git_head": "32b341933fa4bcf77a02190736652839c35b1741",
+    "code_uncommitted": [
+      "M scripts/vjepa2_features.py",
+      " M src/research/vjepa2/data.py",
+      "?? scripts/eval_test_final.py"
+    ],
+    "code_sha256": {
+      "scripts/eval_test_final.py": "99ac53af34157bae33a22924322f1b772c51aa3b42b2b77dc092fde5b496878c",
+      "scripts/vjepa2_features.py": "2e612b6d32b2b32a5028b3ed7629b896aad69e9dbc873ea66a31e52062726888",
+      "scripts/train_vjepa2_probe.py": "1a17000f30c7b966189c86058495547cea7bd33fd4cb6c56f58dace9f423a36c",
+      "scripts/train_original_sgkf.py": "2711292560caa2a33528e967e26b66fc4ce50a10ec49283b442aefeb2145d7c8",
+      "scripts/eval_tta.py": "6d044b23d5773fb322be7953d5eb7688429c33be13ed693ad5af53043c84b28b",
+      "scripts/compare_sgkf.py": "c03b7c5c19ff251f34ca14f445a66a199907c5c32bee9188056ea22ce8c03e56",
+      "src/research/vjepa2/data.py": "7f23118fad06a76a8d8199c5a6e3ac50433cd69032abe3b343f68e38d8af8aa4",
+      "src/research/dataset_v2.py": "ab4af45e475214c780de5b417b4fc6b05b49c72d24d197bb8f2129fb520b2be0"
+    },
+    "pytest": "106 passed, 25 warnings in 8.45s"
+  },
+  "checks": {
+    "window_cache": {
+      "clips": 20,
+      "identical": 20,
+      "different": [],
+      "test_cache_key": "37f07fed4fcc",
+      "pass": true
+    },
+    "original_rel": {
+      "clips": 20,
+      "identical": 20,
+      "different": [],
+      "tensors_identical": true,
+      "pass": true
+    },
+    "vjepa2_features": {
+      "clips": 10,
+      "max_abs_diff": 0.0,
+      "per_clip_max_abs_diff": {
+        "barbell_biceps_curl/barbell biceps curl_1": 0.0,
+        "chest_fly_machine/chest fly machine_1": 0.0,
+        "deadlift/deadlift_1": 0.0,
+        "lateral_raise/lateral raise_1": 0.0,
+        "leg_raises/leg raises_1": 0.0,
+        "pull_up/pull up_1": 0.0,
+        "push_up/push-up_1": 0.0,
+        "squat/squat_1": 0.0,
+        "tricep_dips/tricep dips_1": 0.0,
+        "tricep_pushdown/tricep pushdown_1": 0.0
+      },
+      "max_logit_diff": 0.0,
+      "same_predictions_s8_s0_f0": true,
+      "sources": {
+        "barbell_biceps_curl/barbell biceps curl_1": "sha256",
+        "chest_fly_machine/chest fly machine_1": "sha256",
+        "deadlift/deadlift_1": "sha256",
+        "lateral_raise/lateral raise_1": "sha256",
+        "leg_raises/leg raises_1": "sha256",
+        "pull_up/pull up_1": "sha256",
+        "push_up/push-up_1": "name+frames",
+        "squat/squat_1": "sha256",
+        "tricep_dips/tricep dips_1": "sha256",
+        "tricep_pushdown/tricep pushdown_1": "sha256"
+      },
+      "pass": true
+    },
+    "dev_rescore": {
+      "rows": [
+        {
+          "arm": "efficientgcn",
+          "option": "a",
+          "committed": 0.9157,
+          "rescored": 0.9157,
+          "same": true
+        },
+        {
+          "arm": "efficientgcn",
+          "option": "d",
+          "committed": 0.9351,
+          "rescored": 0.9351,
+          "same": true
+        },
+        {
+          "arm": "ctrgcn",
+          "option": "a",
+          "committed": 0.9276,
+          "rescored": 0.9276,
+          "same": true
+        },
+        {
+          "arm": "ctrgcn",
+          "option": "d",
+          "committed": 0.9329,
+          "rescored": 0.9329,
+          "same": true
+        },
+        {
+          "arm": "stgcn",
+          "option": "a",
+          "committed": 0.869,
+          "rescored": 0.869,
+          "same": true
+        },
+        {
+          "arm": "stgcn",
+          "option": "d",
+          "committed": 0.8934,
+          "rescored": 0.8934,
+          "same": true
+        },
+        {
+          "arm": "original",
+          "option": "a",
+          "committed": 0.901,
+          "rescored": 0.901,
+          "same": true
+        },
+        {
+          "arm": "original",
+          "option": "d",
+          "committed": 0.9237,
+          "rescored": 0.9237,
+          "same": true
+        },
+        {
+          "arm": "vjepa2",
+          "option": "a",
+          "committed": 0.942,
+          "rescored": 0.942,
+          "same": true
+        },
+        {
+          "arm": "vjepa2",
+          "option": "d",
+          "committed": 0.941,
+          "rescored": 0.941,
+          "same": true
+        }
+      ],
+      "returncode": 0,
+      "stderr_tail": [],
+      "pass": true
+    },
+    "all_pass": true
+  }
+}

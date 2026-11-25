@@ -1,0 +1,28 @@
+type,row,detail
+blank_row,35,
+empty_person,28,N029 yt_023_source
+empty_person,47,N052 yt_025_source
+empty_person,51,N058 yt_036_source
+empty_person,52,N059 yt_025_source
+empty_person,54,N061 yt_037_source
+not_done,30,N031 yt_024_source
+rows_share_file_name,43;44,"yt_004_source: ids N045, N046; persons yt_004 | yt_025"
+rows_share_file_name,53;54,"yt_037_source: ids N060, N061; persons yt_031 | "
+rows_share_file_name,24;25,"yt_020_source: ids N025, N026; persons yt_009 | yt_021"
+rows_share_file_name,18;20,"yt_016_source: ids N020, N022; persons yt_016 | yt_016"
+rows_share_id,21;22,"N023: yt_018_source, yt_019_source"
+view_in_name_differs,2,N001 yt_001_source: camera_view=side
+view_in_name_differs,3,N002 yt_002_source: camera_view=front
+note_trim (applied),9,N008 yt_008_source: 'start from 0:56-1:58' -> use 56s-118s
+view_in_name_differs,15,N017 yt_014_source: camera_view=side
+note_trim (applied),15,N017 yt_014_source: 'start from 0:42-0:58' -> use 42s-58s
+note_trim (applied),17,N019 yt_015_source: 'start from 0:30' -> use 30s-end
+note_trim (applied),31,N032 yt_025_source: 'star from 0:28' -> use 28s-end
+note_trim (applied),33,N035 yt_027_source: 'start form 0:16' -> use 16s-end
+note_trim (applied),34,N036 yt_027_source: 'start from 0:00-0:16' -> use 0s-16s
+note_trim (applied),36,N038 yt_027_source: 'start from 0:27' -> use 27s-end
+note_trim (applied),37,N039 yt_027_source: 'start from 0:00-0:27' -> use 0s-27s
+note_other,39,N041 yt_025_source: 'machines in background and some people too (not sure)… also the camera moves a bit'
+note_trim (applied),42,N044 yt_030_source: 'start from 0:21' -> use 21s-end
+file_without_row,,Chest Fly\yt_025_source
+file_without_row,,Push Up\yt_021_source

@@ -1,0 +1,116 @@
+{
+  "args": {
+    "manifest": "results/stage_1b_class_subset/split/manifest.csv",
+    "split": "results/stage_1b_class_subset/split/split.json",
+    "fold": 2,
+    "out": "workdir/research/a1_ep35_f2",
+    "skeletons_root": "data/processed/skeletons_v2",
+    "cache_root": "data/processed/cache_research",
+    "source": "world",
+    "selection": "pose0",
+    "quality_gate": false,
+    "hands": false,
+    "smoothing": "savgol",
+    "max_gap": 5,
+    "fps": 30.0,
+    "win": 60,
+    "stride": 15,
+    "max_windows": 20,
+    "no_mirror": false,
+    "imbalance": "none",
+    "config": "configs/3001.yaml",
+    "epochs": 35,
+    "batch": 16,
+    "seed": 0,
+    "device": "cuda:0",
+    "max_steps": 0,
+    "evaluate_test": false,
+    "test_purpose": ""
+  },
+  "data_config": {
+    "skeletons_root": "data/processed/skeletons_v2",
+    "source": "world",
+    "use_quality_gate": false,
+    "selection": "pose0",
+    "pre": {
+      "include_head": true,
+      "include_hands": false,
+      "max_gap": 5,
+      "smoothing": "savgol",
+      "savgol_window": 7,
+      "savgol_order": 2,
+      "one_euro_min_cutoff": 1.0,
+      "one_euro_beta": 0.0,
+      "fps": 30.0,
+      "target_fps": 30.0
+    },
+    "quality": {
+      "frame_margin": 0.15,
+      "min_torso_img": 0.04,
+      "min_torso_visibility": 0.3,
+      "bone_tolerance": 0.5,
+      "max_bone_outliers": 2,
+      "spike_dist": 0.6,
+      "min_frames_for_stats": 5
+    },
+    "track": {
+      "duplicate_dist": 0.3,
+      "match_on": "centre",
+      "match_dist": 0.5,
+      "max_gap": 15,
+      "stitch_dist": 1.0,
+      "max_scale_ratio": 1.5,
+      "min_coverage": 0.2
+    },
+    "cache_version": 2
+  },
+  "cache_key": "37f07fed4fcc",
+  "imbalance": {
+    "method": "none",
+    "train_counts": [
+      213,
+      137,
+      112,
+      277,
+      217,
+      168,
+      300,
+      266,
+      226,
+      197
+    ]
+  },
+  "git_hash": "3497dd4230599c12ddd5419e29da9520301d7609",
+  "device": "cuda:0",
+  "torch": "2.6.0+cu124",
+  "train_clips": 230,
+  "train_windows": 2113,
+  "val_clips": 61,
+  "val_windows": 640,
+  "clips_without_windows": [],
+  "num_node": 19,
+  "classes": [
+    "barbell_biceps_curl",
+    "chest_fly_machine",
+    "deadlift",
+    "lateral_raise",
+    "leg_raises",
+    "pull_up",
+    "push_up",
+    "squat",
+    "tricep_dips",
+    "tricep_pushdown"
+  ],
+  "val_classes_missing_per_fold": {
+    "0": [
+      "lateral_raise"
+    ],
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": []
+  },
+  "val_classes_missing_this_fold": [],
+  "clip_score": "mean of window logits",
+  "val_macro_f1_over": "classes present in val"
+}

@@ -1,0 +1,201 @@
+item,clip,frame,gate,reasons,lower_masked
+A001,push_up/push-up_50,4,accepted,,False
+A002,plank/plank_7,3205,accepted,,False
+A003,bench_press/bench press_35,20,rejected,spike,False
+A004,barbell_biceps_curl/barbell biceps curl_53,81,rejected,bone_outlier,False
+A005,romanian_deadlift/romanian deadlift_8,377,rejected,bone_outlier,False
+A006,t_bar_row/t bar row_11,16,accepted,,False
+A007,decline_bench_press/dbp_5,67,rejected,spike,False
+A008,chest_fly_machine/chest fly machine_17,87,rejected,spike,False
+A009,t_bar_row/t bar row_21,105,rejected,spike,False
+A010,push_up/push-up_55,374,rejected,bone_outlier,False
+A011,romanian_deadlift/romanian deadlift_9,390,rejected,bone_outlier,False
+A012,barbell_biceps_curl/barbell biceps curl_58,20,rejected,spike,True
+A013,squat/squat_1,465,rejected,spike,False
+A014,plank/plank_7,2420,accepted,,False
+A015,lat_pulldown/lat pulldown_41,53,rejected,spike,False
+A016,romanian_deadlift/romanian deadlift_2,48,accepted,,False
+A017,decline_bench_press/dbp_7,586,accepted,,False
+A018,lat_pulldown/lat pulldown_22,33,accepted,,False
+A019,deadlift/deadlift_24,10,rejected,tiny,False
+A020,push_up/push-up_8,60,accepted,,False
+A021,romanian_deadlift/romanian deadlift_9,269,rejected,spike,False
+A022,barbell_biceps_curl/barbell biceps curl_59,45,accepted,,True
+A023,squat/squat_4,333,accepted,,False
+A024,plank/plank_7,4822,accepted,,False
+A025,incline_bench_press/incline bench press_1,20,rejected,bone_outlier,False
+A026,incline_bench_press/incline bench press_32,108,rejected,bone_outlier,False
+A027,lat_pulldown/lat pulldown_42,42,accepted,,False
+A028,bench_press/bench press_48,76,rejected,tiny+spike,False
+A029,push_up/push-up_51,26,accepted,,False
+A030,push_up/push-up_6,53,accepted,,False
+A031,bench_press/bench press_48,72,rejected,spike,False
+A032,russian_twist/russian twist_5,1369,rejected,bone_outlier,False
+A033,deadlift/deadlift_25,258,accepted,,False
+A034,barbell_biceps_curl/barbell biceps curl_40,64,accepted,,False
+A035,hip_thrust/hip thrust_9,169,accepted,,False
+A036,incline_bench_press/incline bench press_19,62,accepted,,False
+A037,tricep_dips/tricep dips_4,125,rejected,tiny+spike,False
+A038,pull_up/pull up_14,187,accepted,,False
+A039,bench_press/bench press_8,16,accepted,,False
+A040,lat_pulldown/lat pulldown_38,77,rejected,spike,False
+A041,chest_fly_machine/chest fly machine_12,27,accepted,,False
+A042,barbell_biceps_curl/barbell biceps curl_50,2,accepted,,False
+A043,push_up/push-up_54,666,rejected,bone_outlier,False
+A044,lat_pulldown/lat pulldown_39,8,rejected,spike,False
+A045,bench_press/bench press_39,46,rejected,spike,False
+A046,romanian_deadlift/romanian deadlift_9,336,accepted,,False
+A047,russian_twist/russian twist_2,65,accepted,,False
+A048,incline_bench_press/incline bench press_32,65,rejected,spike,False
+A049,pull_up/pull up_20,198,accepted,,False
+A050,leg_raises/leg raises_17,201,accepted,,False
+A051,barbell_biceps_curl/barbell biceps curl_23,54,accepted,,False
+A052,incline_bench_press/incline bench press_26,179,accepted,,False
+A053,lateral_raise/lateral raise_36,112,accepted,,False
+A054,incline_bench_press/incline bench press_30,195,rejected,bone_outlier,False
+A055,deadlift/deadlift_12,77,rejected,spike,False
+A056,shoulder_press/shoulder press_12,257,accepted,,False
+A057,hammer_curl/hammer curl_3,364,rejected,spike,False
+A058,squat/squat_22,23,accepted,,False
+A059,squat/squat_21,202,rejected,bone_outlier,False
+A060,barbell_biceps_curl/barbell biceps curl_16,54,accepted,,False
+A061,romanian_deadlift/romanian deadlift_9,326,rejected,bone_outlier,False
+A062,tricep_pushdown/tricep pushdown_41,114,rejected,spike,False
+A063,squat/squat_7,10,rejected,spike,False
+A064,leg_extension/leg extension_11,96,rejected,bone_outlier,False
+A065,incline_bench_press/incline bench press_32,458,rejected,spike,False
+A066,lateral_raise/lateral raise_32,53,accepted,,False
+A067,leg_extension/leg extension_2,135,accepted,,False
+A068,plank/plank_7,6622,rejected,spike,False
+A069,bench_press/bench press_46,13,rejected,spike,False
+A070,russian_twist/russian twist_5,591,rejected,spike,False
+A071,incline_bench_press/incline bench press_32,102,rejected,bone_outlier,False
+A072,tricep_dips/tricep dips_5,264,accepted,,False
+A073,t_bar_row/t bar row_4,417,rejected,spike,False
+A074,plank/plank_7,6266,accepted,,False
+A075,t_bar_row/t bar row_19,472,accepted,,False
+A076,incline_bench_press/incline bench press_27,525,accepted,,False
+A077,lat_pulldown/lat pulldown_34,71,accepted,,False
+A078,bench_press/bench press_25,44,rejected,tiny,False
+A079,hip_thrust/hip thrust_14,10,accepted,,False
+A080,leg_extension/leg extension_2,85,accepted,,False
+A081,chest_fly_machine/chest fly machine_8,88,rejected,spike,False
+A082,russian_twist/russian twist_9,40,rejected,out_of_frame,False
+A083,incline_bench_press/incline bench press_28,311,rejected,bone_outlier,False
+A084,t_bar_row/t bar row_3,189,accepted,,False
+A085,tricep_dips/tricep dips_4,161,rejected,tiny+spike,False
+A086,tricep_pushdown/tricep pushdown_40,300,accepted,,False
+A087,russian_twist/russian twist_5,1096,rejected,out_of_frame,False
+A088,romanian_deadlift/romanian deadlift_8,2317,rejected,bone_outlier,False
+A089,shoulder_press/shoulder press_6,32,rejected,spike,False
+A090,bench_press/bench press_11,32,accepted,,False
+A091,squat/squat_23,26,accepted,,False
+A092,squat/squat_6,425,accepted,,False
+A093,incline_bench_press/incline bench press_6,41,accepted,,False
+A094,incline_bench_press/incline bench press_28,142,rejected,spike,False
+A095,squat/squat_29,31,accepted,,False
+A096,decline_bench_press/dbp_6,303,rejected,spike,False
+A097,incline_bench_press/incline bench press_28,74,rejected,spike,False
+A098,squat/squat_23,10,rejected,bone_outlier,False
+A099,push_up/push-up_48,136,rejected,out_of_frame,False
+A100,deadlift/deadlift_28,72,rejected,spike,False
+A101,t_bar_row/t bar row_16,78,accepted,,False
+A102,tricep_dips/tricep dips_19,224,accepted,,False
+A103,tricep_dips/tricep dips_19,140,accepted,,False
+A104,squat/squat_5,432,accepted,,False
+A105,tricep_dips/tricep dips_4,9,rejected,spike,False
+A106,hip_thrust/hip thrust_7,266,accepted,,False
+A107,plank/plank_7,2396,accepted,,False
+A108,lat_pulldown/lat pulldown_18,36,accepted,,False
+A109,push_up/push-up_26,146,accepted,,False
+A110,incline_bench_press/incline bench press_27,579,rejected,bone_outlier+spike,False
+A111,chest_fly_machine/chest fly machine_26,473,rejected,spike,False
+A112,tricep_pushdown/tricep pushdown_50,40,accepted,,False
+A113,lateral_raise/lateral raise_6,451,accepted,,False
+A114,tricep_dips/tricep dips_3,383,rejected,spike,False
+A115,russian_twist/russian twist_1,777,accepted,,False
+A116,leg_extension/leg extension_11,60,rejected,bone_outlier,False
+A117,push_up/push-up_39,13,accepted,,False
+A118,bench_press/bench press_21,37,rejected,bone_outlier,False
+A119,lateral_raise/lateral raise_4,252,accepted,,False
+A120,romanian_deadlift/romanian deadlift_2,439,accepted,,False
+A121,push_up/push-up_49,30,accepted,,False
+A122,lat_pulldown/lat pulldown_41,38,rejected,spike,False
+A123,bench_press/bench press_46,16,rejected,spike,False
+A124,pull_up/pull up_6,291,rejected,spike,False
+A125,lateral_raise/lateral raise_37,271,accepted,,False
+A126,barbell_biceps_curl/barbell biceps curl_52,275,accepted,,False
+A127,decline_bench_press/dbp_2,324,rejected,spike,False
+A128,t_bar_row/t bar row_4,175,rejected,spike,False
+A129,russian_twist/russian twist_1,524,accepted,,False
+A130,decline_bench_press/dbp_6,371,rejected,spike,False
+A131,push_up/push-up_13,15,rejected,spike,False
+A132,romanian_deadlift/romanian deadlift_9,235,rejected,spike,False
+A133,push_up/push-up_13,143,rejected,tiny,False
+A134,romanian_deadlift/romanian deadlift_9,579,rejected,spike,False
+A135,incline_bench_press/incline bench press_7,34,rejected,spike,False
+A136,tricep_dips/tricep dips_10,163,accepted,,False
+A137,lateral_raise/lateral raise_2,36,accepted,,False
+A138,decline_bench_press/dbp_7,503,accepted,,False
+A139,bench_press/bench press_44,77,accepted,,False
+A140,bench_press/bench press_48,73,rejected,tiny+spike,False
+A141,plank/plank_6,122,accepted,,False
+A142,russian_twist/russian twist_1,425,accepted,,False
+A143,bench_press/bench press_48,28,rejected,spike,False
+A144,t_bar_row/t bar row_7,314,rejected,spike,False
+A145,hip_thrust/hip thrust_1,343,rejected,bone_outlier,False
+A146,shoulder_press/shoulder press_10,330,accepted,,True
+A147,lateral_raise/lateral raise_30,18,accepted,,False
+A148,lateral_raise/lateral raise_31,43,accepted,,False
+A149,pull_up/pull up_15,55,rejected,spike,False
+A150,pull_up/pull up_15,81,rejected,bone_outlier,False
+A151,incline_bench_press/incline bench press_27,687,rejected,bone_outlier,False
+A152,squat/squat_19,70,accepted,,False
+A153,bench_press/bench press_27,17,rejected,spike,False
+A154,push_up/push-up_6,71,accepted,,False
+A155,barbell_biceps_curl/barbell biceps curl_57,74,rejected,spike,False
+A156,incline_bench_press/incline bench press_30,252,rejected,bone_outlier,False
+A157,chest_fly_machine/chest fly machine_8,2,rejected,spike,False
+A158,leg_raises/leg raises_19,133,rejected,bone_outlier,False
+A159,bench_press/bench press_6,13,rejected,spike,False
+A160,romanian_deadlift/romanian deadlift_8,1774,rejected,bone_outlier,False
+A161,bench_press/bench press_21,81,rejected,tiny+bone_outlier,False
+A162,leg_raises/leg raises_7,353,accepted,,False
+A163,bench_press/bench press_24,14,rejected,tiny+spike,False
+A164,leg_extension/leg extension_24,60,rejected,spike,False
+A165,pull_up/pull up_4,178,accepted,,False
+A166,incline_bench_press/incline bench press_31,73,rejected,spike,False
+A167,barbell_biceps_curl/barbell biceps curl_12,83,accepted,,False
+A168,push_up/push-up_34,106,accepted,,False
+A169,plank/plank_1,104,accepted,,False
+A170,tricep_dips/tricep dips_3,459,rejected,spike,False
+A171,plank/plank_7,458,accepted,,False
+A172,barbell_biceps_curl/barbell biceps curl_45,46,accepted,,False
+A173,plank/plank_2,252,rejected,spike,False
+A174,decline_bench_press/dbp_5,227,rejected,bone_outlier,False
+A175,shoulder_press/shoulder press_4,362,rejected,spike,False
+A176,pull_up/pull up_1,178,accepted,,False
+A177,squat/squat_1,235,rejected,spike,False
+A178,bench_press/bench press_51,9,accepted,,False
+A179,chest_fly_machine/chest fly machine_18,116,accepted,,True
+A180,t_bar_row/t bar row_3,308,accepted,,False
+A181,tricep_pushdown/tricep pushdown_28,13,accepted,,False
+A182,decline_bench_press/dbp_7,674,rejected,spike,False
+A183,shoulder_press/shoulder press_12,162,accepted,,True
+A184,romanian_deadlift/romanian deadlift_8,782,accepted,,False
+A185,lateral_raise/lateral raise_33,313,accepted,,True
+A186,deadlift/deadlift_14,50,accepted,,False
+A187,squat/squat_5,551,accepted,,False
+A188,bench_press/bench press_27,13,rejected,spike,False
+A189,lat_pulldown/lat pulldown_49,47,accepted,,False
+A190,push_up/push-up_10,2,accepted,,False
+A191,squat/squat_1,290,rejected,spike,False
+A192,incline_bench_press/incline bench press_28,647,rejected,spike,False
+A193,plank/plank_7,4541,accepted,,False
+A194,russian_twist/russian twist_2,97,accepted,,False
+A195,lateral_raise/lateral raise_6,210,rejected,spike,False
+A196,decline_bench_press/dbp_5,432,rejected,spike,False
+A197,bench_press/bench press_48,42,rejected,spike,False
+A198,plank/plank_6,265,accepted,,False
+A199,push_up/push-up_19,128,accepted,,False
+A200,pull_up/pull up_5,90,rejected,spike,False

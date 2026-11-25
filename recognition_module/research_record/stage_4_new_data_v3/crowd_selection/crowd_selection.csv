@@ -1,0 +1,12 @@
+clip,plan_id,frames,multi,differ_person,track_drops,differ_pct,n_tracks,stitched,pose0_present_pct,tracks_present_pct
+deadlift/new_deadlift_03_DYiUtpasnnK,I003,626,38,12,226,38.0,51,10,88.5,52.4
+deadlift/new_deadlift_05_DeuKUSHCAqt_c1,I005,225,0,0,120,53.3,14,0,100.0,46.7
+deadlift/new_deadlift_05_DeuKUSHCAqt_c2,I005,195,2,1,6,3.6,4,0,99.5,96.4
+deadlift/new_deadlift_05_DeuKUSHCAqt_c3,I005,195,0,0,97,49.7,8,1,100.0,50.3
+deadlift/new_deadlift_06_DerufzhIdXM,I006,1410,4,1,711,50.5,131,24,98.4,48.0
+deadlift/new_deadlift_09_De6KHh1z_eN,I009,867,0,0,0,0.0,1,0,100.0,100.0
+deadlift/new_deadlift_11_DJ1po9nIsP4_c1,I011,1314,450,48,30,5.9,37,2,100.0,97.7
+deadlift/new_deadlift_11_DJ1po9nIsP4_c2,I011,124,27,6,10,12.9,8,0,100.0,91.9
+lateral_raise/new_lateral_raise_07_Dc0zgDWOteQ,I019,240,0,0,0,0.0,3,2,100.0,100.0
+squat/new_squat_09_DXjiNsND0wu,I030,292,6,0,0,0.0,3,0,100.0,100.0
+squat/new_squat_21_DXwlYkmzWl9,I042,210,0,0,0,0.0,1,0,100.0,100.0

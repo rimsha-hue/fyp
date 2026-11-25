@@ -1,0 +1,10 @@
+plan_id,video,keep_s,reason
+N017,tricep_pushdown/new_tricep_rope_front_01,,duplicate footage of tricep pushdown_43 (dev A096; footage_dups.csv)
+N046,chest_fly_machine/new_chestfly_pecdeck_front_02,27.50-32.63,"old c1 5.27-16.62: logo + talking close-up (lower third) -> dropped; old c2 starts with him standing beside the machine explaining, sits at 27 s; old c3 37.90-68.64 = duplicate footage of chest fly machine_8..13 (dev A067)"
+N041,lateral_raise/new_latraise_db_front_02,28.00-50.50,"logo 4-5 s, talking close-up with lower third 6-19 s, picks up dumbbells / stands talking 20-27 s; raises 28-50 s; puts them down 51-53 s"
+N059,tricep_dips/new_dips_bench_front_01,18.00-55.59; 61.66-92.00,"logo 4-5 s, talking close-up with lower third 6-15 s, gets onto the bench 16-17 s; 93-106 s sits facing the camera talking"
+N052,leg_raises/new_legraise_lying_side_01,15.00-72.20,"logo 4-5 s, sits talking with lower third 6-12 s, lies down 13-14 s; leg raises 15-72 s (now 57.2 s -> one clip)"
+N025,push_up/new_pushup_std_side_01,90.99-122.09,"old c2 140.24-155.76: blurred title card 141-143 s + close-up of the back (shoulder-blade demo) 144-155 s -> dropped; old c3 201.10-213.75: SUBSCRIBE end screen -> dropped"
+N032,pull_up/new_chinup_close_back_01,28.00-52.00,"note 'star from 0:28' (start exact); note gives no end: after the last rep he stands facing the camera talking from 52 s to the end (71.5 s)"
+N055,tricep_dips/new_dips_parallel_side_01,6.00-28.50,"logo 4 s, dark title card 5 s, dark end card 29 s (pose still detected on the dark frames, so the automatic card trim misses them)"
+N014,barbell_biceps_curl/new_curl_db_front_01,10.00-27.83,"talking to the camera 0-3 s, walks to the dumbbell rack 4-9 s; curls from 10 s"

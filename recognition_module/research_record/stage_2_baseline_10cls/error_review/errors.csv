@@ -1,0 +1,27 @@
+fold,clip,true,pred,subject_id,camera_view,frames,no_pose_pct,gate_rejected_pct,hips_offscreen_pct,median_shoulder_width,multi_person_pct,flags,subject_val_clips_this_class,subject_val_clips_wrong,train_clips_true_class,train_subjects_true_class
+0,squat/squat_1,squat,leg_raises,A208,front_or_back,587,1.7,6.9,0.0,0.128,1.2,,6,2,18,7
+0,squat/squat_6,squat,leg_raises,A208,front_or_back,664,0.3,2.1,0.0,0.092,8.7,,6,2,18,7
+0,tricep_pushdown/tricep pushdown_34,tricep_pushdown,barbell_biceps_curl,A242,front_or_back,61,0.0,0.0,0.0,0.165,0.0,,2,2,32,12
+0,tricep_pushdown/tricep pushdown_35,tricep_pushdown,barbell_biceps_curl,A242,oblique,60,0.0,0.0,0.0,0.164,0.0,,2,2,32,12
+1,barbell_biceps_curl/barbell biceps curl_58,barbell_biceps_curl,push_up,A020,oblique,162,46.9,4.7,100.0,0.398,1.2,,1,1,42,13
+1,push_up/push-up_18,push_up,lateral_raise,A174,front_or_back,70,0.0,0.0,0.0,0.233,0.0,,1,1,35,10
+1,squat/squat_17,squat,chest_fly_machine,A210,side,110,0.0,0.0,0.0,0.003,0.0,,3,3,21,7
+1,squat/squat_18,squat,chest_fly_machine,A210,front_or_back,93,0.0,0.0,0.0,0.099,0.0,,3,3,21,7
+1,squat/squat_19,squat,chest_fly_machine,A210,front_or_back,143,0.0,0.0,0.0,0.098,0.0,,3,3,21,7
+1,tricep_pushdown/tricep pushdown_32,tricep_pushdown,barbell_biceps_curl,A241,front_or_back,85,7.1,21.5,0.0,0.114,0.0,,2,2,32,12
+1,tricep_pushdown/tricep pushdown_33,tricep_pushdown,barbell_biceps_curl,A241,front_or_back,73,0.0,13.7,0.0,0.127,0.0,,2,2,32,12
+2,barbell_biceps_curl/barbell biceps curl_43,barbell_biceps_curl,tricep_pushdown,A011,front_or_back,132,0.0,3.8,0.0,0.16,0.0,,1,1,42,13
+2,barbell_biceps_curl/barbell biceps curl_61,barbell_biceps_curl,squat,A006,side,70,0.0,0.0,0.0,0.007,0.0,,4,1,42,13
+2,lateral_raise/lateral raise_16,lateral_raise,tricep_pushdown,A006,side,120,0.0,0.0,0.0,0.032,0.0,,1,1,25,3
+2,tricep_dips/tricep dips_7,tricep_dips,push_up,A225,front_or_back,321,4.4,4.6,0.0,0.141,0.0,,2,1,12,5
+2,tricep_pushdown/tricep pushdown_4,tricep_pushdown,barbell_biceps_curl,A231,front_or_back,56,0.0,0.0,0.0,0.218,0.0,,7,2,32,13
+2,tricep_pushdown/tricep pushdown_5,tricep_pushdown,barbell_biceps_curl,A231,front_or_back,57,0.0,0.0,0.0,0.234,0.0,,7,2,32,13
+3,barbell_biceps_curl/barbell biceps curl_54,barbell_biceps_curl,tricep_pushdown,A016,front_or_back,132,9.1,12.5,0.0,0.289,36.4,multi_person,4,3,42,13
+3,barbell_biceps_curl/barbell biceps curl_57,barbell_biceps_curl,tricep_pushdown,A016,front_or_back,234,6.4,2.3,0.0,0.227,8.5,,4,3,42,13
+3,barbell_biceps_curl/barbell biceps curl_60,barbell_biceps_curl,tricep_pushdown,A016,front_or_back,246,23.6,6.4,0.0,0.193,8.1,,4,3,42,13
+4,barbell_biceps_curl/barbell biceps curl_41,barbell_biceps_curl,deadlift,A009,front_or_back,201,59.7,17.3,84.0,0.365,0.5,,1,1,42,13
+4,chest_fly_machine/chest fly machine_1,chest_fly_machine,squat,A060,front_or_back,150,0.0,0.0,0.0,0.173,0.0,,1,1,18,9
+4,lateral_raise/lateral raise_21,lateral_raise,squat,A133,front_or_back,77,0.0,0.0,0.0,0.176,0.0,,8,1,24,4
+4,squat/squat_12,squat,tricep_pushdown,A189,oblique,113,0.0,0.0,0.0,0.08,0.0,,9,1,15,7
+4,tricep_pushdown/tricep pushdown_10,tricep_pushdown,barbell_biceps_curl,A233,oblique,90,0.0,0.0,0.0,0.026,0.0,,2,1,32,12
+4,tricep_pushdown/tricep pushdown_44,tricep_pushdown,barbell_biceps_curl,A096,front_or_back,180,0.0,0.0,0.0,0.166,0.0,,4,1,32,12

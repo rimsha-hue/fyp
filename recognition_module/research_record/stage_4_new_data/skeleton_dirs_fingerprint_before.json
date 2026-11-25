@@ -1,0 +1,24 @@
+{
+  "fingerprint": {
+    "data/processed/skeletons": {
+      "files": 144959,
+      "bytes": 1522588317,
+      "newest_mtime": 1791736244.5500686
+    },
+    "data/processed/skeletons_rel": {
+      "files": 145607,
+      "bytes": 865777271,
+      "newest_mtime": 1791738056.721863
+    },
+    "data/processed/skeletons_v2": {
+      "files": 144956,
+      "bytes": 1765819294,
+      "newest_mtime": 1792738333.6515546
+    },
+    "data/processed/skeletons_rel_v2": {
+      "files": 146258,
+      "bytes": 962062327,
+      "newest_mtime": 1792740097.5957847
+    }
+  }
+}

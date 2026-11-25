@@ -1,0 +1,41 @@
+test_max_sim,test_clip,test_subject,dev_max_sim,dev_clip,dev_subject,may_be_test,may_be_dev,decision,subject_id
+0.674,tricep_pushdown/tricep pushdown_24,A240,0.69,deadlift/deadlift_26,A082,False,False,new ID,N001
+0.753,leg_raises/leg raises_18,A152,0.795,lateral_raise/lateral raise_8,A132,False,False,new ID,N002
+0.722,tricep_pushdown/tricep pushdown_24,A240,0.698,lateral_raise/lateral raise_36,A135,False,False,new ID,N003
+0.758,leg_raises/leg raises_19,A152,0.945,chest_fly_machine/chest fly machine_12,A067,False,True,dev person A067,A067
+0.733,deadlift/deadlift_4,A076,0.917,deadlift/deadlift_2,A075,False,True,excluded: may be a test person,
+0.878,deadlift/deadlift_4,A076,0.723,deadlift/deadlift_2,A075,True,False,excluded: may be a test person,
+0.678,barbell_biceps_curl/barbell biceps curl_47,A014,0.835,deadlift/deadlift_2,A075,False,True,excluded: may be a test person,
+0.808,deadlift/deadlift_4,A076,0.719,deadlift/deadlift_2,A075,True,False,excluded: may be a test person,
+0.717,tricep_pushdown/tricep pushdown_12,A234,0.76,leg_raises/leg raises_21,A153,False,False,new ID,N004
+0.63,tricep_pushdown/tricep pushdown_25,A240,0.714,lateral_raise/lateral raise_25,A133,False,False,new ID,N005
+0.712,lateral_raise/lateral raise_9,A130,0.722,lateral_raise/lateral raise_28,A133,False,False,dev person A067,A067
+0.6,deadlift/deadlift_25,A081,0.661,squat/squat_25,A213,False,False,new ID,N006
+0.602,deadlift/deadlift_25,A081,0.644,deadlift/deadlift_26,A082,False,False,new ID,N007
+0.665,tricep_pushdown/tricep pushdown_11,A234,0.706,chest_fly_machine/chest fly machine_1,A060,False,False,new ID,N008
+0.679,push_up/push-up_22,A173,0.734,push_up/push-up_9,A171,False,False,dev person A067,A067
+0.739,tricep_pushdown/tricep pushdown_27,A240,0.739,squat/squat_4,A208,False,False,dev person A067,A067
+0.588,leg_raises/leg raises_7,A147,0.612,squat/squat_17,A210,False,False,new ID,N009
+0.693,tricep_pushdown/tricep pushdown_29,A240,0.783,squat/squat_26,A213,False,False,new ID,N010
+0.646,pull_up/pull up_11,A163,0.677,deadlift/deadlift_10,A079,False,False,new ID,N011
+0.704,push_up/push-up_17,A173,0.663,push_up/push-up_4,A171,False,False,new ID,N011
+0.771,push_up/push-up_27,A173,0.724,push_up/push-up_45,A181,False,False,new ID,N012
+0.789,push_up/push-up_16,A173,0.757,push_up/push-up_7,A171,False,False,new ID,N013
+0.69,push_up/push-up_27,A173,0.677,deadlift/deadlift_26,A082,False,False,new ID,N014
+0.772,push_up/push-up_24,A173,0.792,push_up/push-up_6,A171,False,False,new ID,N015
+0.685,push_up/push-up_24,A173,0.722,lateral_raise/lateral raise_25,A133,False,False,new ID,N016
+0.654,tricep_pushdown/tricep pushdown_25,A240,0.663,tricep_pushdown/tricep pushdown_23,A239,False,False,new ID,N017
+0.651,push_up/push-up_27,A173,0.721,lateral_raise/lateral raise_25,A133,False,False,new ID,N012
+0.678,deadlift/deadlift_25,A081,0.71,squat/squat_2,A208,False,False,new ID,N018
+0.748,deadlift/deadlift_25,A081,0.736,lateral_raise/lateral raise_36,A135,False,False,new ID,N019
+0.708,tricep_pushdown/tricep pushdown_12,A234,0.756,tricep_dips/tricep dips_20,A229,False,False,new ID,N020
+0.73,lateral_raise/lateral raise_9,A130,0.769,lateral_raise/lateral raise_31,A135,False,False,dev person A067,A067
+0.671,leg_raises/leg raises_18,A152,0.716,tricep_dips/tricep dips_17,A121,False,False,new ID,N021
+0.687,lateral_raise/lateral raise_10,A130,0.706,tricep_dips/tricep dips_19,A121,False,False,new ID,N022
+0.623,tricep_pushdown/tricep pushdown_27,A240,0.667,lateral_raise/lateral raise_5,A094,False,False,new ID,N017
+0.752,leg_raises/leg raises_19,A152,0.97,tricep_pushdown/tricep pushdown_43,A096,False,True,dev person A096,A096
+0.761,tricep_pushdown/tricep pushdown_27,A240,0.817,tricep_pushdown/tricep pushdown_48,A245,False,True,dev person A245,A245
+0.703,tricep_pushdown/tricep pushdown_28,A240,0.75,tricep_dips/tricep dips_18,A121,False,False,new ID,N023
+0.744,tricep_pushdown/tricep pushdown_28,A240,0.742,tricep_pushdown/tricep pushdown_2,A230,False,False,new ID,N023
+0.691,tricep_pushdown/tricep pushdown_27,A240,0.713,squat/squat_4,A208,False,False,new ID,N024
+0.701,tricep_pushdown/tricep pushdown_27,A240,0.735,chest_fly_machine/chest fly machine_26,A073,False,False,new ID,N025

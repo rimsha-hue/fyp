@@ -1,0 +1,11 @@
+class,precision,recall,f1,support,note
+barbell_biceps_curl,1.0,1.0,1.0,18,
+chest_fly_machine,1.0,1.0,1.0,4,
+deadlift,1.0,1.0,1.0,4,
+lateral_raise,0.0,0.0,0.0,0,absent from set
+leg_raises,1.0,1.0,1.0,2,insufficient data
+pull_up,1.0,1.0,1.0,4,
+push_up,1.0,1.0,1.0,8,
+squat,1.0,1.0,1.0,6,
+tricep_dips,1.0,1.0,1.0,3,
+tricep_pushdown,1.0,1.0,1.0,8,

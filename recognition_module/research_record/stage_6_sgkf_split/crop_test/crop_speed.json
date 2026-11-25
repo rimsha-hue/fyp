@@ -1,0 +1,8 @@
+{
+  "workers": 8,
+  "frames_processed": 22371,
+  "wall_sec": 697.0,
+  "fps_total_cpu": 32.1,
+  "fps_per_worker_cpu": 4.71,
+  "note": "MediaPipe heavy, CPU (no GPU delegate for MediaPipe Python on Windows); per-worker fps includes JPEG read + crop + JSON write"
+}

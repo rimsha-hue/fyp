@@ -1,0 +1,41 @@
+{
+  "same_threshold": 0.8,
+  "test_sha256": "9c5a19765c88064f18c09750418cc61fcd1184f578f5a5f66b2f24d637330790",
+  "test_unchanged": true,
+  "new_source_videos": 42,
+  "excluded_test_persons": [],
+  "dev_matched_persons": {},
+  "identity_table": "",
+  "clips_table": "data/metadata/new_clips_v3.csv",
+  "clips_root": "data/processed/skeletons_v2_new_v3_clips",
+  "clips_total": 45,
+  "clips_invalid": [],
+  "clips_extra_train": 45,
+  "per_fold": [
+    {
+      "fold": 0,
+      "extra_clips": 45,
+      "dropped_same_person_in_val": []
+    },
+    {
+      "fold": 1,
+      "extra_clips": 45,
+      "dropped_same_person_in_val": []
+    },
+    {
+      "fold": 2,
+      "extra_clips": 45,
+      "dropped_same_person_in_val": []
+    },
+    {
+      "fold": 3,
+      "extra_clips": 45,
+      "dropped_same_person_in_val": []
+    },
+    {
+      "fold": 4,
+      "extra_clips": 45,
+      "dropped_same_person_in_val": []
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+name,set,fold
+barbell_biceps_curl/barbell biceps curl_18,test,
+barbell_biceps_curl/barbell biceps curl_19,test,
+barbell_biceps_curl/barbell biceps curl_21,test,
+barbell_biceps_curl/barbell biceps curl_22,test,
+barbell_biceps_curl/barbell biceps curl_27,test,
+barbell_biceps_curl/barbell biceps curl_28,test,
+barbell_biceps_curl/barbell biceps curl_29,test,
+barbell_biceps_curl/barbell biceps curl_47,test,
+barbell_biceps_curl/barbell biceps curl_53,test,
+barbell_biceps_curl/barbell biceps curl_56,test,
+barbell_biceps_curl/barbell biceps curl_59,test,
+chest_fly_machine/chest fly machine_14,test,
+chest_fly_machine/chest fly machine_15,test,
+chest_fly_machine/chest fly machine_16,test,
+chest_fly_machine/chest fly machine_17,test,
+chest_fly_machine/chest fly machine_18,test,
+chest_fly_machine/chest fly machine_2,test,
+deadlift/deadlift_25,test,
+deadlift/deadlift_3,test,
+deadlift/deadlift_32,test,
+deadlift/deadlift_4,test,
+deadlift/deadlift_5,test,
+lateral_raise/lateral raise_10,test,
+lateral_raise/lateral raise_11,test,
+lateral_raise/lateral raise_12,test,
+lateral_raise/lateral raise_29,test,
+lateral_raise/lateral raise_9,test,
+leg_raises/leg raises_17,test,
+leg_raises/leg raises_18,test,
+leg_raises/leg raises_19,test,
+leg_raises/leg raises_7,test,
+pull_up/pull up_10,test,
+pull_up/pull up_11,test,
+pull_up/pull up_12,test,
+pull_up/pull up_13,test,
+pull_up/pull up_17,test,
+pull_up/pull up_9,test,
+push_up/push-up_15,test,
+push_up/push-up_16,test,
+push_up/push-up_17,test,
+push_up/push-up_19,test,
+push_up/push-up_21,test,
+push_up/push-up_22,test,
+push_up/push-up_23,test,
+push_up/push-up_24,test,
+push_up/push-up_25,test,
+push_up/push-up_26,test,
+push_up/push-up_27,test,
+push_up/push-up_29,test,
+squat/squat_13,test,
+squat/squat_21,test,
+squat/squat_22,test,
+squat/squat_23,test,
+squat/squat_24,test,
+tricep_dips/tricep dips_12,test,
+tricep_dips/tricep dips_13,test,
+tricep_dips/tricep dips_14,test,
+tricep_dips/tricep dips_15,test,
+tricep_pushdown/tricep pushdown_11,test,
+tricep_pushdown/tricep pushdown_12,test,
+tricep_pushdown/tricep pushdown_24,test,
+tricep_pushdown/tricep pushdown_25,test,
+tricep_pushdown/tricep pushdown_26,test,
+tricep_pushdown/tricep pushdown_27,test,
+tricep_pushdown/tricep pushdown_28,test,
+tricep_pushdown/tricep pushdown_29,test,
+tricep_pushdown/tricep pushdown_30,test,
+tricep_pushdown/tricep pushdown_31,test,
+barbell_biceps_curl/barbell biceps curl_14,val,0
+barbell_biceps_curl/barbell biceps curl_15,val,0
+barbell_biceps_curl/barbell biceps curl_16,val,0
+barbell_biceps_curl/barbell biceps curl_17,val,0
+barbell_biceps_curl/barbell biceps curl_23,val,0
+barbell_biceps_curl/barbell biceps curl_24,val,0
+barbell_biceps_curl/barbell biceps curl_25,val,0
+barbell_biceps_curl/barbell biceps curl_26,val,0
+barbell_biceps_curl/barbell biceps curl_30,val,0
+barbell_biceps_curl/barbell biceps curl_31,val,0
+barbell_biceps_curl/barbell biceps curl_32,val,0
+barbell_biceps_curl/barbell biceps curl_33,val,0
+barbell_biceps_curl/barbell biceps curl_34,val,0
+barbell_biceps_curl/barbell biceps curl_35,val,0
+barbell_biceps_curl/barbell biceps curl_36,val,0
+barbell_biceps_curl/barbell biceps curl_37,val,0
+barbell_biceps_curl/barbell biceps curl_38,val,0
+barbell_biceps_curl/barbell biceps curl_39,val,0
+chest_fly_machine/chest fly machine_27,val,0
+chest_fly_machine/chest fly machine_28,val,0
+chest_fly_machine/chest fly machine_6,val,0
+chest_fly_machine/chest fly machine_7,val,0
+deadlift/deadlift_12,val,0
+deadlift/deadlift_22,val,0
+deadlift/deadlift_26,val,0
+deadlift/deadlift_31,val,0
+leg_raises/leg raises_14,val,0
+leg_raises/leg raises_16,val,0
+pull_up/pull up_14,val,0
+pull_up/pull up_15,val,0
+pull_up/pull up_16,val,0
+pull_up/pull up_18,val,0
+push_up/push-up_10,val,0
+push_up/push-up_11,val,0
+push_up/push-up_12,val,0
+push_up/push-up_13,val,0
+push_up/push-up_14,val,0
+push_up/push-up_20,val,0
+push_up/push-up_32,val,0
+push_up/push-up_35,val,0
+squat/squat_1,val,0
+squat/squat_2,val,0
+squat/squat_3,val,0
+squat/squat_4,val,0
+squat/squat_5,val,0
+squat/squat_6,val,0
+tricep_dips/tricep dips_10,val,0
+tricep_dips/tricep dips_11,val,0
+tricep_dips/tricep dips_9,val,0
+tricep_pushdown/tricep pushdown_19,val,0
+tricep_pushdown/tricep pushdown_34,val,0
+tricep_pushdown/tricep pushdown_35,val,0
+tricep_pushdown/tricep pushdown_46,val,0
+tricep_pushdown/tricep pushdown_47,val,0
+tricep_pushdown/tricep pushdown_48,val,0
+tricep_pushdown/tricep pushdown_49,val,0
+tricep_pushdown/tricep pushdown_50,val,0
+barbell_biceps_curl/barbell biceps curl_1,val,1
+barbell_biceps_curl/barbell biceps curl_10,val,1
+barbell_biceps_curl/barbell biceps curl_12,val,1
+barbell_biceps_curl/barbell biceps curl_52,val,1
+barbell_biceps_curl/barbell biceps curl_58,val,1
+barbell_biceps_curl/barbell biceps curl_6,val,1
+barbell_biceps_curl/barbell biceps curl_7,val,1
+barbell_biceps_curl/barbell biceps curl_8,val,1
+chest_fly_machine/chest fly machine_10,val,1
+chest_fly_machine/chest fly machine_11,val,1
+chest_fly_machine/chest fly machine_12,val,1
+chest_fly_machine/chest fly machine_13,val,1
+chest_fly_machine/chest fly machine_8,val,1
+chest_fly_machine/chest fly machine_9,val,1
+deadlift/deadlift_27,val,1
+deadlift/deadlift_28,val,1
+deadlift/deadlift_30,val,1
+lateral_raise/lateral raise_13,val,1
+lateral_raise/lateral raise_14,val,1
+lateral_raise/lateral raise_15,val,1
+lateral_raise/lateral raise_17,val,1
+lateral_raise/lateral raise_19,val,1
+lateral_raise/lateral raise_20,val,1
+lateral_raise/lateral raise_23,val,1
+lateral_raise/lateral raise_26,val,1
+lateral_raise/lateral raise_7,val,1
+lateral_raise/lateral raise_8,val,1
+leg_raises/leg raises_3,val,1
+leg_raises/leg raises_4,val,1
+pull_up/pull up_23,val,1
+pull_up/pull up_24,val,1
+pull_up/pull up_25,val,1
+pull_up/pull up_26,val,1
+push_up/push-up_18,val,1
+push_up/push-up_41,val,1
+push_up/push-up_42,val,1
+push_up/push-up_44,val,1
+push_up/push-up_45,val,1
+push_up/push-up_46,val,1
+push_up/push-up_47,val,1
+push_up/push-up_48,val,1
+push_up/push-up_50,val,1
+squat/squat_17,val,1
+squat/squat_18,val,1
+squat/squat_19,val,1
+tricep_dips/tricep dips_20,val,1
+tricep_dips/tricep dips_3,val,1
+tricep_dips/tricep dips_4,val,1
+tricep_pushdown/tricep pushdown_1,val,1
+tricep_pushdown/tricep pushdown_16,val,1
+tricep_pushdown/tricep pushdown_17,val,1
+tricep_pushdown/tricep pushdown_2,val,1
+tricep_pushdown/tricep pushdown_20,val,1
+tricep_pushdown/tricep pushdown_21,val,1
+tricep_pushdown/tricep pushdown_32,val,1
+tricep_pushdown/tricep pushdown_33,val,1
+barbell_biceps_curl/barbell biceps curl_11,val,2
+barbell_biceps_curl/barbell biceps curl_42,val,2
+barbell_biceps_curl/barbell biceps curl_43,val,2
+barbell_biceps_curl/barbell biceps curl_44,val,2
+barbell_biceps_curl/barbell biceps curl_5,val,2
+barbell_biceps_curl/barbell biceps curl_61,val,2
+barbell_biceps_curl/barbell biceps curl_62,val,2
+barbell_biceps_curl/barbell biceps curl_9,val,2
+chest_fly_machine/chest fly machine_23,val,2
+chest_fly_machine/chest fly machine_25,val,2
+chest_fly_machine/chest fly machine_26,val,2
+chest_fly_machine/chest fly machine_3,val,2
+deadlift/deadlift_10,val,2
+deadlift/deadlift_11,val,2
+deadlift/deadlift_13,val,2
+deadlift/deadlift_14,val,2
+deadlift/deadlift_15,val,2
+deadlift/deadlift_16,val,2
+deadlift/deadlift_17,val,2
+deadlift/deadlift_18,val,2
+deadlift/deadlift_19,val,2
+deadlift/deadlift_20,val,2
+deadlift/deadlift_21,val,2
+deadlift/deadlift_23,val,2
+deadlift/deadlift_24,val,2
+lateral_raise/lateral raise_1,val,2
+lateral_raise/lateral raise_16,val,2
+lateral_raise/lateral raise_2,val,2
+lateral_raise/lateral raise_3,val,2
+lateral_raise/lateral raise_4,val,2
+lateral_raise/lateral raise_5,val,2
+lateral_raise/lateral raise_6,val,2
+leg_raises/leg raises_20,val,2
+leg_raises/leg raises_21,val,2
+pull_up/pull up_5,val,2
+pull_up/pull up_6,val,2
+pull_up/pull up_7,val,2
+pull_up/pull up_8,val,2
+push_up/push-up_28,val,2
+push_up/push-up_30,val,2
+push_up/push-up_31,val,2
+push_up/push-up_33,val,2
+push_up/push-up_34,val,2
+push_up/push-up_37,val,2
+push_up/push-up_39,val,2
+push_up/push-up_40,val,2
+squat/squat_20,val,2
+squat/squat_27,val,2
+squat/squat_7,val,2
+tricep_dips/tricep dips_5,val,2
+tricep_dips/tricep dips_6,val,2
+tricep_dips/tricep dips_7,val,2
+tricep_dips/tricep dips_8,val,2
+tricep_pushdown/tricep pushdown_3,val,2
+tricep_pushdown/tricep pushdown_36,val,2
+tricep_pushdown/tricep pushdown_37,val,2
+tricep_pushdown/tricep pushdown_4,val,2
+tricep_pushdown/tricep pushdown_5,val,2
+tricep_pushdown/tricep pushdown_6,val,2
+tricep_pushdown/tricep pushdown_7,val,2
+tricep_pushdown/tricep pushdown_8,val,2
+barbell_biceps_curl/barbell biceps curl_4,val,3
+barbell_biceps_curl/barbell biceps curl_46,val,3
+barbell_biceps_curl/barbell biceps curl_48,val,3
+barbell_biceps_curl/barbell biceps curl_51,val,3
+barbell_biceps_curl/barbell biceps curl_54,val,3
+barbell_biceps_curl/barbell biceps curl_55,val,3
+barbell_biceps_curl/barbell biceps curl_57,val,3
+barbell_biceps_curl/barbell biceps curl_60,val,3
+chest_fly_machine/chest fly machine_19,val,3
+chest_fly_machine/chest fly machine_20,val,3
+chest_fly_machine/chest fly machine_21,val,3
+chest_fly_machine/chest fly machine_5,val,3
+deadlift/deadlift_6,val,3
+deadlift/deadlift_7,val,3
+deadlift/deadlift_8,val,3
+deadlift/deadlift_9,val,3
+lateral_raise/lateral raise_31,val,3
+lateral_raise/lateral raise_32,val,3
+lateral_raise/lateral raise_33,val,3
+lateral_raise/lateral raise_34,val,3
+lateral_raise/lateral raise_35,val,3
+lateral_raise/lateral raise_36,val,3
+lateral_raise/lateral raise_37,val,3
+leg_raises/leg raises_10,val,3
+leg_raises/leg raises_11,val,3
+leg_raises/leg raises_12,val,3
+leg_raises/leg raises_15,val,3
+leg_raises/leg raises_8,val,3
+leg_raises/leg raises_9,val,3
+pull_up/pull up_19,val,3
+pull_up/pull up_20,val,3
+pull_up/pull up_21,val,3
+pull_up/pull up_22,val,3
+push_up/push-up_1,val,3
+push_up/push-up_2,val,3
+push_up/push-up_3,val,3
+push_up/push-up_36,val,3
+push_up/push-up_38,val,3
+push_up/push-up_4,val,3
+push_up/push-up_5,val,3
+push_up/push-up_6,val,3
+push_up/push-up_7,val,3
+push_up/push-up_8,val,3
+push_up/push-up_9,val,3
+squat/squat_25,val,3
+squat/squat_26,val,3
+squat/squat_28,val,3
+tricep_dips/tricep dips_16,val,3
+tricep_dips/tricep dips_17,val,3
+tricep_dips/tricep dips_18,val,3
+tricep_dips/tricep dips_19,val,3
+tricep_pushdown/tricep pushdown_13,val,3
+tricep_pushdown/tricep pushdown_14,val,3
+tricep_pushdown/tricep pushdown_15,val,3
+tricep_pushdown/tricep pushdown_18,val,3
+tricep_pushdown/tricep pushdown_38,val,3
+tricep_pushdown/tricep pushdown_39,val,3
+tricep_pushdown/tricep pushdown_40,val,3
+tricep_pushdown/tricep pushdown_45,val,3
+barbell_biceps_curl/barbell biceps curl_13,val,4
+barbell_biceps_curl/barbell biceps curl_2,val,4
+barbell_biceps_curl/barbell biceps curl_3,val,4
+barbell_biceps_curl/barbell biceps curl_40,val,4
+barbell_biceps_curl/barbell biceps curl_41,val,4
+barbell_biceps_curl/barbell biceps curl_45,val,4
+barbell_biceps_curl/barbell biceps curl_49,val,4
+barbell_biceps_curl/barbell biceps curl_50,val,4
+chest_fly_machine/chest fly machine_1,val,4
+chest_fly_machine/chest fly machine_22,val,4
+chest_fly_machine/chest fly machine_24,val,4
+chest_fly_machine/chest fly machine_4,val,4
+deadlift/deadlift_1,val,4
+deadlift/deadlift_2,val,4
+deadlift/deadlift_29,val,4
+lateral_raise/lateral raise_18,val,4
+lateral_raise/lateral raise_21,val,4
+lateral_raise/lateral raise_22,val,4
+lateral_raise/lateral raise_24,val,4
+lateral_raise/lateral raise_25,val,4
+lateral_raise/lateral raise_27,val,4
+lateral_raise/lateral raise_28,val,4
+lateral_raise/lateral raise_30,val,4
+leg_raises/leg raises_1,val,4
+leg_raises/leg raises_2,val,4
+leg_raises/leg raises_5,val,4
+leg_raises/leg raises_6,val,4
+pull_up/pull up_1,val,4
+pull_up/pull up_2,val,4
+pull_up/pull up_3,val,4
+pull_up/pull up_4,val,4
+push_up/push-up_43,val,4
+push_up/push-up_49,val,4
+push_up/push-up_51,val,4
+push_up/push-up_52,val,4
+push_up/push-up_53,val,4
+push_up/push-up_54,val,4
+push_up/push-up_55,val,4
+push_up/push-up_56,val,4
+squat/squat_10,val,4
+squat/squat_11,val,4
+squat/squat_12,val,4
+squat/squat_14,val,4
+squat/squat_15,val,4
+squat/squat_16,val,4
+squat/squat_29,val,4
+squat/squat_8,val,4
+squat/squat_9,val,4
+tricep_dips/tricep dips_1,val,4
+tricep_dips/tricep dips_2,val,4
+tricep_pushdown/tricep pushdown_10,val,4
+tricep_pushdown/tricep pushdown_22,val,4
+tricep_pushdown/tricep pushdown_23,val,4
+tricep_pushdown/tricep pushdown_41,val,4
+tricep_pushdown/tricep pushdown_42,val,4
+tricep_pushdown/tricep pushdown_43,val,4
+tricep_pushdown/tricep pushdown_44,val,4
+tricep_pushdown/tricep pushdown_9,val,4

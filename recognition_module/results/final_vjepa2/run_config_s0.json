@@ -1,0 +1,41 @@
+{
+  "arm": "vjepa2",
+  "fold": "all-dev",
+  "seed": 0,
+  "split": "results\\stage_6_sgkf_split\\split_dev_sgkf_v3_no_instagram.json",
+  "features": "<repo>/workdir\\research\\s8_vjepa2_feats",
+  "classes": [
+    "barbell_biceps_curl",
+    "chest_fly_machine",
+    "deadlift",
+    "lateral_raise",
+    "leg_raises",
+    "pull_up",
+    "push_up",
+    "squat",
+    "tricep_dips",
+    "tricep_pushdown"
+  ],
+  "recipe": {
+    "source": "V-JEPA 2 configs/eval/vitl/ssv2.yaml + evals/video_classification_frozen/eval.py",
+    "num_probe_blocks": 4,
+    "num_heads": 16,
+    "epochs": 20,
+    "lr": 0.0003,
+    "final_lr": 0.0,
+    "weight_decay": 0.8,
+    "warmup": 0.0,
+    "batch": 16,
+    "segments": 2,
+    "views": 3,
+    "head_rule": "single head fixed in advance: middle lr of the SSv2 and Diving-48 shared grid {1e-3, 3e-4, 1e-4} x wd {0.8}; no head chosen on validation"
+  },
+  "probe_params": 49346570,
+  "train_clips": 328,
+  "val_clips": 0,
+  "iterations_per_epoch": 21,
+  "device": "cuda:0",
+  "selection": "last epoch",
+  "max_steps": 0,
+  "peak_gpu_mem_train_gb": 4.18
+}

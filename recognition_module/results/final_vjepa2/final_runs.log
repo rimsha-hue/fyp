@@ -1,0 +1,11 @@
+﻿2026-11-22T13:25:52 start final vjepa2 seed 0
+epoch=1 lr=0.0002982 train_loss=2.671 train_acc=0.2165 sec=58.6
+epoch=20 lr=0 train_loss=0.07227 train_acc=0.9787 sec=54.8
+ALL-DEV done vjepa2 s0: 328 train clips, 420 steps, train acc 0.9787, last.pt saved
+2026-11-22T13:44:44 end final vjepa2 seed 0 exit 0
+2026-11-22T13:44:44 start final vjepa2 seed 1
+epoch=1 lr=0.0002982 train_loss=2.721 train_acc=0.2104 sec=57.5
+epoch=20 lr=0 train_loss=0.09942 train_acc=0.9695 sec=56.2
+ALL-DEV done vjepa2 s1: 328 train clips, 420 steps, train acc 0.9695, last.pt saved
+2026-11-22T14:03:38 end final vjepa2 seed 1 exit 0
+ALL DONE final vjepa2

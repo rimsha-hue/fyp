@@ -1,0 +1,21 @@
+{
+  "n": 568,
+  "top1": 0.9330985915492958,
+  "macro_f1": 0.9097387032857345,
+  "macro_over": "present",
+  "classes_absent": [
+    "lateral_raise"
+  ],
+  "weighted_f1": 0.9367801127316504,
+  "top1_ci95": [
+    0.9,
+    0.9805210566132897
+  ],
+  "macro_f1_ci95": [
+    0.7871131847861591,
+    0.9811899400823471
+  ],
+  "bootstrap_unit": "subject",
+  "n_eval": 568,
+  "level": "window"
+}

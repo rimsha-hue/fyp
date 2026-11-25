@@ -1,0 +1,12 @@
+clip,true,fold,pred_A2_s0,pred_A2_s1,pred_A3_s0,pred_A3_s1,windows_A2,windows_A3,win_pred_deadlift_pct_A2,win_pred_deadlift_pct_A3,mean_p_deadlift_A2,mean_p_deadlift_A3,present_pct_A2,present_pct_A3,lowvis_or_missing_pct_A2,lowvis_or_missing_pct_A3,subject,source
+barbell_biceps_curl/new_curl_db_side_01,barbell_biceps_curl,1,barbell_biceps_curl,barbell_biceps_curl,deadlift,pull_up,38,38,0.0,63.158,0.01,0.551,100.0,100.0,14.832,14.832,N003,youtube_v2
+deadlift/deadlift_15,deadlift,1,deadlift,deadlift,lateral_raise,deadlift,4,4,100.0,50.0,0.791,0.562,100.0,100.0,6.491,6.491,A079,dev
+deadlift/deadlift_16,deadlift,1,deadlift,tricep_dips,tricep_dips,deadlift,10,10,70.0,30.0,0.646,0.307,100.0,100.0,0.509,0.509,A079,dev
+deadlift/deadlift_18,deadlift,1,tricep_dips,tricep_dips,tricep_dips,lateral_raise,8,8,25.0,25.0,0.25,0.246,100.0,100.0,0.219,0.219,A079,dev
+deadlift/deadlift_24,deadlift,1,deadlift,deadlift,lateral_raise,deadlift,8,8,75.0,62.5,0.612,0.517,100.0,100.0,10.526,10.526,A079,dev
+squat/squat_18,squat,3,lateral_raise,lateral_raise,lateral_raise,deadlift,10,10,10.0,50.0,0.206,0.457,100.0,100.0,0.0,0.0,A210,dev
+squat/squat_19,squat,3,lateral_raise,lateral_raise,lateral_raise,deadlift,18,18,5.556,44.444,0.097,0.459,100.0,100.0,0.0,0.0,A210,dev
+tricep_dips/tricep dips_3,tricep_dips,2,deadlift,deadlift,deadlift,deadlift,60,60,88.333,100.0,0.861,0.978,100.0,100.0,38.164,38.164,A223,dev
+tricep_dips/tricep dips_4,tricep_dips,2,push_up,tricep_dips,deadlift,deadlift,20,20,0.0,95.0,0.023,0.855,85.833,85.833,60.123,60.123,A223,dev
+tricep_pushdown/tricep pushdown_32,tricep_pushdown,2,deadlift,barbell_biceps_curl,deadlift,deadlift,6,6,33.333,100.0,0.316,0.756,100.0,100.0,54.795,54.795,A241,dev
+tricep_pushdown/tricep pushdown_33,tricep_pushdown,2,deadlift,barbell_biceps_curl,deadlift,deadlift,4,4,25.0,100.0,0.331,0.627,100.0,100.0,48.29,48.29,A241,dev

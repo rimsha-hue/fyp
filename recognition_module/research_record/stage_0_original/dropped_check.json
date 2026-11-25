@@ -1,0 +1,14 @@
+{
+  "n_clips": 651,
+  "min_pose_ratio": 0.3,
+  "n_below_threshold": 21,
+  "n_missing_from_pickles": 21,
+  "n_in_dropped_csv": 21,
+  "csv_equals_below": true,
+  "below_equals_missing": true,
+  "max_missing_pct_kept": 69.35,
+  "min_missing_pct_dropped": 72.41,
+  "n_train": 506,
+  "n_eval": 124,
+  "train_eval_overlap": 0
+}

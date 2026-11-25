@@ -1,0 +1,6 @@
+,barbell_biceps_curl,chest_fly_machine,deadlift,lateral_raise,leg_raises,pull_up,push_up,squat,tricep_dips,tricep_pushdown,no_prediction
+barbell_biceps_curl,64,0,0,0,0,0,0,0,0,0,0
+deadlift,0,0,60,0,0,0,0,0,4,0,0
+lateral_raise,0,0,0,52,0,0,0,12,0,0,0
+push_up,0,0,0,0,2,0,56,0,61,3,6
+squat,0,0,0,0,0,0,0,64,0,0,0

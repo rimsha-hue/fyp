@@ -1,0 +1,8 @@
+kind,a,b,sim
+hash_within_new (different trim segments),yt_004_source,yt_004_source,1.0
+hash_within_new (different trim segments),yt_027_source,yt_027_source,1.0
+hash_within_new (different trim segments),yt_027_source,yt_027_source,1.0
+visual_vs_kaggle,yt_009_source,barbell_biceps_curl/barbell biceps curl_45,1.0
+visual_vs_kaggle,yt_004_source,chest_fly_machine/chest fly machine_22,1.0
+visual_vs_kaggle,yt_032_source,leg_raises/leg raises_7,0.957
+visual_within_new,yt_004_source,yt_004_source,1.0

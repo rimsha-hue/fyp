@@ -1,0 +1,43 @@
+folder_class,plan_ids,plan_class,plan_view,sha256,size_mb,readable,fps,frames_header,width,height,full_duration_s,trim_start_s,trim_end_s,used_first_frame,used_last_frame,used_frames,trim_beyond_end,frames_sampled_ok,duration_s,flags,best_kaggle_match,best_kaggle_sim
+deadlift,I001,deadlift,oblique,09d3fe27262bb44a5c08008109ab5abccc56f9ca73116e693449a853bb866a67,3.87,True,30.0,975,720,1280,32.5,,,0,974,975,False,9,32.5,,plank/plank_2,0.567
+deadlift,I002,deadlift,front,2ec582ef8bdb1c152e035cd17b81f23d8c2b3771a90a8c2b1361a30de67c4485,2.5,True,30.0,577,720,1280,19.23,,,0,576,577,False,9,19.23,,lateral_raise/lateral raise_25,0.343
+deadlift,I003,deadlift,oblique,da137afd3b816c290f9307776046a30f0c5b65bfadb0d032fdfd94538330ac87,4.34,True,25.0,903,720,1280,36.12,,,0,902,903,False,9,36.12,,push_up/push-up_47,0.305
+deadlift,I004,deadlift,side,d03036de636dac77fd67ab0c39d1fe6f87b13a017d78b1acea72c4e219f59c45,5.88,True,30.0,1668,720,1280,55.6,,,0,1667,1668,False,9,55.6,,tricep_pushdown/tricep pushdown_2,0.476
+deadlift,I005,deadlift,oblique,10e58f692428844fd66e1655584922aaf2f4d5771a2a801164332a6f6238fe3d,2.22,True,30.0,779,720,1280,25.97,,,0,778,779,False,9,25.97,,lateral_raise/lateral raise_19,0.254
+deadlift,I006,deadlift,oblique,22d64ba87cca4a684c2ecaa516363d1695324d1df58260e09e82d6e65c550744,8.47,True,30.0,1656,720,1280,55.2,,,0,1655,1656,False,9,55.2,,romanian_deadlift/romanian deadlift_12,0.317
+deadlift,I007,deadlift,oblique,aa3b8b0d10e8b0141c720806fae44d458f9964f7936bf37436955821c3f1dc87,4.96,True,30.0,776,720,1280,25.87,,,0,775,776,False,9,25.87,,romanian_deadlift/romanian deadlift_12,0.225
+deadlift,I008,deadlift,oblique,7d55a62ddeb32598d3b88e9c165a3a3f1d71452c2c937b3ce0733c0e3ab49060,3.57,True,30.0,661,720,1280,22.03,,,0,660,661,False,9,22.03,,plank/plank_7,0.327
+deadlift,I009,deadlift,oblique,e045ad9d55cd860fe6297e7ecd673007951c2479a8820afbf7d27d62571dbb04,4.4,True,30.0,942,720,1280,31.4,,,0,941,942,False,9,31.4,,romanian_deadlift/romanian deadlift_13,0.273
+deadlift,I010,deadlift,back,f839de6dabbbad0ae388f2ac59b2a7b4c26e6723c226a7783e31ae71bfda5f2c,3.42,True,30.0,781,720,1280,26.03,,,0,780,781,False,9,26.03,,leg_extension/leg extension_19,0.406
+deadlift,I011,deadlift,oblique,f31f7190439a4a7bc4362f0066c326581c4f0e6f23971d10c54d4fd147b75126,13.17,True,30.0,2069,720,1280,68.97,,,0,2068,2069,False,9,68.97,long>60s,pull_up/pull up_15,0.302
+deadlift,I012,deadlift,oblique,aa5c0f13c5c5c9aab6c945b9f81bec506ea82faa9306f9b82ca2470b1e01d418,4.99,True,30.0,1396,720,1280,46.53,,,0,1395,1396,False,9,46.53,,lateral_raise/lateral raise_30,0.317
+lateral_raise,I013,lateral_raise,front,0c6033f0019f00f7f68e701be248f8ea7c03337f67ea072f50b35ebfd9b55447,2.08,True,30.0,370,720,1280,12.33,,,0,369,370,False,9,12.33,,deadlift/deadlift_28,0.26
+lateral_raise,I014,lateral_raise,front,6b834d19f36e35d4bb331da6149043104b3cd7ba75f90af255aed124a084e28a,1.77,True,30.0,421,720,1280,14.03,,,0,420,421,False,9,14.03,,push_up/push-up_49,0.491
+lateral_raise,I015,lateral_raise,front,4afbca110b0ed250102d0941c85b746952aff231d42da6f4a9cf222929bf930e,2.91,True,30.0,510,720,1280,17.0,,,0,509,510,False,9,17.0,,lateral_raise/lateral raise_12,0.325
+lateral_raise,I016,lateral_raise,front,18e8c9a3ad9aacf9f156c5886a8c648ada5c648c9d3eda4cf5f43cdbb874689c,4.65,True,30.0,569,720,1280,18.97,,,0,568,569,False,9,18.97,,push_up/push-up_48,0.27
+lateral_raise,I017,lateral_raise,front,4c445da1f995be3c696d12959665bad345ef2d4baf9a2d12cc83e293dc89c634,4.42,True,30.0,760,720,1280,25.33,,,0,759,760,False,9,25.33,,incline_bench_press/incline bench press_1,0.424
+lateral_raise,I018,lateral_raise,side,2e97f5d29d8e7bde9c37bac366bb3ae6a01415d75caa52980747f8353ad0fce3,1.88,True,30.0,228,598,706,7.6,,,0,227,228,False,9,7.6,short<8s,plank/plank_6,0.321
+lateral_raise,I019,lateral_raise,front,b74c0dbf33503bcb92e74b516bfc2d66a94a0c5cee30f814fa3e20da412f2b52,4.8,True,30.0,995,720,1280,33.17,,,0,994,995,False,9,33.17,,barbell_biceps_curl/barbell biceps curl_4,0.299
+lateral_raise,I020,lateral_raise,front,7bca6982aec8efdd63e67a91142e07780a2cef78f9fcd50f9e8d68caefa593ea,1.83,True,30.0,375,720,1280,12.5,,,0,374,375,False,9,12.5,,leg_extension/leg extension_21,0.299
+lateral_raise,I021,lateral_raise,front,bee4553bd06ba781a5002847e4d2764cf58dd79635139cee1eb136167f72d8b4,1.88,True,30.0,330,720,1280,11.0,,,0,329,330,False,9,11.0,,romanian_deadlift/romanian deadlift_11,0.334
+squat,I022,squat,side,1a4010be41baf13e31c36c9d52669cb2c2999d1167933705916642a1d820f15f,2.9,True,30.0,531,720,1280,17.7,,,0,530,531,False,9,17.7,,barbell_biceps_curl/barbell biceps curl_4,0.361
+squat,I023,squat,oblique,7582c1cf5aa84fb8012e14f97bc6861ef9f146e5979d5b4d58d5feb8d289ffc6,2.9,True,30.0,695,720,1280,23.17,,,0,694,695,False,9,23.17,,barbell_biceps_curl/barbell biceps curl_39,0.494
+squat,I024,squat,back,65a35959916decc8ae63994715a0af7e8e2038f8419344210219dcb119d90f95,4.71,True,30.0,501,720,1280,16.7,,,0,500,501,False,9,16.7,,squat/squat_22,0.384
+squat,I025,squat,back,a9177e4638a3746f1921372c9a1911c8df0527caf7661a6bf76db83180aea3e2,5.98,True,30.0,1103,720,1280,36.77,,,0,1102,1103,False,9,36.77,,push_up/push-up_47,0.468
+squat,I026,squat,back,ce80d6d9556e0c03cc93f6d060a7dabfcd22670996226db36c8ee7c3071b5b39,1.18,True,30.0,374,720,1280,12.47,,,0,373,374,False,9,12.47,,russian_twist/russian twist_10,0.6
+squat,I027,squat,front,11bafac625dc99e426258ef23a97b61d7f30c7dcb03e111c0fc2d58deb3fe20f,2.87,True,30.0,638,720,1280,21.27,,,0,637,638,False,9,21.27,,hammer_curl/hammer curl_15,0.333
+squat,I028,squat,oblique,69c932129a9e07f5a4070ed359979e837e414aa6b61d4b5d5c80462fee24eed9,4.47,True,30.0,1040,720,1280,34.67,,,0,1039,1040,False,9,34.67,,push_up/push-up_48,0.321
+squat,I029,squat,side,2582048395736f9ce8000e8506563528277f64af27b29f22e88c1dc96acc10e3,1.9,True,30.0,367,1080,1920,12.23,,,0,366,367,False,9,12.23,,hip_thrust/hip thrust_1,0.248
+squat,I030,squat,oblique,c2ee57075756dca652c88c76d953d37d2067f1a4dcc4522fe44082ee565ac9e7,1.4,True,30.0,292,720,1280,9.73,,,0,291,292,False,9,9.73,,pull_up/pull up_3,0.487
+squat,I031,squat,side,9519995689fef44c49034e22d66811a4a5ce05d884905a4d13015a4789b52999,0.73,True,30.0,433,720,900,14.43,,,0,432,433,False,9,14.43,,tricep_pushdown/tricep pushdown_14,0.636
+squat,I032,squat,side,d7ab231750c9f8e4d440f2952cc1bbd92d71e2e8eaa8c790f4442203e761e18b,1.02,True,23.979,361,720,900,15.05,,,0,360,361,False,9,15.05,,barbell_biceps_curl/barbell biceps curl_41,0.575
+squat,I033,squat,front,0bf3b54be621739bb8955df27ca37a26b605591960c2eb0532cd42a55afe5bef,2.87,True,30.0,595,720,1280,19.83,,,0,594,595,False,9,19.83,,squat/squat_19,0.389
+squat,I034,squat,front,09db94a1c02c635c2348e0a5091cdadab935e576b3894e5f22b8e7394e8532ff,1.84,True,30.0,527,720,1280,17.57,,,0,526,527,False,9,17.57,,lateral_raise/lateral raise_12,0.298
+squat,I035,squat,front,44afca7ebda2c0692fc17c629b829935ac8d5c7a8875f949874d7fe1002571d2,3.1,True,30.0,1029,720,960,34.3,,,0,1028,1029,False,9,34.3,,push_up/push-up_40,0.398
+squat,I036,squat,oblique,8eabde587c6c5362dd129aff3a236e897c24de90e9b50133fe21ea297204a96d,0.8,True,24.0,241,720,1280,10.04,,,0,240,241,False,9,10.04,,t_bar_row/t bar row_14,0.491
+squat,I037,squat,side,76e74597ff398cea489b1292707513131bb1104b2721d3a4b05f4e13cc7dcf9f,1.18,True,30.0,466,720,1280,15.53,,,0,465,466,False,9,15.53,,barbell_biceps_curl/barbell biceps curl_48,0.539
+squat,I038,squat,side,5a40e7ce31468a9051bdcaf87d31d14194e83880a7183a4e182d1e4cf075c47e,1.03,True,30.0,321,720,1280,10.7,,,0,320,321,False,9,10.7,,lat_pulldown/lat pulldown_25,0.452
+squat,I039,squat,side,8f4e025758ae8c8047bd5791747b15d7399cc571beed3e3c024b18b205a1a50d,0.53,True,30.0,352,720,900,11.73,,,0,351,352,False,9,11.73,,russian_twist/russian twist_12,0.59
+squat,I040,squat,side,3806fe2f7d277538b2bef034511d59a75dba6191f9958de3ada4a343fa8409e2,1.66,True,30.0,404,720,1280,13.47,,,0,403,404,False,9,13.47,,russian_twist/russian twist_10,0.575
+squat,I041,squat,oblique,f849d29ffd1c599bf69140500525f156d74d61c40473288260adc06550af130a,0.87,True,30.0,323,640,640,10.77,,,0,322,323,False,9,10.77,,leg_raises/leg raises_6,0.36
+squat,I042,squat,oblique,4265293c380e247bd45c84026cbc8cfd881f6b6d22a5ea963c1b83ef19a671a5,2.07,True,30.0,256,720,1280,8.53,,,0,255,256,False,9,8.53,,deadlift/deadlift_25,0.349

@@ -1,0 +1,294 @@
+{
+  "rule": {
+    "max_missing_pct": 70.0,
+    "min_frames": 16,
+    "exclude_flags": [
+      "unreadable",
+      "no_skeleton",
+      "split_screen"
+    ],
+    "unknown_subject": "exclude"
+  },
+  "rule_sha256": "007957c468a83a9df08e52807fd36db52e647666e86809995effe810f3cc3a1c",
+  "config": {
+    "test_fraction": 0.2,
+    "n_folds": 5,
+    "seed": 0,
+    "min_per_class_test": 1,
+    "min_per_class_val": 1,
+    "min_subjects_per_class": 3,
+    "min_ids_per_class_test": 2,
+    "min_ids_per_class_val": 0,
+    "max_seed_tries": 50
+  },
+  "seeds_used": {
+    "test": 31,
+    "dev_folds": 0
+  },
+  "fold_fallbacks": [],
+  "test_sha256": "9c5a19765c88064f18c09750418cc61fcd1184f578f5a5f66b2f24d637330790",
+  "checks": {
+    "subjects_disjoint": true,
+    "all_valid_assigned": true,
+    "duplicates_together": true,
+    "n_folds": 5
+  },
+  "flags": [
+    "class lateral_raise: 0 clips in val fold 0"
+  ],
+  "stats": {
+    "test": {
+      "clips": 68,
+      "subjects": 25,
+      "frames": 11134,
+      "per_class": {
+        "barbell_biceps_curl": 11,
+        "chest_fly_machine": 6,
+        "deadlift": 5,
+        "lateral_raise": 5,
+        "leg_raises": 4,
+        "pull_up": 6,
+        "push_up": 12,
+        "squat": 5,
+        "tricep_dips": 4,
+        "tricep_pushdown": 10
+      },
+      "missed_frame_pct": 3.92,
+      "multi_person_frame_pct": 4.15
+    },
+    "dev": {
+      "clips": 291,
+      "subjects": 102,
+      "frames": 58113,
+      "per_class": {
+        "barbell_biceps_curl": 50,
+        "chest_fly_machine": 22,
+        "deadlift": 27,
+        "lateral_raise": 32,
+        "leg_raises": 16,
+        "pull_up": 20,
+        "push_up": 44,
+        "squat": 24,
+        "tricep_dips": 16,
+        "tricep_pushdown": 40
+      },
+      "missed_frame_pct": 2.68,
+      "multi_person_frame_pct": 4.0
+    },
+    "folds": [
+      {
+        "train": {
+          "clips": 234,
+          "subjects": 84,
+          "frames": 47611,
+          "per_class": {
+            "barbell_biceps_curl": 32,
+            "chest_fly_machine": 18,
+            "deadlift": 23,
+            "lateral_raise": 32,
+            "leg_raises": 14,
+            "pull_up": 16,
+            "push_up": 36,
+            "squat": 18,
+            "tricep_dips": 13,
+            "tricep_pushdown": 32
+          },
+          "missed_frame_pct": 2.9,
+          "multi_person_frame_pct": 4.12
+        },
+        "val": {
+          "clips": 57,
+          "subjects": 18,
+          "frames": 10502,
+          "per_class": {
+            "barbell_biceps_curl": 18,
+            "chest_fly_machine": 4,
+            "deadlift": 4,
+            "leg_raises": 2,
+            "pull_up": 4,
+            "push_up": 8,
+            "squat": 6,
+            "tricep_dips": 3,
+            "tricep_pushdown": 8
+          },
+          "missed_frame_pct": 1.68,
+          "multi_person_frame_pct": 3.47
+        }
+      },
+      {
+        "train": {
+          "clips": 235,
+          "subjects": 83,
+          "frames": 50373,
+          "per_class": {
+            "barbell_biceps_curl": 42,
+            "chest_fly_machine": 16,
+            "deadlift": 24,
+            "lateral_raise": 22,
+            "leg_raises": 14,
+            "pull_up": 16,
+            "push_up": 35,
+            "squat": 21,
+            "tricep_dips": 13,
+            "tricep_pushdown": 32
+          },
+          "missed_frame_pct": 2.46,
+          "multi_person_frame_pct": 4.35
+        },
+        "val": {
+          "clips": 56,
+          "subjects": 19,
+          "frames": 7740,
+          "per_class": {
+            "barbell_biceps_curl": 8,
+            "chest_fly_machine": 6,
+            "deadlift": 3,
+            "lateral_raise": 10,
+            "leg_raises": 2,
+            "pull_up": 4,
+            "push_up": 9,
+            "squat": 3,
+            "tricep_dips": 3,
+            "tricep_pushdown": 8
+          },
+          "missed_frame_pct": 4.13,
+          "multi_person_frame_pct": 1.74
+        }
+      },
+      {
+        "train": {
+          "clips": 230,
+          "subjects": 79,
+          "frames": 46414,
+          "per_class": {
+            "barbell_biceps_curl": 42,
+            "chest_fly_machine": 18,
+            "deadlift": 14,
+            "lateral_raise": 25,
+            "leg_raises": 14,
+            "pull_up": 16,
+            "push_up": 36,
+            "squat": 21,
+            "tricep_dips": 12,
+            "tricep_pushdown": 32
+          },
+          "missed_frame_pct": 2.96,
+          "multi_person_frame_pct": 2.48
+        },
+        "val": {
+          "clips": 61,
+          "subjects": 23,
+          "frames": 11699,
+          "per_class": {
+            "barbell_biceps_curl": 8,
+            "chest_fly_machine": 4,
+            "deadlift": 13,
+            "lateral_raise": 7,
+            "leg_raises": 2,
+            "pull_up": 4,
+            "push_up": 8,
+            "squat": 3,
+            "tricep_dips": 4,
+            "tricep_pushdown": 8
+          },
+          "missed_frame_pct": 1.6,
+          "multi_person_frame_pct": 10.03
+        }
+      },
+      {
+        "train": {
+          "clips": 232,
+          "subjects": 81,
+          "frames": 45270,
+          "per_class": {
+            "barbell_biceps_curl": 42,
+            "chest_fly_machine": 18,
+            "deadlift": 23,
+            "lateral_raise": 25,
+            "leg_raises": 10,
+            "pull_up": 16,
+            "push_up": 33,
+            "squat": 21,
+            "tricep_dips": 12,
+            "tricep_pushdown": 32
+          },
+          "missed_frame_pct": 3.18,
+          "multi_person_frame_pct": 4.19
+        },
+        "val": {
+          "clips": 59,
+          "subjects": 21,
+          "frames": 12843,
+          "per_class": {
+            "barbell_biceps_curl": 8,
+            "chest_fly_machine": 4,
+            "deadlift": 4,
+            "lateral_raise": 7,
+            "leg_raises": 6,
+            "pull_up": 4,
+            "push_up": 11,
+            "squat": 3,
+            "tricep_dips": 4,
+            "tricep_pushdown": 8
+          },
+          "missed_frame_pct": 0.93,
+          "multi_person_frame_pct": 3.31
+        }
+      },
+      {
+        "train": {
+          "clips": 233,
+          "subjects": 81,
+          "frames": 42784,
+          "per_class": {
+            "barbell_biceps_curl": 42,
+            "chest_fly_machine": 18,
+            "deadlift": 24,
+            "lateral_raise": 24,
+            "leg_raises": 12,
+            "pull_up": 16,
+            "push_up": 36,
+            "squat": 15,
+            "tricep_dips": 14,
+            "tricep_pushdown": 32
+          },
+          "missed_frame_pct": 1.87,
+          "multi_person_frame_pct": 4.9
+        },
+        "val": {
+          "clips": 58,
+          "subjects": 21,
+          "frames": 15329,
+          "per_class": {
+            "barbell_biceps_curl": 8,
+            "chest_fly_machine": 4,
+            "deadlift": 3,
+            "lateral_raise": 8,
+            "leg_raises": 4,
+            "pull_up": 4,
+            "push_up": 8,
+            "squat": 9,
+            "tricep_dips": 2,
+            "tricep_pushdown": 8
+          },
+          "missed_frame_pct": 4.94,
+          "multi_person_frame_pct": 1.48
+        }
+      }
+    ]
+  },
+  "replaced_test_sha256": "cb586b24c69e6564570770c53420395c95d6f94cf53502caa2ebaaaff38e3718",
+  "new_test_reason": "Options B+C (Rimsha, 2026-10-28), before any training: the first split (replaced_test_sha256) used cross-class merge-sheet/nn1 merges that chained exercises into large IDs, leaving lateral_raise, tricep_dips, push_up and leg_raises with one test subject. Rebuilt with same-class-only merges and >= 2 IDs per class in test (first qualifying seed). 5 dev folds without a val constraint (>= 2 IDs per class in every val fold is impossible for 3 or 5 folds; 2 folds rejected). Chosen from data properties only, no model results.",
+  "classes": [
+    "barbell_biceps_curl",
+    "chest_fly_machine",
+    "deadlift",
+    "lateral_raise",
+    "leg_raises",
+    "pull_up",
+    "push_up",
+    "squat",
+    "tricep_dips",
+    "tricep_pushdown"
+  ]
+}

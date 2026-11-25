@@ -1,0 +1,59 @@
+{
+  "best_epoch": 22,
+  "last_epoch": 35,
+  "val_classes_missing": [],
+  "best": {
+    "epoch": 22,
+    "clip_top1": 0.875,
+    "clip_macro_f1": 0.855887184710714,
+    "clip_top1_ci95": [
+      0.7233747044917258,
+      0.967741935483871
+    ],
+    "clip_macro_f1_ci95": [
+      0.6681651549508693,
+      0.9664060887512897
+    ],
+    "window_top1": 0.8497536945812808,
+    "window_macro_f1": 0.8082025656838692,
+    "per_class_f1": {
+      "barbell_biceps_curl": 0.8235,
+      "chest_fly_machine": 0.9231,
+      "deadlift": 0.8571,
+      "lateral_raise": 0.9091,
+      "leg_raises": 1.0,
+      "pull_up": 1.0,
+      "push_up": 0.8889,
+      "squat": 0.5,
+      "tricep_dips": 0.8,
+      "tricep_pushdown": 0.8571
+    }
+  },
+  "last": {
+    "epoch": 35,
+    "clip_top1": 0.875,
+    "clip_macro_f1": 0.8537445702918849,
+    "clip_top1_ci95": [
+      0.7233747044917258,
+      0.967741935483871
+    ],
+    "clip_macro_f1_ci95": [
+      0.6711828352974186,
+      0.9638929738562092
+    ],
+    "window_top1": 0.8472906403940886,
+    "window_macro_f1": 0.8023501098296876,
+    "per_class_f1": {
+      "barbell_biceps_curl": 0.8235,
+      "chest_fly_machine": 1.0,
+      "deadlift": 0.8571,
+      "lateral_raise": 0.8696,
+      "leg_raises": 1.0,
+      "pull_up": 0.8889,
+      "push_up": 0.9412,
+      "squat": 0.5,
+      "tricep_dips": 0.8,
+      "tricep_pushdown": 0.8571
+    }
+  }
+}

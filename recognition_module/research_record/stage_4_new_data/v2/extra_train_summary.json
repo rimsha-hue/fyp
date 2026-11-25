@@ -1,0 +1,52 @@
+{
+  "same_threshold": 0.8,
+  "test_sha256": "9c5a19765c88064f18c09750418cc61fcd1184f578f5a5f66b2f24d637330790",
+  "test_unchanged": true,
+  "new_source_videos": 39,
+  "excluded_test_persons": [
+    "<url removed>"
+  ],
+  "dev_matched_persons": {
+    "<url removed>": "dev person A245",
+    "yt_025/p1": "dev person A067"
+  },
+  "identity_table": "results/stage_4_new_data/v2/identity_review.csv",
+  "clips_table": "data/metadata/new_clips_v2.csv",
+  "clips_root": "data/processed/skeletons_v2_new_clips_v2",
+  "clips_total": 41,
+  "clips_invalid": [],
+  "clips_extra_train": 37,
+  "per_fold": [
+    {
+      "fold": 0,
+      "extra_clips": 36,
+      "dropped_same_person_in_val": [
+        "tricep_pushdown/new_tricep_rope_side_02"
+      ]
+    },
+    {
+      "fold": 1,
+      "extra_clips": 34,
+      "dropped_same_person_in_val": [
+        "pull_up/new_chinup_close_back_01",
+        "lateral_raise/new_latraise_db_front_02",
+        "chest_fly_machine/new_chestfly_pecdeck_front_02"
+      ]
+    },
+    {
+      "fold": 2,
+      "extra_clips": 37,
+      "dropped_same_person_in_val": []
+    },
+    {
+      "fold": 3,
+      "extra_clips": 37,
+      "dropped_same_person_in_val": []
+    },
+    {
+      "fold": 4,
+      "extra_clips": 37,
+      "dropped_same_person_in_val": []
+    }
+  ]
+}

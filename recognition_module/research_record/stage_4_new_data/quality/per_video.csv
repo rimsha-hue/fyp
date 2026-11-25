@@ -1,0 +1,47 @@
+video,plan_id,included,exclude_reason,frames,no_pose_pct,multi_person_pct,gate_rejected_pct,bad_pct
+push_up/new_pushup_diamond_front_01,N029,True,,355,36.3,0.0,19.0,55.3
+leg_raises/new_legraise_chair_side_01,N054,True,,1885,24.2,0.2,4.6,28.8
+tricep_pushdown/new_tricep_vbar_side_01,N062,True,,991,25.6,0.2,0.1,25.700000000000003
+squat/new_squat_goblet_side_01,N006,True,,336,25.6,0.0,0.0,25.6
+pull_up/new_chinup_close_back_01,N032,True,,1303,18.0,0.3,7.1,25.1
+tricep_pushdown/new_tricep_bar_side_01,N018,True,,396,25.0,0.0,0.0,25.0
+push_up/new_pushup_knee_side_01,N027,True,,334,21.3,0.0,0.0,21.3
+barbell_biceps_curl/new_curl_barbell_side_01,N010,False,"Rimsha: CGI animation, not real footage",255,18.0,0.0,2.4,20.4
+tricep_dips/new_dips_parallel_side_01,N055,True,,713,20.2,0.0,0.0,20.2
+pull_up/new_pullup_wide_front_01,N030,True,,336,18.5,0.0,0.0,18.5
+push_up/new_pushup_wide_side_01,N028,True,,1316,14.9,0.0,3.3,18.2
+squat/new_squat_smith_side_01,N007,True,,624,16.5,0.0,0.2,16.7
+push_up/new_pushup_std_side_01,N025,True,,6510,9.6,2.6,3.2,12.8
+lateral_raise/new_latraise_db_front_02,N041,True,,2170,8.8,0.6,1.8,10.6
+chest_fly_machine/new_chestfly_pecdeck_front_02,N046,True,,2660,9.4,1.0,0.3,9.7
+leg_raises/new_legraise_lying_side_01,N052,True,,2207,9.1,0.0,0.0,9.1
+deadlift/new_deadlift_sumo_side_01,N038,True,,805,7.0,0.2,0.3,7.3
+lateral_raise/new_latraise_db_side_01,N042,False,Rimsha: unusable (person mostly below the frame),621,6.0,0.0,0.0,6.0
+tricep_dips/new_dips_assisted_parallel_side_01,N057,True,,1124,4.0,0.3,1.9,5.9
+tricep_dips/new_dips_bench_front_01,N059,True,,3214,5.7,0.0,0.0,5.7
+squat/new_squat_barbell_side_01,N004,True,,1401,5.6,0.0,0.0,5.6
+deadlift/new_deadlift_conv_side_01,N035,True,,983,5.2,0.2,0.2,5.4
+pull_up/new_pullup_band_front_01,N031,True,,965,0.6,0.1,2.2,2.8000000000000003
+deadlift/new_deadlift_sumo_front_01,N039,True,,647,1.1,0.0,0.0,1.1
+deadlift/new_deadlift_conv_front_01,N036,True,,384,1.0,0.0,0.0,1.0
+pull_up/new_pullup_band_side_01,N034,True,,400,1.0,0.0,0.0,1.0
+tricep_pushdown/new_tricep_single_side_01,N024,True,,243,0.8,0.0,0.0,0.8
+tricep_pushdown/new_tricep_straightbar_front_01,N020,True,,295,0.7,0.0,0.0,0.7
+squat/new_squat_barbell_back_01,N003,False,Rimsha: legs cut off,377,0.5,1.1,0.0,0.5
+tricep_pushdown/new_tricep_rope_side_02,N019,True,,678,0.3,0.0,0.0,0.3
+barbell_biceps_curl/new_curl_db_front_01,N014,True,,834,0.0,0.4,0.2,0.2
+tricep_pushdown/new_tricep_vbar_front_01,N023,True,,1408,0.0,0.2,0.1,0.1
+barbell_biceps_curl/new_curl_cable_front_01,N016,True,,341,0.0,0.0,0.0,0.0
+barbell_biceps_curl/new_curl_db_side_01,N015,True,,318,0.0,0.0,0.0,0.0
+tricep_dips/new_dips_bench_side_01,N058,True,,801,0.0,0.0,0.0,0.0
+leg_raises/new_legraise_hanging_front_01,N050,True,,226,0.0,0.0,0.0,0.0
+lateral_raise/new_latraise_db_front_01,N040,True,,540,0.0,0.0,0.0,0.0
+leg_raises/new_kneeraise_hanging_side_01,N060,True,,251,0.0,0.0,0.0,0.0
+push_up/new_pushup_std_side_02,N026,True,,1196,0.0,0.0,0.0,0.0
+lateral_raise/new_latraise_cable_front_01,N044,True,,693,0.0,0.0,0.0,0.0
+lateral_raise/new_latraise_seated_front_01,N043,False,Rimsha: unusable (person out of frame),350,0.0,0.0,0.0,0.0
+squat/new_squat_air_side_01,N002,False,"Rimsha: unusable (close-up of face/hands, no squat visible)",550,0.0,0.0,0.0,0.0
+squat/new_squat_smith_front_01,N008,True,,388,0.0,0.3,0.0,0.0
+squat/new_squat_goblet_front_01,N005,False,Rimsha: legs cut off,432,0.0,0.0,0.0,0.0
+squat/new_squat_air_front_01,N001,True,,255,0.0,0.0,0.0,0.0
+tricep_pushdown/new_tricep_rope_front_01,N017,True,,384,0.0,0.0,0.0,0.0

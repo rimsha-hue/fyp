@@ -1,0 +1,8 @@
+{
+  "seed": 0,
+  "n": 50,
+  "from_A": 33,
+  "from_B": 17,
+  "labels_A": "C = correct, P = partly wrong, W = wrong pose/person, U = cannot tell",
+  "labels_B": "number of the pose on the exerciser, 0 = none, U = unsure; note 'dup' if both poses are on the exerciser"
+}

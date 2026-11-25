@@ -1,0 +1,15 @@
+space,train_clip,train_is_new,topk_hits
+model,tricep_dips/tricep dips_2,False,54
+model,tricep_dips/tricep dips_1,False,47
+model,tricep_dips/new_dips_bench_front_01_c2,True,44
+model,tricep_dips/new_dips_parallel_side_01,True,30
+model,tricep_dips/tricep dips_3,False,19
+model,tricep_dips/new_dips_bench_front_01_c1,True,12
+model,tricep_dips/tricep dips_4,False,8
+model,tricep_dips/tricep dips_6,False,8
+model,tricep_dips/tricep dips_5,False,7
+model,tricep_dips/tricep dips_20,False,4
+model,tricep_dips/tricep dips_8,False,3
+model,tricep_dips/new_dips_assisted_parallel_side_01,True,2
+pose,tricep_dips/new_dips_parallel_side_01,True,78
+pose,tricep_dips/tricep dips_2,False,6

@@ -1,0 +1,6 @@
+sha256  path  bytes
+9fdc089e44fe3abd8b784cb90d13f8d8d693a5dedfa649607a9fd60ae19a0c1f  data/npy_dataset/original/gym-xsub/train_label.pkl  17812
+8d277c8f96a9ae5108e49637251a714a3cf7e0369e2d0c32b0787b9e5d0b0bc6  data/npy_dataset/original/gym-xsub/eval_label.pkl  4388
+2b81ed0a01ed811a25c0d766b98f4d58c2478ffee80207e283027db21996cfb6  data/npy_dataset/original/gym-xsub/train_data.npy  60112928
+bae445428caf8058064999648bc509f08fdbeaadd436976b5a5579d2fb42eef2  data/npy_dataset/original/gym-xsub/eval_data.npy  14731328
+1333ab1a7af5b9faaadd1a8d79d2048956d02119d23e13d032fc88c72a0825df  data/npy_dataset/original/gym-xsub/class_map.json  500

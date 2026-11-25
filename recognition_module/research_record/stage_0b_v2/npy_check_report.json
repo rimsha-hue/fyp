@@ -1,0 +1,10 @@
+{
+  "npy_count": 651,
+  "expected_count": 651,
+  "count_ok": true,
+  "total_frames_npy": 144956,
+  "total_zero_frames": 7952,
+  "overall_zero_pct": 5.49,
+  "errors": [],
+  "flags": []
+}

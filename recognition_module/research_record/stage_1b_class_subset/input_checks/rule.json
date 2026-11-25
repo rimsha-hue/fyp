@@ -1,0 +1,5 @@
+{
+  "unusable_input": "hips off-screen > 80.0% of posed frames AND no-pose > 40.0% of frames",
+  "hip_margin": 0.15,
+  "front_back": "front: lr_front >= 0.7; back: lr_front <= 0.3; else uncertain (only for hint front_or_back); face_vis not used (always ~1)"
+}

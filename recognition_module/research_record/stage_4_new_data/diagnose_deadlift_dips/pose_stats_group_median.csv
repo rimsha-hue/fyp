@@ -1,0 +1,6 @@
+group,no_pose_pct,torso_angle_med,wrist_shoulder_motion,hips_below_knees_pct
+all dev deadlift,0.0,7.3,1.05,0.0
+all dev tricep_dips,0.1,10.25,0.38,1.05
+nearest kaggle tricep_dips,2.6,19.1,0.52,3.2
+new tricep_dips,0.0,6.3,0.83,6.7
+wrong deadlift,0.0,8.9,0.96,0.0

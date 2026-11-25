@@ -1,0 +1,652 @@
+class,video,T,expected_T,zero_frames,zero_pct,audit_no_pose_pct,mid_hip_mean_abs,mean_torso
+barbell_biceps_curl,barbell biceps curl_1,114,114,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_10,94,94,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_11,75,75,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_12,123,123,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_13,122,122,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_14,69,69,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_15,65,65,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_16,63,63,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_17,61,61,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_18,67,67,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_19,60,60,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_2,77,77,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_20,56,56,49,87.5,87.5,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_21,58,58,20,34.48,34.48,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_22,58,58,31,53.45,53.45,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_23,70,70,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_24,84,84,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_25,78,78,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_26,80,80,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_27,55,55,27,49.09,49.09,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_28,61,61,32,52.46,52.46,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_29,58,58,34,58.62,58.62,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_3,73,73,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_30,49,49,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_31,65,65,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_32,65,65,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_33,62,62,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_34,63,63,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_35,58,58,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_36,50,50,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_37,59,59,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_38,59,59,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_39,54,54,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_4,53,53,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_40,201,201,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_41,201,201,120,59.7,59.7,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_42,141,141,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_43,132,132,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_44,229,229,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_45,421,421,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_46,94,94,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_47,120,120,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_48,70,70,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_49,90,90,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_5,82,82,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_50,150,150,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_51,282,282,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_52,372,372,19,5.11,5.11,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_53,176,176,18,10.23,10.23,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_54,132,132,12,9.09,9.09,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_55,147,147,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_56,213,213,25,11.74,11.74,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_57,234,234,15,6.41,6.41,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_58,162,162,76,46.91,46.91,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_59,194,194,35,18.04,18.04,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_6,123,123,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_60,246,246,58,23.58,23.58,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_61,70,70,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_62,98,98,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_7,138,138,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_8,98,98,0,0.0,0.0,0.0,1.0
+barbell_biceps_curl,barbell biceps curl_9,72,72,0,0.0,0.0,0.0,1.0
+bench_press,bench press_1,58,58,3,5.17,5.17,0.0,1.0
+bench_press,bench press_10,53,53,0,0.0,0.0,0.0,1.0
+bench_press,bench press_11,39,39,0,0.0,0.0,0.0,1.0
+bench_press,bench press_12,27,27,1,3.7,3.7,0.0,1.0
+bench_press,bench press_13,78,78,0,0.0,0.0,0.0,1.0
+bench_press,bench press_14,54,54,2,3.7,3.7,0.0,1.0
+bench_press,bench press_15,99,99,0,0.0,0.0,0.0,1.0
+bench_press,bench press_16,72,72,53,73.61,73.61,0.0,1.0
+bench_press,bench press_17,104,104,0,0.0,0.0,0.0,1.0
+bench_press,bench press_18,81,81,0,0.0,0.0,0.0,1.0
+bench_press,bench press_19,71,71,40,56.34,56.34,0.0,1.0
+bench_press,bench press_2,58,58,0,0.0,0.0,0.0,1.0
+bench_press,bench press_20,65,65,25,38.46,38.46,0.0,1.0
+bench_press,bench press_21,82,82,42,51.22,51.22,0.0,1.0
+bench_press,bench press_22,62,62,0,0.0,0.0,0.0,1.0
+bench_press,bench press_23,64,64,0,0.0,0.0,0.0,1.0
+bench_press,bench press_24,70,70,17,24.29,24.29,0.0,1.0
+bench_press,bench press_25,51,51,12,23.53,23.53,0.0,1.0
+bench_press,bench press_26,62,62,25,40.32,40.32,0.0,1.0
+bench_press,bench press_27,62,62,21,33.87,33.87,0.0,1.0
+bench_press,bench press_28,103,103,10,9.71,9.71,0.0,1.0
+bench_press,bench press_29,208,208,15,7.21,7.21,0.0,1.0
+bench_press,bench press_3,86,86,1,1.16,1.16,0.0,1.0
+bench_press,bench press_30,65,65,2,3.08,3.08,0.0,1.0
+bench_press,bench press_31,77,77,0,0.0,0.0,0.0,1.0
+bench_press,bench press_32,115,115,0,0.0,0.0,0.0,1.0
+bench_press,bench press_33,70,70,3,4.29,4.29,0.0,1.0
+bench_press,bench press_34,146,146,0,0.0,0.0,0.0,1.0
+bench_press,bench press_35,66,66,1,1.52,1.52,0.0,1.0
+bench_press,bench press_36,139,139,0,0.0,0.0,0.0,1.0
+bench_press,bench press_37,388,388,0,0.0,0.0,0.0,1.0
+bench_press,bench press_38,60,60,4,6.67,6.67,0.0,1.0
+bench_press,bench press_39,755,755,121,16.03,16.03,0.0,1.0
+bench_press,bench press_4,60,60,0,0.0,0.0,0.0,1.0
+bench_press,bench press_40,225,225,52,23.11,23.11,0.0,1.0
+bench_press,bench press_41,68,68,2,2.94,2.94,0.0,1.0
+bench_press,bench press_42,125,125,63,50.4,50.4,0.0,1.0
+bench_press,bench press_43,63,63,27,42.86,42.86,0.0,1.0
+bench_press,bench press_44,125,125,17,13.6,13.6,0.0,1.0
+bench_press,bench press_45,90,90,15,16.67,16.67,0.0,1.0
+bench_press,bench press_46,45,45,11,24.44,24.44,0.0,1.0
+bench_press,bench press_47,65,65,23,35.38,35.38,0.0,1.0
+bench_press,bench press_48,160,160,42,26.25,26.25,0.0,1.0
+bench_press,bench press_49,75,75,4,5.33,5.33,0.0,1.0
+bench_press,bench press_5,46,46,0,0.0,0.0,0.0,1.0
+bench_press,bench press_50,50,50,41,82.0,82.0,0.0,1.0
+bench_press,bench press_51,58,58,26,44.83,44.83,0.0,1.0
+bench_press,bench press_52,35,35,16,45.71,45.71,0.0,1.0
+bench_press,bench press_53,43,43,22,51.16,51.16,0.0,1.0
+bench_press,bench press_54,82,82,25,30.49,30.49,0.0,1.0
+bench_press,bench press_55,30,30,27,90.0,90.0,0.0,1.0
+bench_press,bench press_56,107,107,87,81.31,81.31,0.0,1.0
+bench_press,bench press_57,100,100,8,8.0,8.0,0.0,1.0
+bench_press,bench press_58,46,46,0,0.0,0.0,0.0,1.0
+bench_press,bench press_59,150,150,0,0.0,0.0,0.0,1.0
+bench_press,bench press_6,63,63,10,15.87,15.87,0.0,1.0
+bench_press,bench press_60,141,141,10,7.09,7.09,0.0,1.0
+bench_press,bench press_61,105,105,20,19.05,19.05,0.0,1.0
+bench_press,bench press_7,83,83,0,0.0,0.0,0.0,1.0
+bench_press,bench press_8,83,83,0,0.0,0.0,0.0,1.0
+bench_press,bench press_9,47,47,9,19.15,19.15,0.0,1.0
+chest_fly_machine,chest fly machine_1,150,150,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_10,102,102,1,0.98,0.98,0.0,1.0
+chest_fly_machine,chest fly machine_11,108,108,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_12,106,106,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_13,93,93,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_14,110,110,3,2.73,2.73,0.0,1.0
+chest_fly_machine,chest fly machine_15,148,148,22,14.86,14.86,0.0,1.0
+chest_fly_machine,chest fly machine_16,80,80,1,1.25,1.25,0.0,1.0
+chest_fly_machine,chest fly machine_17,131,131,2,1.53,1.53,0.0,1.0
+chest_fly_machine,chest fly machine_18,132,132,3,2.27,2.27,0.0,1.0
+chest_fly_machine,chest fly machine_19,312,312,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_2,104,104,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_20,204,204,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_21,215,215,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_22,453,453,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_23,420,420,1,0.24,0.24,0.0,1.0
+chest_fly_machine,chest fly machine_24,180,180,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_25,255,255,16,6.27,6.27,0.0,1.0
+chest_fly_machine,chest fly machine_26,756,756,1,0.13,0.13,0.0,1.0
+chest_fly_machine,chest fly machine_27,90,90,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_28,78,78,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_3,80,80,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_4,135,135,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_5,97,97,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_6,129,129,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_7,97,97,0,0.0,0.0,0.0,1.0
+chest_fly_machine,chest fly machine_8,153,153,2,1.31,1.31,0.0,1.0
+chest_fly_machine,chest fly machine_9,153,153,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_1,150,150,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_10,150,150,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_11,121,121,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_12,94,94,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_13,263,263,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_14,150,150,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_15,68,68,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_16,109,109,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_17,147,147,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_18,105,105,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_19,62,62,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_2,150,150,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_20,59,59,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_21,195,195,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_22,70,70,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_23,72,72,1,1.39,1.39,0.0,1.0
+deadlift,deadlift_24,103,103,2,1.94,1.94,0.0,1.0
+deadlift,deadlift_25,938,938,13,1.39,1.39,0.0,1.0
+deadlift,deadlift_26,180,180,26,14.44,14.44,0.0,1.0
+deadlift,deadlift_27,165,165,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_28,192,192,6,3.12,3.12,0.0,1.0
+deadlift,deadlift_29,103,103,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_3,150,150,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_30,185,185,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_31,144,144,10,6.94,6.94,0.0,1.0
+deadlift,deadlift_32,105,105,3,2.86,2.86,0.0,1.0
+deadlift,deadlift_4,150,150,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_5,150,150,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_6,150,150,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_7,150,150,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_8,150,150,0,0.0,0.0,0.0,1.0
+deadlift,deadlift_9,147,147,1,0.68,0.68,0.0,1.0
+decline_bench_press,dbp_1,541,541,486,89.83,89.83,0.0,1.0
+decline_bench_press,dbp_10,324,324,0,0.0,0.0,0.0,1.0
+decline_bench_press,dbp_11,327,327,0,0.0,0.0,0.0,1.0
+decline_bench_press,dbp_12,125,125,93,74.4,74.4,0.0,1.0
+decline_bench_press,dbp_2,421,421,12,2.85,2.85,0.0,1.0
+decline_bench_press,dbp_3,201,201,8,3.98,3.98,0.0,1.0
+decline_bench_press,dbp_5,801,801,436,54.43,54.43,0.0,1.0
+decline_bench_press,dbp_6,758,758,32,4.22,4.22,0.0,1.0
+decline_bench_press,dbp_7,718,718,174,24.23,24.23,0.0,1.0
+decline_bench_press,dbp_8,68,68,1,1.47,1.47,0.0,1.0
+decline_bench_press,dbp_9,192,192,24,12.5,12.5,0.0,1.0
+hammer_curl,hammer curl_1,394,394,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_10,84,84,34,40.48,40.48,0.0,1.0
+hammer_curl,hammer curl_11,528,528,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_12,93,93,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_13,291,291,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_14,51,51,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_15,114,114,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_16,303,303,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_17,323,323,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_18,93,93,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_19,315,315,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_2,381,381,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_3,491,491,1,0.2,0.2,0.0,1.0
+hammer_curl,hammer curl_4,439,439,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_5,430,430,1,0.23,0.23,0.0,1.0
+hammer_curl,hammer curl_6,366,366,1,0.27,0.27,0.0,1.0
+hammer_curl,hammer curl_7,480,480,0,0.0,0.0,0.0,1.0
+hammer_curl,hammer curl_8,249,249,28,11.24,11.24,0.0,1.0
+hammer_curl,hammer curl_9,141,141,74,52.48,52.48,0.0,1.0
+hip_thrust,Barbell_Hip_Thrust_Tutorial__gluteworkout_AdobeExpress,120,120,15,12.5,12.5,0.0,1.0
+hip_thrust,hip thrust_1,411,411,111,27.01,27.01,0.0,1.0
+hip_thrust,hip thrust_10,381,381,0,0.0,0.0,0.0,1.0
+hip_thrust,hip thrust_11,105,105,2,1.9,1.9,0.0,1.0
+hip_thrust,hip thrust_12,267,267,0,0.0,0.0,0.0,1.0
+hip_thrust,hip thrust_13,144,144,21,14.58,14.58,0.0,1.0
+hip_thrust,hip thrust_14,363,363,0,0.0,0.0,0.0,1.0
+hip_thrust,hip thrust_15,540,540,0,0.0,0.0,0.0,1.0
+hip_thrust,hip thrust_16,153,153,5,3.27,3.27,0.0,1.0
+hip_thrust,hip thrust_17,73,73,0,0.0,0.0,0.0,1.0
+hip_thrust,hip thrust_2,487,487,135,27.72,27.72,0.0,1.0
+hip_thrust,hip thrust_3,455,455,63,13.85,13.85,0.0,1.0
+hip_thrust,hip thrust_4,547,547,1,0.18,0.18,0.0,1.0
+hip_thrust,hip thrust_5,1012,1012,60,5.93,5.93,0.0,1.0
+hip_thrust,hip thrust_6,113,113,5,4.42,4.42,0.0,1.0
+hip_thrust,hip thrust_7,299,299,2,0.67,0.67,0.0,1.0
+hip_thrust,hip thrust_8,150,150,0,0.0,0.0,0.0,1.0
+hip_thrust,hip thrust_9,389,389,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_1,120,120,17,14.17,14.17,0.0,1.0
+incline_bench_press,incline bench press_10,65,65,2,3.08,3.08,0.0,1.0
+incline_bench_press,incline bench press_11,52,52,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_12,65,65,37,56.92,56.92,0.0,1.0
+incline_bench_press,incline bench press_13,47,47,19,40.43,40.43,0.0,1.0
+incline_bench_press,incline bench press_14,74,74,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_15,87,87,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_16,62,62,26,41.94,41.94,0.0,1.0
+incline_bench_press,incline bench press_17,75,75,3,4.0,4.0,0.0,1.0
+incline_bench_press,incline bench press_18,110,110,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_19,85,85,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_2,62,62,4,6.45,6.45,0.0,1.0
+incline_bench_press,incline bench press_20,93,93,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_21,94,94,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_22,72,72,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_23,99,99,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_24,78,78,1,1.28,1.28,0.0,1.0
+incline_bench_press,incline bench press_25,74,74,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_26,989,989,82,8.29,8.29,0.0,1.0
+incline_bench_press,incline bench press_27,747,747,198,26.51,26.51,0.0,1.0
+incline_bench_press,incline bench press_28,792,792,155,19.57,19.57,0.0,1.0
+incline_bench_press,incline bench press_29,137,137,4,2.92,2.92,0.0,1.0
+incline_bench_press,incline bench press_3,46,46,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_30,887,887,75,8.46,8.46,0.0,1.0
+incline_bench_press,incline bench press_31,725,725,137,18.9,18.9,0.0,1.0
+incline_bench_press,incline bench press_32,937,937,172,18.36,18.36,0.0,1.0
+incline_bench_press,incline bench press_33,72,72,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_4,53,53,8,15.09,15.09,0.0,1.0
+incline_bench_press,incline bench press_5,40,40,11,27.5,27.5,0.0,1.0
+incline_bench_press,incline bench press_6,111,111,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_7,40,40,1,2.5,2.5,0.0,1.0
+incline_bench_press,incline bench press_8,45,45,0,0.0,0.0,0.0,1.0
+incline_bench_press,incline bench press_9,71,71,22,30.99,30.99,0.0,1.0
+lat_pulldown,lat pulldown_1,101,101,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_10,131,131,6,4.58,4.58,0.0,1.0
+lat_pulldown,lat pulldown_11,61,61,9,14.75,14.75,0.0,1.0
+lat_pulldown,lat pulldown_12,160,160,15,9.38,9.38,0.0,1.0
+lat_pulldown,lat pulldown_13,38,38,2,5.26,5.26,0.0,1.0
+lat_pulldown,lat pulldown_14,109,109,6,5.5,5.5,0.0,1.0
+lat_pulldown,lat pulldown_15,150,150,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_16,101,101,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_17,70,70,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_18,70,70,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_19,72,72,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_2,74,74,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_20,74,74,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_21,60,60,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_22,72,72,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_23,106,106,30,28.3,28.3,0.0,1.0
+lat_pulldown,lat pulldown_24,74,74,28,37.84,37.84,0.0,1.0
+lat_pulldown,lat pulldown_25,98,98,92,93.88,93.88,0.0,1.0
+lat_pulldown,lat pulldown_26,158,158,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_27,350,350,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_28,97,97,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_29,126,126,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_3,69,69,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_30,263,263,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_31,134,134,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_32,106,106,22,20.75,20.75,0.0,1.0
+lat_pulldown,lat pulldown_33,58,58,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_34,79,79,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_35,62,62,1,1.61,1.61,0.0,1.0
+lat_pulldown,lat pulldown_36,79,79,6,7.59,7.59,0.0,1.0
+lat_pulldown,lat pulldown_37,103,103,18,17.48,17.48,0.0,1.0
+lat_pulldown,lat pulldown_38,96,96,7,7.29,7.29,0.0,1.0
+lat_pulldown,lat pulldown_39,69,69,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_4,65,65,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_40,240,240,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_41,159,159,4,2.52,2.52,0.0,1.0
+lat_pulldown,lat pulldown_42,149,149,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_43,153,153,1,0.65,0.65,0.0,1.0
+lat_pulldown,lat pulldown_44,117,117,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_45,222,222,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_46,305,305,1,0.33,0.33,0.0,1.0
+lat_pulldown,lat pulldown_47,87,87,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_48,287,287,14,4.88,4.88,0.0,1.0
+lat_pulldown,lat pulldown_49,258,258,4,1.55,1.55,0.0,1.0
+lat_pulldown,lat pulldown_5,68,68,20,29.41,29.41,0.0,1.0
+lat_pulldown,lat pulldown_50,116,116,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_51,77,77,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_6,101,101,100,99.01,99.01,0.0,1.0
+lat_pulldown,lat pulldown_7,150,150,0,0.0,0.0,0.0,1.0
+lat_pulldown,lat pulldown_8,149,149,1,0.67,0.67,0.0,1.0
+lat_pulldown,lat pulldown_9,103,103,12,11.65,11.65,0.0,1.0
+lateral_raise,lateral raise_1,421,421,2,0.48,0.48,0.0,1.0
+lateral_raise,lateral raise_10,149,149,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_11,278,278,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_12,98,98,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_13,110,110,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_14,188,188,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_15,89,89,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_16,120,120,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_17,171,171,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_18,81,81,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_19,120,120,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_2,395,395,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_20,99,99,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_21,77,77,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_22,86,86,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_23,87,87,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_24,175,175,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_25,166,166,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_26,245,245,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_27,180,180,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_28,271,271,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_29,188,188,2,1.06,1.06,0.0,1.0
+lateral_raise,lateral raise_3,432,432,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_30,216,216,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_31,294,294,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_32,294,294,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_33,372,372,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_34,261,261,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_35,275,275,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_36,212,212,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_37,333,333,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_4,458,458,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_5,585,585,4,0.68,0.68,0.0,1.0
+lateral_raise,lateral raise_6,550,550,8,1.45,1.45,0.0,1.0
+lateral_raise,lateral raise_7,60,60,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_8,58,58,0,0.0,0.0,0.0,1.0
+lateral_raise,lateral raise_9,166,166,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_1,410,410,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_10,171,171,53,30.99,30.99,0.0,1.0
+leg_extension,leg extension_11,116,116,19,16.38,16.38,0.0,1.0
+leg_extension,leg extension_12,101,101,6,5.94,5.94,0.0,1.0
+leg_extension,leg extension_13,151,151,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_14,98,98,98,100.0,100.0,nan,nan
+leg_extension,leg extension_15,171,171,35,20.47,20.47,0.0,1.0
+leg_extension,leg extension_16,337,337,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_17,258,258,3,1.16,1.16,0.0,1.0
+leg_extension,leg extension_18,495,495,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_19,96,96,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_2,289,289,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_20,372,372,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_21,141,141,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_22,186,186,163,87.63,87.63,0.0,1.0
+leg_extension,leg extension_23,177,177,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_24,219,219,36,16.44,16.44,0.0,1.0
+leg_extension,leg extension_25,207,207,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_3,365,365,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_4,371,371,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_5,378,378,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_6,373,373,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_7,74,74,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_8,161,161,0,0.0,0.0,0.0,1.0
+leg_extension,leg extension_9,55,55,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_1,410,410,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_10,187,187,4,2.14,2.14,0.0,1.0
+leg_raises,leg raises_11,248,248,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_12,190,190,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_13,181,181,5,2.76,2.76,0.0,1.0
+leg_raises,leg raises_14,295,295,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_15,150,150,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_16,219,219,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_17,325,325,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_18,144,144,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_19,212,212,77,36.32,36.32,0.0,1.0
+leg_raises,leg raises_2,444,444,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_20,67,67,12,17.91,17.91,0.0,1.0
+leg_raises,leg raises_21,60,60,4,6.67,6.67,0.0,1.0
+leg_raises,leg raises_3,361,361,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_4,225,225,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_5,474,474,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_6,351,351,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_7,354,354,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_8,340,340,0,0.0,0.0,0.0,1.0
+leg_raises,leg raises_9,211,211,0,0.0,0.0,0.0,1.0
+plank,plank_1,1104,1104,3,0.27,0.27,0.0,1.0
+plank,plank_2,333,333,18,5.41,5.41,0.0,1.0
+plank,plank_3,77,77,0,0.0,0.0,0.0,1.0
+plank,plank_4,117,117,0,0.0,0.0,0.0,1.0
+plank,plank_5,752,752,0,0.0,0.0,0.0,1.0
+plank,plank_6,664,664,0,0.0,0.0,0.0,1.0
+plank,plank_7,6840,6840,3,0.04,0.04,0.0,1.0
+pull_up,pull up_1,526,526,0,0.0,0.0,0.0,1.0
+pull_up,pull up_10,243,243,0,0.0,0.0,0.0,1.0
+pull_up,pull up_11,220,220,0,0.0,0.0,0.0,1.0
+pull_up,pull up_12,195,195,1,0.51,0.51,0.0,1.0
+pull_up,pull up_13,402,402,0,0.0,0.0,0.0,1.0
+pull_up,pull up_14,202,202,0,0.0,0.0,0.0,1.0
+pull_up,pull up_15,165,165,17,10.3,10.3,0.0,1.0
+pull_up,pull up_16,58,58,14,24.14,24.14,0.0,1.0
+pull_up,pull up_17,75,75,15,20.0,20.0,0.0,1.0
+pull_up,pull up_18,86,86,1,1.16,1.16,0.0,1.0
+pull_up,pull up_19,46,46,3,6.52,6.52,0.0,1.0
+pull_up,pull up_2,434,434,0,0.0,0.0,0.0,1.0
+pull_up,pull up_20,243,243,0,0.0,0.0,0.0,1.0
+pull_up,pull up_21,255,255,0,0.0,0.0,0.0,1.0
+pull_up,pull up_22,210,210,26,12.38,12.38,0.0,1.0
+pull_up,pull up_23,126,126,0,0.0,0.0,0.0,1.0
+pull_up,pull up_24,93,93,10,10.75,10.75,0.0,1.0
+pull_up,pull up_25,81,81,16,19.75,19.75,0.0,1.0
+pull_up,pull up_26,90,90,27,30.0,30.0,0.0,1.0
+pull_up,pull up_3,1132,1132,0,0.0,0.0,0.0,1.0
+pull_up,pull up_4,575,575,0,0.0,0.0,0.0,1.0
+pull_up,pull up_5,145,145,47,32.41,32.41,0.0,1.0
+pull_up,pull up_6,308,308,17,5.52,5.52,0.0,1.0
+pull_up,pull up_7,270,270,0,0.0,0.0,0.0,1.0
+pull_up,pull up_8,140,140,1,0.71,0.71,0.0,1.0
+pull_up,pull up_9,365,365,0,0.0,0.0,0.0,1.0
+push_up,push-up_1,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_10,150,150,3,2.0,2.0,0.0,1.0
+push_up,push-up_11,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_12,150,150,2,1.33,1.33,0.0,1.0
+push_up,push-up_13,150,150,13,8.67,8.67,0.0,1.0
+push_up,push-up_14,150,150,2,1.33,1.33,0.0,1.0
+push_up,push-up_15,83,83,0,0.0,0.0,0.0,1.0
+push_up,push-up_16,140,140,0,0.0,0.0,0.0,1.0
+push_up,push-up_17,91,91,9,9.89,9.89,0.0,1.0
+push_up,push-up_18,70,70,0,0.0,0.0,0.0,1.0
+push_up,push-up_19,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_2,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_20,150,150,10,6.67,6.67,0.0,1.0
+push_up,push-up_21,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_22,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_23,116,116,0,0.0,0.0,0.0,1.0
+push_up,push-up_24,126,126,0,0.0,0.0,0.0,1.0
+push_up,push-up_25,98,98,5,5.1,5.1,0.0,1.0
+push_up,push-up_26,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_27,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_28,113,113,1,0.88,0.88,0.0,1.0
+push_up,push-up_29,150,150,3,2.0,2.0,0.0,1.0
+push_up,push-up_3,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_30,140,140,16,11.43,11.43,0.0,1.0
+push_up,push-up_31,150,150,9,6.0,6.0,0.0,1.0
+push_up,push-up_32,150,150,23,15.33,15.33,0.0,1.0
+push_up,push-up_33,146,146,0,0.0,0.0,0.0,1.0
+push_up,push-up_34,114,114,2,1.75,1.75,0.0,1.0
+push_up,push-up_35,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_36,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_37,149,149,2,1.34,1.34,0.0,1.0
+push_up,push-up_38,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_39,145,145,0,0.0,0.0,0.0,1.0
+push_up,push-up_4,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_40,150,150,14,9.33,9.33,0.0,1.0
+push_up,push-up_41,108,108,0,0.0,0.0,0.0,1.0
+push_up,push-up_42,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_43,82,82,13,15.85,15.85,0.0,1.0
+push_up,push-up_44,113,113,0,0.0,0.0,0.0,1.0
+push_up,push-up_45,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_46,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_47,105,105,0,0.0,0.0,0.0,1.0
+push_up,push-up_48,150,150,25,16.67,16.67,0.0,1.0
+push_up,push-up_49,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_5,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_50,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_51,133,133,0,0.0,0.0,0.0,1.0
+push_up,push-up_52,411,411,27,6.57,6.57,0.0,1.0
+push_up,push-up_53,663,663,1,0.15,0.15,0.0,1.0
+push_up,push-up_54,778,778,82,10.54,10.54,0.0,1.0
+push_up,push-up_55,475,475,89,18.74,18.74,0.0,1.0
+push_up,push-up_56,584,584,111,19.01,19.01,0.0,1.0
+push_up,push-up_6,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_7,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_8,150,150,0,0.0,0.0,0.0,1.0
+push_up,push-up_9,150,150,0,0.0,0.0,0.0,1.0
+romanian_deadlift,romanian deadlift_1,347,347,0,0.0,0.0,0.0,1.0
+romanian_deadlift,romanian deadlift_10,140,140,0,0.0,0.0,0.0,1.0
+romanian_deadlift,romanian deadlift_11,102,102,0,0.0,0.0,0.0,1.0
+romanian_deadlift,romanian deadlift_12,225,225,19,8.44,8.44,0.0,1.0
+romanian_deadlift,romanian deadlift_13,290,290,0,0.0,0.0,0.0,1.0
+romanian_deadlift,romanian deadlift_14,330,330,0,0.0,0.0,0.0,1.0
+romanian_deadlift,romanian deadlift_2,491,491,0,0.0,0.0,0.0,1.0
+romanian_deadlift,romanian deadlift_3,396,396,0,0.0,0.0,0.0,1.0
+romanian_deadlift,romanian deadlift_4,350,350,0,0.0,0.0,0.0,1.0
+romanian_deadlift,romanian deadlift_5,242,242,0,0.0,0.0,0.0,1.0
+romanian_deadlift,romanian deadlift_6,88,88,0,0.0,0.0,0.0,1.0
+romanian_deadlift,romanian deadlift_7,366,366,140,38.25,38.25,0.0,1.0
+romanian_deadlift,romanian deadlift_8,2558,2558,657,25.68,25.68,0.0,1.0
+romanian_deadlift,romanian deadlift_9,618,618,65,10.52,10.52,0.0,1.0
+russian_twist,russian twist_1,1054,1054,4,0.38,0.38,0.0,1.0
+russian_twist,russian twist_10,138,138,0,0.0,0.0,0.0,1.0
+russian_twist,russian twist_11,183,183,0,0.0,0.0,0.0,1.0
+russian_twist,russian twist_12,146,146,0,0.0,0.0,0.0,1.0
+russian_twist,russian twist_13,225,225,0,0.0,0.0,0.0,1.0
+russian_twist,russian twist_2,208,208,0,0.0,0.0,0.0,1.0
+russian_twist,russian twist_3,214,214,0,0.0,0.0,0.0,1.0
+russian_twist,russian twist_4,554,554,0,0.0,0.0,0.0,1.0
+russian_twist,russian twist_5,1445,1445,159,11.0,11.0,0.0,1.0
+russian_twist,russian twist_6,526,526,0,0.0,0.0,0.0,1.0
+russian_twist,russian twist_7,247,247,0,0.0,0.0,0.0,1.0
+russian_twist,russian twist_8,310,310,18,5.81,5.81,0.0,1.0
+russian_twist,russian twist_9,244,244,33,13.52,13.52,0.0,1.0
+shoulder_press,shoulder press_1,513,513,47,9.16,9.16,0.0,1.0
+shoulder_press,shoulder press_10,384,384,0,0.0,0.0,0.0,1.0
+shoulder_press,shoulder press_11,210,210,0,0.0,0.0,0.0,1.0
+shoulder_press,shoulder press_12,272,272,0,0.0,0.0,0.0,1.0
+shoulder_press,shoulder press_13,204,204,0,0.0,0.0,0.0,1.0
+shoulder_press,shoulder press_14,183,183,4,2.19,2.19,0.0,1.0
+shoulder_press,shoulder press_15,288,288,0,0.0,0.0,0.0,1.0
+shoulder_press,shoulder press_16,312,312,0,0.0,0.0,0.0,1.0
+shoulder_press,shoulder press_17,249,249,0,0.0,0.0,0.0,1.0
+shoulder_press,shoulder press_2,585,585,0,0.0,0.0,0.0,1.0
+shoulder_press,shoulder press_3,396,396,0,0.0,0.0,0.0,1.0
+shoulder_press,shoulder press_4,420,420,114,27.14,27.14,0.0,1.0
+shoulder_press,shoulder press_5,292,292,0,0.0,0.0,0.0,1.0
+shoulder_press,shoulder press_6,156,156,5,3.21,3.21,0.0,1.0
+shoulder_press,shoulder press_7,315,315,0,0.0,0.0,0.0,1.0
+shoulder_press,shoulder press_8,118,118,3,2.54,2.54,0.0,1.0
+shoulder_press,shoulder press_9,270,270,0,0.0,0.0,0.0,1.0
+squat,squat_1,587,587,10,1.7,1.7,0.0,1.0
+squat,squat_10,175,175,0,0.0,0.0,0.0,1.0
+squat,squat_11,144,144,1,0.69,0.69,0.0,1.0
+squat,squat_12,113,113,0,0.0,0.0,0.0,1.0
+squat,squat_13,130,130,0,0.0,0.0,0.0,1.0
+squat,squat_14,101,101,0,0.0,0.0,0.0,1.0
+squat,squat_15,280,280,0,0.0,0.0,0.0,1.0
+squat,squat_16,47,47,0,0.0,0.0,0.0,1.0
+squat,squat_17,110,110,0,0.0,0.0,0.0,1.0
+squat,squat_18,93,93,0,0.0,0.0,0.0,1.0
+squat,squat_19,143,143,0,0.0,0.0,0.0,1.0
+squat,squat_2,430,430,0,0.0,0.0,0.0,1.0
+squat,squat_20,233,233,0,0.0,0.0,0.0,1.0
+squat,squat_21,348,348,13,3.74,3.74,0.0,1.0
+squat,squat_22,380,380,10,2.63,2.63,0.0,1.0
+squat,squat_23,432,432,27,6.25,6.25,0.0,1.0
+squat,squat_24,198,198,5,2.53,2.53,0.0,1.0
+squat,squat_25,338,338,0,0.0,0.0,0.0,1.0
+squat,squat_26,368,368,0,0.0,0.0,0.0,1.0
+squat,squat_27,647,647,0,0.0,0.0,0.0,1.0
+squat,squat_28,378,378,0,0.0,0.0,0.0,1.0
+squat,squat_29,55,55,0,0.0,0.0,0.0,1.0
+squat,squat_3,639,639,0,0.0,0.0,0.0,1.0
+squat,squat_4,600,600,1,0.17,0.17,0.0,1.0
+squat,squat_5,656,656,0,0.0,0.0,0.0,1.0
+squat,squat_6,664,664,2,0.3,0.3,0.0,1.0
+squat,squat_7,58,58,0,0.0,0.0,0.0,1.0
+squat,squat_8,101,101,0,0.0,0.0,0.0,1.0
+squat,squat_9,72,72,1,1.39,1.39,0.0,1.0
+t_bar_row,t bar row_1,334,334,11,3.29,3.29,0.0,1.0
+t_bar_row,t bar row_10,125,125,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_11,124,124,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_12,228,228,1,0.44,0.44,0.0,1.0
+t_bar_row,t bar row_13,86,86,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_14,139,139,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_15,142,142,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_16,480,480,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_17,390,390,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_18,393,393,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_19,558,558,18,3.23,3.23,0.0,1.0
+t_bar_row,t bar row_2,514,514,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_20,752,752,14,1.86,1.86,0.0,1.0
+t_bar_row,t bar row_21,423,423,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_3,414,414,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_4,445,445,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_5,445,445,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_6,404,404,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_7,503,503,1,0.2,0.2,0.0,1.0
+t_bar_row,t bar row_8,142,142,0,0.0,0.0,0.0,1.0
+t_bar_row,t bar row_9,175,175,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_1,594,594,1,0.17,0.17,0.0,1.0
+tricep_dips,tricep dips_10,447,447,1,0.22,0.22,0.0,1.0
+tricep_dips,tricep dips_11,369,369,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_12,55,55,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_13,110,110,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_14,162,162,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_15,195,195,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_16,324,324,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_17,669,669,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_18,606,606,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_19,501,501,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_2,799,799,21,2.63,2.63,0.0,1.0
+tricep_dips,tricep dips_20,297,297,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_3,494,494,58,11.74,11.74,0.0,1.0
+tricep_dips,tricep dips_4,191,191,74,38.74,38.74,0.0,1.0
+tricep_dips,tricep dips_5,348,348,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_6,333,333,0,0.0,0.0,0.0,1.0
+tricep_dips,tricep dips_7,321,321,14,4.36,4.36,0.0,1.0
+tricep_dips,tricep dips_8,174,174,12,6.9,6.9,0.0,1.0
+tricep_dips,tricep dips_9,390,390,37,9.49,9.49,0.0,1.0
+tricep_pushdown,tricep pushdown_1,79,79,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_10,90,90,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_11,91,91,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_12,98,98,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_13,65,65,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_14,52,52,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_15,59,59,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_16,87,87,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_17,74,74,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_18,91,91,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_19,97,97,4,4.12,4.12,0.0,1.0
+tricep_pushdown,tricep pushdown_2,77,77,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_20,57,57,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_21,50,50,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_22,67,67,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_23,64,64,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_24,87,87,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_25,70,70,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_26,74,74,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_27,78,78,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_28,90,90,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_29,83,83,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_3,66,66,1,1.52,1.52,0.0,1.0
+tricep_pushdown,tricep pushdown_30,91,91,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_31,76,76,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_32,85,85,6,7.06,7.06,0.0,1.0
+tricep_pushdown,tricep pushdown_33,73,73,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_34,61,61,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_35,60,60,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_36,55,55,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_37,41,41,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_38,102,102,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_39,209,209,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_4,56,56,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_40,426,426,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_41,222,222,25,11.26,11.26,0.0,1.0
+tricep_pushdown,tricep pushdown_42,471,471,265,56.26,56.26,0.0,1.0
+tricep_pushdown,tricep pushdown_43,194,194,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_44,180,180,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_45,201,201,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_46,225,225,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_47,99,99,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_48,257,257,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_49,468,468,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_5,57,57,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_50,192,192,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_6,70,70,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_7,90,90,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_8,78,78,0,0.0,0.0,0.0,1.0
+tricep_pushdown,tricep pushdown_9,30,30,0,0.0,0.0,0.0,1.0

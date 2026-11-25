@@ -1,0 +1,202 @@
+class,video,camera_view_hint,suggested_subject_id,group_size,group_classes,own_group_sim,best_other_group_sim,margin,confidence,nn1,nn2,nn3,nn1_sim,nn2_sim,nn3_sim
+hammer_curl,hammer curl_8,front_or_back,G006,7.0,2.0,0.852,0.814,0.038,low,hammer_curl/hammer curl_10,hammer_curl/hammer curl_9,tricep_pushdown/tricep pushdown_44,0.912,0.895,0.843
+tricep_pushdown,tricep pushdown_41,oblique,G006,7.0,2.0,0.838,0.795,0.044,low,tricep_pushdown/tricep pushdown_42,lateral_raise/lateral raise_26,hammer_curl/hammer curl_10,0.87,0.851,0.842
+tricep_pushdown,tricep pushdown_42,oblique,G006,7.0,2.0,0.839,0.824,0.014,low,tricep_pushdown/tricep pushdown_41,lateral_raise/lateral raise_15,hammer_curl/hammer curl_9,0.87,0.865,0.862
+tricep_pushdown,tricep pushdown_43,side,G006,7.0,2.0,0.816,0.785,0.03,low,tricep_pushdown/tricep pushdown_44,tricep_pushdown/tricep pushdown_41,hammer_curl/hammer curl_10,0.848,0.824,0.82
+tricep_pushdown,tricep pushdown_44,front_or_back,G006,7.0,2.0,0.831,0.804,0.026,low,tricep_pushdown/tricep pushdown_43,hammer_curl/hammer curl_8,hammer_curl/hammer curl_10,0.848,0.843,0.837
+lat_pulldown,lat pulldown_47,side,G008,7.0,1.0,0.839,0.813,0.026,low,lat_pulldown/lat pulldown_49,lat_pulldown/lat pulldown_42,lat_pulldown/lat pulldown_46,0.877,0.856,0.853
+bench_press,bench press_16,side,G011,6.0,2.0,0.813,0.78,0.033,low,incline_bench_press/incline bench press_31,incline_bench_press/incline bench press_32,incline_bench_press/incline bench press_28,0.839,0.836,0.801
+incline_bench_press,incline bench press_27,front_or_back,G011,6.0,2.0,0.79,0.806,-0.016,low,incline_bench_press/incline bench press_31,incline_bench_press/incline bench press_5,bench_press/bench press_7,0.873,0.814,0.806
+incline_bench_press,incline bench press_30,oblique,G011,6.0,2.0,0.806,0.79,0.016,low,incline_bench_press/incline bench press_32,incline_bench_press/incline bench press_28,decline_bench_press/dbp_8,0.866,0.851,0.812
+incline_bench_press,incline bench press_31,oblique,G011,6.0,2.0,0.85,0.806,0.045,low,incline_bench_press/incline bench press_27,incline_bench_press/incline bench press_28,incline_bench_press/incline bench press_32,0.873,0.867,0.866
+incline_bench_press,incline bench press_32,front_or_back,G011,6.0,2.0,0.858,0.809,0.049,low,incline_bench_press/incline bench press_28,incline_bench_press/incline bench press_30,incline_bench_press/incline bench press_31,0.937,0.866,0.866
+hammer_curl,hammer curl_2,oblique,G015,6.0,2.0,0.835,0.84,-0.005,low,lateral_raise/lateral raise_1,hammer_curl/hammer curl_5,hammer_curl/hammer curl_1,0.897,0.851,0.84
+lateral_raise,lateral raise_1,front_or_back,G015,6.0,2.0,0.852,0.812,0.04,low,hammer_curl/hammer curl_2,lateral_raise/lateral raise_4,lateral_raise/lateral raise_2,0.897,0.889,0.855
+lateral_raise,lateral raise_2,oblique,G015,6.0,2.0,0.812,0.784,0.028,low,lateral_raise/lateral raise_5,lateral_raise/lateral raise_1,hammer_curl/hammer curl_2,0.861,0.855,0.827
+lateral_raise,lateral raise_4,front_or_back,G015,6.0,2.0,0.839,0.801,0.038,low,lateral_raise/lateral raise_1,lateral_raise/lateral raise_5,hammer_curl/hammer curl_5,0.889,0.844,0.842
+lateral_raise,lateral raise_5,oblique,G015,6.0,2.0,0.818,0.775,0.043,low,lateral_raise/lateral raise_2,lateral_raise/lateral raise_4,hammer_curl/hammer curl_5,0.861,0.844,0.824
+tricep_dips,tricep dips_17,oblique,G016,6.0,2.0,0.85,0.817,0.033,low,tricep_dips/tricep dips_18,tricep_dips/tricep dips_19,lat_pulldown/lat pulldown_17,0.933,0.856,0.829
+tricep_dips,tricep dips_18,oblique,G016,6.0,2.0,0.863,0.841,0.022,low,tricep_dips/tricep dips_17,tricep_dips/tricep dips_19,tricep_dips/tricep dips_16,0.933,0.89,0.841
+tricep_dips,tricep dips_19,front_or_back,G016,6.0,2.0,0.834,0.786,0.048,low,tricep_dips/tricep dips_18,tricep_dips/tricep dips_17,lat_pulldown/lat pulldown_2,0.89,0.856,0.811
+lat_pulldown,lat pulldown_32,oblique,G017,6.0,1.0,0.864,0.833,0.031,low,lat_pulldown/lat pulldown_37,lat_pulldown/lat pulldown_36,lat_pulldown/lat pulldown_35,0.947,0.893,0.881
+lat_pulldown,lat pulldown_37,oblique,G017,6.0,1.0,0.859,0.827,0.032,low,lat_pulldown/lat pulldown_32,lat_pulldown/lat pulldown_36,lat_pulldown/lat pulldown_35,0.947,0.89,0.883
+lateral_raise,lateral raise_25,oblique,G018,6.0,1.0,0.853,0.837,0.017,low,lateral_raise/lateral raise_22,lateral_raise/lateral raise_28,lateral_raise/lateral raise_27,0.902,0.888,0.859
+lateral_raise,lateral raise_16,side,G021,5.0,2.0,0.806,0.805,0.0,low,barbell_biceps_curl/barbell biceps curl_62,lateral_raise/lateral raise_24,lateral_raise/lateral raise_30,0.827,0.825,0.821
+romanian_deadlift,romanian deadlift_7,oblique,G024,5.0,2.0,0.863,0.823,0.04,low,romanian_deadlift/romanian deadlift_8,romanian_deadlift/romanian deadlift_9,squat/squat_12,0.912,0.856,0.852
+romanian_deadlift,romanian deadlift_9,side,G024,5.0,2.0,0.831,0.801,0.031,low,romanian_deadlift/romanian deadlift_7,romanian_deadlift/romanian deadlift_8,squat/squat_10,0.856,0.837,0.832
+t_bar_row,t bar row_3,oblique,G026,5.0,1.0,0.815,0.808,0.007,low,t_bar_row/t bar row_6,t_bar_row/t bar row_1,t_bar_row/t bar row_4,0.835,0.823,0.812
+tricep_pushdown,tricep pushdown_3,front_or_back,G027,5.0,1.0,0.867,0.819,0.049,low,tricep_pushdown/tricep pushdown_8,tricep_pushdown/tricep pushdown_7,tricep_pushdown/tricep pushdown_37,0.937,0.902,0.852
+decline_bench_press,dbp_7,oblique,G030,4.0,1.0,0.828,0.794,0.035,low,decline_bench_press/dbp_6,decline_bench_press/dbp_2,decline_bench_press/dbp_3,0.853,0.827,0.804
+lat_pulldown,lat pulldown_39,front_or_back,G033,4.0,2.0,0.803,0.794,0.009,low,lateral_raise/lateral raise_11,lat_pulldown/lat pulldown_34,lat_pulldown/lat pulldown_32,0.841,0.822,0.8
+leg_extension,leg extension_14,,G034,4.0,1.0,0.805,0.759,0.046,low,leg_extension/leg extension_10,leg_extension/leg extension_11,leg_extension/leg extension_15,0.831,0.821,0.764
+push_up,push-up_22,side,G037,4.0,1.0,0.804,0.783,0.021,low,push_up/push-up_24,push_up/push-up_16,push_up/push-up_19,0.812,0.808,0.802
+tricep_pushdown,tricep pushdown_50,side,G044,4.0,1.0,0.867,0.831,0.036,low,tricep_pushdown/tricep pushdown_48,tricep_pushdown/tricep pushdown_47,tricep_pushdown/tricep pushdown_49,0.913,0.845,0.844
+barbell_biceps_curl,barbell biceps curl_1,front_or_back,G045,3.0,1.0,0.866,0.828,0.038,low,barbell_biceps_curl/barbell biceps curl_8,barbell_biceps_curl/barbell biceps curl_7,barbell_biceps_curl/barbell biceps curl_10,0.887,0.849,0.844
+bench_press,bench press_57,side,G047,3.0,2.0,0.825,0.794,0.031,low,incline_bench_press/incline bench press_14,incline_bench_press/incline bench press_30,incline_bench_press/incline bench press_1,0.849,0.803,0.8
+incline_bench_press,incline bench press_6,oblique,G048,3.0,3.0,0.833,0.809,0.024,low,bench_press/bench press_58,squat/squat_13,bench_press/bench press_1,0.851,0.816,0.815
+squat,squat_13,front_or_back,G048,3.0,3.0,0.81,0.773,0.037,low,incline_bench_press/incline bench press_6,bench_press/bench press_58,squat/squat_8,0.816,0.805,0.789
+chest_fly_machine,chest fly machine_16,front_or_back,G049,3.0,1.0,0.806,0.789,0.017,low,chest_fly_machine/chest fly machine_18,chest_fly_machine/chest fly machine_17,chest_fly_machine/chest fly machine_15,0.81,0.802,0.789
+incline_bench_press,incline bench press_15,side,G053,3.0,1.0,0.838,0.808,0.03,low,incline_bench_press/incline bench press_11,incline_bench_press/incline bench press_10,incline_bench_press/incline bench press_17,0.847,0.828,0.809
+lat_pulldown,lat pulldown_26,front_or_back,G057,3.0,1.0,0.804,0.801,0.003,low,shoulder_press/shoulder press_14,lat_pulldown/lat pulldown_27,shoulder_press/shoulder press_13,0.816,0.813,0.81
+leg_raises,leg raises_9,oblique,G059,3.0,1.0,0.84,0.802,0.038,low,leg_raises/leg raises_12,leg_raises/leg raises_10,leg_raises/leg raises_11,0.84,0.839,0.828
+push_up,push-up_28,front_or_back,G064,3.0,1.0,0.8,0.772,0.028,low,push_up/push-up_34,push_up/push-up_30,push_up/push-up_29,0.806,0.795,0.772
+push_up,push-up_34,front_or_back,G064,3.0,1.0,0.851,0.824,0.027,low,push_up/push-up_30,push_up/push-up_31,push_up/push-up_28,0.896,0.824,0.806
+barbell_biceps_curl,barbell biceps curl_12,front_or_back,G074,2.0,1.0,0.817,0.787,0.03,low,squat/squat_12,barbell_biceps_curl/barbell biceps curl_7,romanian_deadlift/romanian deadlift_7,0.824,0.817,0.814
+barbell_biceps_curl,barbell biceps curl_7,front_or_back,G074,2.0,1.0,0.817,0.774,0.042,low,barbell_biceps_curl/barbell biceps curl_1,deadlift/deadlift_20,deadlift/deadlift_21,0.849,0.831,0.826
+barbell_biceps_curl,barbell biceps curl_40,oblique,G075,2.0,1.0,0.803,0.781,0.023,low,barbell_biceps_curl/barbell biceps curl_3,barbell_biceps_curl/barbell biceps curl_13,barbell_biceps_curl/barbell biceps curl_2,0.808,0.803,0.754
+barbell_biceps_curl,barbell biceps curl_53,oblique,G081,2.0,1.0,0.82,0.782,0.039,low,barbell_biceps_curl/barbell biceps curl_56,barbell_biceps_curl/barbell biceps curl_59,barbell_biceps_curl/barbell biceps curl_52,0.82,0.782,0.777
+bench_press,bench press_7,front_or_back,G094,2.0,2.0,0.804,0.776,0.028,low,incline_bench_press/incline bench press_27,incline_bench_press/incline bench press_33,incline_bench_press/incline bench press_31,0.806,0.804,0.779
+incline_bench_press,incline bench press_33,front_or_back,G094,2.0,2.0,0.804,0.797,0.007,low,bench_press/bench press_7,incline_bench_press/incline bench press_3,incline_bench_press/incline bench press_31,0.804,0.797,0.782
+incline_bench_press,incline bench press_13,side,G108,2.0,1.0,0.807,0.795,0.013,low,incline_bench_press/incline bench press_12,lat_pulldown/lat pulldown_41,incline_bench_press/incline bench press_7,0.807,0.795,0.788
+incline_bench_press,incline bench press_7,oblique,G112,2.0,1.0,0.801,0.768,0.033,low,incline_bench_press/incline bench press_8,incline_bench_press/incline bench press_13,incline_bench_press/incline bench press_24,0.801,0.788,0.788
+incline_bench_press,incline bench press_8,oblique,G112,2.0,1.0,0.801,0.784,0.016,low,incline_bench_press/incline bench press_7,incline_bench_press/incline bench press_17,incline_bench_press/incline bench press_9,0.801,0.792,0.784
+lateral_raise,lateral raise_28,front_or_back,G115,2.0,1.0,0.884,0.837,0.047,low,lateral_raise/lateral raise_25,lateral_raise/lateral raise_18,lateral_raise/lateral raise_22,0.888,0.884,0.831
+leg_raises,leg raises_21,front_or_back,G124,2.0,1.0,0.833,0.826,0.008,low,leg_raises/leg raises_20,lat_pulldown/lat pulldown_51,leg_raises/leg raises_18,0.833,0.826,0.78
+pull_up,pull up_14,front_or_back,G127,2.0,1.0,0.847,0.799,0.049,low,pull_up/pull up_18,pull_up/pull up_15,leg_raises/leg raises_10,0.847,0.799,0.736
+push_up,push-up_19,side,G128,2.0,1.0,0.836,0.825,0.011,low,push_up/push-up_21,push_up/push-up_26,push_up/push-up_27,0.836,0.83,0.82
+push_up,push-up_54,front_or_back,G134,2.0,1.0,0.824,0.8,0.025,low,push_up/push-up_56,push_up/push-up_55,push_up/push-up_52,0.824,0.802,0.798
+squat,squat_12,oblique,G144,2.0,1.0,0.827,0.813,0.015,low,romanian_deadlift/romanian deadlift_7,squat/squat_29,squat/squat_9,0.852,0.83,0.827
+tricep_dips,tricep dips_3,front_or_back,G149,2.0,1.0,0.825,0.78,0.045,low,tricep_dips/tricep dips_4,leg_raises/leg raises_1,tricep_dips/tricep dips_2,0.825,0.783,0.78
+barbell_biceps_curl,barbell biceps curl_4,oblique,G161,1.0,1.0,,0.744,,low,barbell_biceps_curl/barbell biceps curl_5,lateral_raise/lateral raise_28,tricep_pushdown/tricep pushdown_28,0.744,0.728,0.726
+barbell_biceps_curl,barbell biceps curl_41,front_or_back,G162,1.0,1.0,,0.769,,low,barbell_biceps_curl/barbell biceps curl_43,shoulder_press/shoulder press_12,barbell_biceps_curl/barbell biceps curl_52,0.769,0.737,0.724
+barbell_biceps_curl,barbell biceps curl_43,front_or_back,G163,1.0,1.0,,0.769,,low,barbell_biceps_curl/barbell biceps curl_41,barbell_biceps_curl/barbell biceps curl_1,romanian_deadlift/romanian deadlift_9,0.769,0.736,0.72
+barbell_biceps_curl,barbell biceps curl_45,front_or_back,G164,1.0,1.0,,0.682,,low,deadlift/deadlift_13,tricep_pushdown/tricep pushdown_23,deadlift/deadlift_20,0.699,0.69,0.684
+barbell_biceps_curl,barbell biceps curl_47,front_or_back,G165,1.0,1.0,,0.764,,low,barbell_biceps_curl/barbell biceps curl_48,barbell_biceps_curl/barbell biceps curl_55,pull_up/pull up_15,0.769,0.764,0.739
+barbell_biceps_curl,barbell biceps curl_5,front_or_back,G166,1.0,1.0,,0.744,,low,barbell_biceps_curl/barbell biceps curl_4,barbell_biceps_curl/barbell biceps curl_1,tricep_pushdown/tricep pushdown_28,0.744,0.696,0.687
+barbell_biceps_curl,barbell biceps curl_52,front_or_back,G167,1.0,1.0,,0.75,,low,barbell_biceps_curl/barbell biceps curl_53,barbell_biceps_curl/barbell biceps curl_59,barbell_biceps_curl/barbell biceps curl_41,0.777,0.73,0.724
+barbell_biceps_curl,barbell biceps curl_55,front_or_back,G168,1.0,1.0,,0.764,,low,deadlift/deadlift_13,deadlift/deadlift_20,deadlift/deadlift_21,0.789,0.781,0.776
+barbell_biceps_curl,barbell biceps curl_58,oblique,G169,1.0,1.0,,0.744,,low,barbell_biceps_curl/barbell biceps curl_60,barbell_biceps_curl/barbell biceps curl_54,lateral_raise/lateral raise_15,0.796,0.77,0.746
+barbell_biceps_curl,barbell biceps curl_59,front_or_back,G170,1.0,1.0,,0.751,,low,barbell_biceps_curl/barbell biceps curl_53,barbell_biceps_curl/barbell biceps curl_52,barbell_biceps_curl/barbell biceps curl_56,0.782,0.73,0.72
+barbell_biceps_curl,barbell biceps curl_6,oblique,G171,1.0,1.0,,0.765,,low,lateral_raise/lateral raise_26,lateral_raise/lateral raise_8,tricep_pushdown/tricep pushdown_43,0.805,0.805,0.785
+bench_press,bench press_12,side,G172,1.0,1.0,,0.702,,low,bench_press/bench press_10,bench_press/bench press_11,leg_extension/leg extension_11,0.711,0.693,0.622
+bench_press,bench press_13,front_or_back,G173,1.0,1.0,,0.709,,low,incline_bench_press/incline bench press_27,pull_up/pull up_13,barbell_biceps_curl/barbell biceps curl_7,0.773,0.73,0.721
+bench_press,bench press_14,side,G174,1.0,1.0,,0.708,,low,squat/squat_15,squat/squat_10,bench_press/bench press_8,0.709,0.709,0.708
+bench_press,bench press_15,front_or_back,G175,1.0,1.0,,0.707,,low,bench_press/bench press_17,incline_bench_press/incline bench press_31,deadlift/deadlift_15,0.707,0.683,0.672
+bench_press,bench press_17,front_or_back,G176,1.0,1.0,,0.744,,low,incline_bench_press/incline bench press_27,incline_bench_press/incline bench press_31,incline_bench_press/incline bench press_4,0.799,0.751,0.747
+bench_press,bench press_18,front_or_back,G177,1.0,1.0,,0.751,,low,incline_bench_press/incline bench press_32,bench_press/bench press_30,decline_bench_press/dbp_5,0.767,0.767,0.751
+bench_press,bench press_21,front_or_back,G178,1.0,1.0,,0.699,,low,incline_bench_press/incline bench press_27,incline_bench_press/incline bench press_31,decline_bench_press/dbp_5,0.735,0.7,0.699
+bench_press,bench press_3,oblique,G179,1.0,1.0,,0.784,,low,incline_bench_press/incline bench press_22,bench_press/bench press_8,bench_press/bench press_61,0.784,0.775,0.773
+bench_press,bench press_39,side,G180,1.0,1.0,,0.754,,low,decline_bench_press/dbp_6,incline_bench_press/incline bench press_20,decline_bench_press/dbp_7,0.756,0.754,0.754
+bench_press,bench press_42,front_or_back,G181,1.0,1.0,,0.734,,low,incline_bench_press/incline bench press_27,bench_press/bench press_41,incline_bench_press/incline bench press_7,0.743,0.742,0.74
+bench_press,bench press_43,side,G182,1.0,1.0,,0.684,,low,bench_press/bench press_41,chest_fly_machine/chest fly machine_6,lat_pulldown/lat pulldown_4,0.76,0.684,0.67
+bench_press,bench press_44,side,G183,1.0,1.0,,0.719,,low,hip_thrust/hip thrust_6,bench_press/bench press_40,decline_bench_press/dbp_7,0.719,0.715,0.713
+bench_press,bench press_45,side,G184,1.0,1.0,,0.773,,low,bench_press/bench press_49,decline_bench_press/dbp_6,leg_extension/leg extension_10,0.773,0.725,0.695
+bench_press,bench press_46,front_or_back,G185,1.0,1.0,,0.756,,low,incline_bench_press/incline bench press_26,incline_bench_press/incline bench press_25,shoulder_press/shoulder press_8,0.756,0.755,0.753
+bench_press,bench press_49,side,G186,1.0,1.0,,0.773,,low,bench_press/bench press_45,bench_press/bench press_60,chest_fly_machine/chest fly machine_8,0.773,0.725,0.718
+bench_press,bench press_50,oblique,G187,1.0,1.0,,0.743,,low,bench_press/bench press_51,romanian_deadlift/romanian deadlift_12,bench_press/bench press_49,0.743,0.66,0.656
+bench_press,bench press_51,side,G188,1.0,1.0,,0.743,,low,bench_press/bench press_50,bench_press/bench press_49,hip_thrust/hip thrust_16,0.743,0.581,0.566
+bench_press,bench press_54,oblique,G189,1.0,1.0,,0.746,,low,incline_bench_press/incline bench press_27,incline_bench_press/incline bench press_31,incline_bench_press/incline bench press_3,0.756,0.754,0.746
+bench_press,bench press_56,oblique,G190,1.0,1.0,,0.698,,low,incline_bench_press/incline bench press_31,incline_bench_press/incline bench press_24,incline_bench_press/incline bench press_28,0.749,0.731,0.723
+bench_press,bench press_59,oblique,G191,1.0,1.0,,0.725,,low,incline_bench_press/incline bench press_14,bench_press/bench press_38,bench_press/bench press_57,0.736,0.732,0.723
+bench_press,bench press_6,front_or_back,G192,1.0,1.0,,0.734,,low,bench_press/bench press_42,bench_press/bench press_46,bench_press/bench press_25,0.734,0.729,0.729
+bench_press,bench press_8,side,G193,1.0,1.0,,0.775,,low,bench_press/bench press_3,chest_fly_machine/chest fly machine_8,push_up/push-up_16,0.775,0.753,0.742
+bench_press,bench press_9,oblique,G194,1.0,1.0,,0.724,,low,bench_press/bench press_19,incline_bench_press/incline bench press_3,bench_press/bench press_20,0.725,0.724,0.717
+chest_fly_machine,chest fly machine_1,front_or_back,G195,1.0,1.0,,0.755,,low,shoulder_press/shoulder press_17,romanian_deadlift/romanian deadlift_12,chest_fly_machine/chest fly machine_26,0.755,0.74,0.736
+chest_fly_machine,chest fly machine_14,oblique,G196,1.0,1.0,,0.78,,low,chest_fly_machine/chest fly machine_18,chest_fly_machine/chest fly machine_15,chest_fly_machine/chest fly machine_16,0.784,0.78,0.767
+chest_fly_machine,chest fly machine_15,oblique,G197,1.0,1.0,,0.78,,low,chest_fly_machine/chest fly machine_16,chest_fly_machine/chest fly machine_14,chest_fly_machine/chest fly machine_18,0.789,0.78,0.768
+chest_fly_machine,chest fly machine_2,oblique,G198,1.0,1.0,,0.752,,low,chest_fly_machine/chest fly machine_3,chest_fly_machine/chest fly machine_13,chest_fly_machine/chest fly machine_11,0.752,0.735,0.734
+chest_fly_machine,chest fly machine_22,front_or_back,G199,1.0,1.0,,0.706,,low,leg_extension/leg extension_8,chest_fly_machine/chest fly machine_23,chest_fly_machine/chest fly machine_17,0.71,0.706,0.705
+chest_fly_machine,chest fly machine_23,front_or_back,G200,1.0,1.0,,0.774,,low,shoulder_press/shoulder press_16,chest_fly_machine/chest fly machine_24,chest_fly_machine/chest fly machine_27,0.774,0.755,0.754
+chest_fly_machine,chest fly machine_24,side,G201,1.0,1.0,,0.755,,low,chest_fly_machine/chest fly machine_23,chest_fly_machine/chest fly machine_27,shoulder_press/shoulder press_16,0.755,0.728,0.717
+chest_fly_machine,chest fly machine_25,oblique,G202,1.0,1.0,,0.675,,low,chest_fly_machine/chest fly machine_4,t_bar_row/t bar row_18,shoulder_press/shoulder press_8,0.675,0.637,0.633
+chest_fly_machine,chest fly machine_26,oblique,G203,1.0,1.0,,0.736,,low,lateral_raise/lateral raise_12,lateral_raise/lateral raise_9,chest_fly_machine/chest fly machine_1,0.746,0.741,0.736
+chest_fly_machine,chest fly machine_3,front_or_back,G204,1.0,1.0,,0.752,,low,chest_fly_machine/chest fly machine_2,leg_extension/leg extension_1,leg_extension/leg extension_20,0.752,0.693,0.692
+chest_fly_machine,chest fly machine_4,oblique,G205,1.0,1.0,,0.769,,low,lat_pulldown/lat pulldown_46,lat_pulldown/lat pulldown_37,lateral_raise/lateral raise_11,0.784,0.773,0.772
+chest_fly_machine,chest fly machine_5,oblique,G206,1.0,1.0,,0.78,,low,chest_fly_machine/chest fly machine_20,chest_fly_machine/chest fly machine_21,chest_fly_machine/chest fly machine_19,0.782,0.779,0.778
+chest_fly_machine,chest fly machine_6,front_or_back,G207,1.0,1.0,,0.737,,low,chest_fly_machine/chest fly machine_16,chest_fly_machine/chest fly machine_7,chest_fly_machine/chest fly machine_18,0.745,0.737,0.705
+chest_fly_machine,chest fly machine_7,front_or_back,G208,1.0,1.0,,0.745,,low,leg_extension/leg extension_13,leg_extension/leg extension_8,chest_fly_machine/chest fly machine_5,0.755,0.748,0.741
+deadlift,deadlift_25,oblique,G209,1.0,1.0,,0.762,,low,deadlift/deadlift_30,romanian_deadlift/romanian deadlift_7,deadlift/deadlift_26,0.787,0.778,0.775
+deadlift,deadlift_28,front_or_back,G210,1.0,1.0,,0.693,,low,deadlift/deadlift_25,romanian_deadlift/romanian deadlift_7,t_bar_row/t bar row_18,0.693,0.672,0.665
+deadlift,deadlift_29,side,G211,1.0,1.0,,0.749,,low,deadlift/deadlift_26,deadlift/deadlift_27,deadlift/deadlift_31,0.757,0.756,0.741
+deadlift,deadlift_32,oblique,G212,1.0,1.0,,0.665,,low,deadlift/deadlift_25,squat/squat_7,romanian_deadlift/romanian deadlift_8,0.665,0.654,0.65
+decline_bench_press,dbp_1,side,G213,1.0,1.0,,0.643,,low,deadlift/deadlift_28,incline_bench_press/incline bench press_24,incline_bench_press/incline bench press_25,0.643,0.625,0.624
+decline_bench_press,dbp_12,oblique,G214,1.0,1.0,,0.669,,low,incline_bench_press/incline bench press_31,lat_pulldown/lat pulldown_24,lat_pulldown/lat pulldown_23,0.687,0.681,0.678
+decline_bench_press,dbp_5,front_or_back,G215,1.0,1.0,,0.788,,low,incline_bench_press/incline bench press_31,decline_bench_press/dbp_7,decline_bench_press/dbp_6,0.797,0.794,0.79
+hammer_curl,hammer curl_1,side,G216,1.0,1.0,,0.79,,low,hammer_curl/hammer curl_2,lateral_raise/lateral raise_1,lateral_raise/lateral raise_2,0.84,0.812,0.784
+hip_thrust,Barbell_Hip_Thrust_Tutorial__gluteworkout_AdobeExpress,side,G217,1.0,1.0,,0.686,,low,chest_fly_machine/chest fly machine_23,shoulder_press/shoulder press_15,shoulder_press/shoulder press_16,0.686,0.681,0.667
+hip_thrust,hip thrust_1,side,G218,1.0,1.0,,0.739,,low,hip_thrust/hip thrust_4,hip_thrust/hip thrust_3,hip_thrust/hip thrust_2,0.764,0.714,0.699
+hip_thrust,hip thrust_11,side,G219,1.0,1.0,,0.731,,low,hip_thrust/hip thrust_13,bench_press/bench press_40,incline_bench_press/incline bench press_30,0.731,0.693,0.692
+hip_thrust,hip thrust_13,oblique,G220,1.0,1.0,,0.731,,low,hip_thrust/hip thrust_11,hip_thrust/hip thrust_6,romanian_deadlift/romanian deadlift_9,0.731,0.726,0.687
+hip_thrust,hip thrust_15,front_or_back,G221,1.0,1.0,,0.65,,low,hip_thrust/hip thrust_7,hip_thrust/hip thrust_10,hip_thrust/hip thrust_9,0.682,0.643,0.642
+hip_thrust,hip thrust_16,front_or_back,G222,1.0,1.0,,0.682,,low,hip_thrust/hip thrust_13,hip_thrust/hip thrust_17,leg_extension/leg extension_20,0.682,0.669,0.658
+hip_thrust,hip thrust_17,side,G223,1.0,1.0,,0.688,,low,hip_thrust/hip thrust_11,hip_thrust/hip thrust_16,hip_thrust/hip thrust_13,0.688,0.669,0.646
+hip_thrust,hip thrust_2,oblique,G224,1.0,1.0,,0.742,,low,hip_thrust/hip thrust_3,hip_thrust/hip thrust_4,hip_thrust/hip thrust_1,0.746,0.738,0.699
+hip_thrust,hip thrust_5,oblique,G225,1.0,1.0,,0.73,,low,lateral_raise/lateral raise_18,leg_extension/leg extension_10,lateral_raise/lateral raise_28,0.752,0.751,0.709
+hip_thrust,hip thrust_6,oblique,G226,1.0,1.0,,0.741,,low,incline_bench_press/incline bench press_30,decline_bench_press/dbp_7,bench_press/bench press_19,0.75,0.75,0.744
+incline_bench_press,incline bench press_2,oblique,G227,1.0,1.0,,0.749,,low,incline_bench_press/incline bench press_3,bench_press/bench press_6,lat_pulldown/lat pulldown_27,0.749,0.729,0.727
+incline_bench_press,incline bench press_20,front_or_back,G228,1.0,1.0,,0.754,,low,leg_extension/leg extension_14,bench_press/bench press_39,decline_bench_press/dbp_7,0.759,0.754,0.742
+incline_bench_press,incline bench press_21,oblique,G229,1.0,1.0,,0.775,,low,incline_bench_press/incline bench press_14,incline_bench_press/incline bench press_3,incline_bench_press/incline bench press_33,0.785,0.775,0.773
+incline_bench_press,incline bench press_22,front_or_back,G230,1.0,1.0,,0.784,,low,bench_press/bench press_3,chest_fly_machine/chest fly machine_21,bench_press/bench press_60,0.784,0.771,0.77
+incline_bench_press,incline bench press_26,side,G231,1.0,1.0,,0.773,,low,shoulder_press/shoulder press_8,incline_bench_press/incline bench press_11,incline_bench_press/incline bench press_10,0.787,0.775,0.774
+incline_bench_press,incline bench press_29,oblique,G232,1.0,1.0,,0.782,,low,incline_bench_press/incline bench press_32,bench_press/bench press_57,decline_bench_press/dbp_8,0.809,0.794,0.791
+incline_bench_press,incline bench press_3,oblique,G233,1.0,1.0,,0.788,,low,incline_bench_press/incline bench press_31,incline_bench_press/incline bench press_33,incline_bench_press/incline bench press_32,0.806,0.797,0.797
+incline_bench_press,incline bench press_9,side,G234,1.0,1.0,,0.797,,low,incline_bench_press/incline bench press_17,incline_bench_press/incline bench press_15,incline_bench_press/incline bench press_11,0.814,0.808,0.794
+lat_pulldown,lat pulldown_33,front_or_back,G235,1.0,1.0,,0.783,,low,shoulder_press/shoulder press_12,lat_pulldown/lat pulldown_41,lat_pulldown/lat pulldown_32,0.786,0.783,0.737
+lat_pulldown,lat pulldown_40,front_or_back,G236,1.0,1.0,,0.771,,low,lat_pulldown/lat pulldown_32,lat_pulldown/lat pulldown_37,lat_pulldown/lat pulldown_47,0.833,0.827,0.79
+lat_pulldown,lat pulldown_41,front_or_back,G237,1.0,1.0,,0.783,,low,lat_pulldown/lat pulldown_47,incline_bench_press/incline bench press_13,lat_pulldown/lat pulldown_33,0.813,0.795,0.783
+lat_pulldown,lat pulldown_43,oblique,G238,1.0,1.0,,0.786,,low,lat_pulldown/lat pulldown_49,lat_pulldown/lat pulldown_46,lat_pulldown/lat pulldown_47,0.796,0.796,0.792
+lat_pulldown,lat pulldown_45,front_or_back,G239,1.0,1.0,,0.772,,low,lat_pulldown/lat pulldown_44,lat_pulldown/lat pulldown_47,lat_pulldown/lat pulldown_49,0.8,0.798,0.789
+lat_pulldown,lat pulldown_51,front_or_back,G240,1.0,1.0,,0.772,,low,leg_raises/leg raises_21,lat_pulldown/lat pulldown_26,leg_raises/leg raises_18,0.826,0.781,0.774
+lateral_raise,lateral raise_10,front_or_back,G241,1.0,1.0,,0.784,,low,lateral_raise/lateral raise_11,lateral_raise/lateral raise_9,lateral_raise/lateral raise_12,0.811,0.795,0.781
+lateral_raise,lateral raise_29,front_or_back,G242,1.0,1.0,,0.649,,low,chest_fly_machine/chest fly machine_23,chest_fly_machine/chest fly machine_14,lateral_raise/lateral raise_18,0.649,0.637,0.635
+leg_extension,leg extension_16,oblique,G243,1.0,1.0,,0.657,,low,leg_extension/leg extension_13,shoulder_press/shoulder press_8,leg_extension/leg extension_21,0.686,0.679,0.674
+leg_extension,leg extension_17,front_or_back,G244,1.0,1.0,,0.744,,low,leg_extension/leg extension_18,leg_extension/leg extension_25,incline_bench_press/incline bench press_26,0.744,0.742,0.733
+leg_extension,leg extension_18,oblique,G245,1.0,1.0,,0.789,,low,leg_extension/leg extension_8,leg_extension/leg extension_7,leg_extension/leg extension_13,0.815,0.78,0.771
+leg_extension,leg extension_22,side,G246,1.0,1.0,,0.679,,low,leg_extension/leg extension_23,leg_extension/leg extension_14,leg_extension/leg extension_24,0.705,0.703,0.693
+leg_raises,leg raises_13,side,G247,1.0,1.0,,0.749,,low,leg_raises/leg raises_9,leg_raises/leg raises_11,leg_raises/leg raises_14,0.768,0.752,0.746
+leg_raises,leg raises_14,oblique,G248,1.0,1.0,,0.746,,low,leg_raises/leg raises_13,leg_raises/leg raises_12,leg_raises/leg raises_9,0.746,0.739,0.736
+leg_raises,leg raises_16,front_or_back,G249,1.0,1.0,,0.758,,low,leg_raises/leg raises_17,pull_up/pull up_13,pull_up/pull up_10,0.758,0.723,0.722
+leg_raises,leg raises_17,oblique,G250,1.0,1.0,,0.758,,low,leg_raises/leg raises_16,leg_raises/leg raises_9,leg_raises/leg raises_12,0.758,0.643,0.632
+leg_raises,leg raises_7,front_or_back,G251,1.0,1.0,,0.709,,low,romanian_deadlift/romanian deadlift_8,romanian_deadlift/romanian deadlift_7,squat/squat_25,0.732,0.727,0.709
+plank,plank_5,side,G252,1.0,1.0,,0.745,,low,push_up/push-up_7,push_up/push-up_8,push_up/push-up_9,0.781,0.765,0.755
+plank,plank_6,side,G253,1.0,1.0,,0.743,,low,push_up/push-up_48,push_up/push-up_54,push_up/push-up_23,0.743,0.73,0.729
+plank,plank_7,side,G254,1.0,1.0,,0.78,,low,push_up/push-up_16,push_up/push-up_24,push_up/push-up_15,0.813,0.798,0.762
+pull_up,pull up_15,front_or_back,G255,1.0,1.0,,0.789,,low,pull_up/pull up_14,pull_up/pull up_18,incline_bench_press/incline bench press_27,0.799,0.778,0.756
+pull_up,pull up_16,oblique,G256,1.0,1.0,,0.533,,low,leg_raises/leg raises_9,leg_raises/leg raises_11,leg_raises/leg raises_8,0.551,0.55,0.538
+pull_up,pull up_17,front_or_back,G257,1.0,1.0,,0.65,,low,pull_up/pull up_12,pull_up/pull up_6,pull_up/pull up_19,0.689,0.666,0.65
+pull_up,pull up_19,oblique,G258,1.0,1.0,,0.754,,low,incline_bench_press/incline bench press_27,pull_up/pull up_18,pull_up/pull up_15,0.798,0.763,0.754
+pull_up,pull up_20,front_or_back,G259,1.0,1.0,,0.73,,low,pull_up/pull up_4,pull_up/pull up_1,pull_up/pull up_3,0.753,0.735,0.725
+pull_up,pull up_21,front_or_back,G260,1.0,1.0,,0.686,,low,leg_raises/leg raises_9,leg_raises/leg raises_10,tricep_dips/tricep dips_19,0.727,0.699,0.695
+pull_up,pull up_22,front_or_back,G261,1.0,1.0,,0.759,,low,lat_pulldown/lat pulldown_26,lat_pulldown/lat pulldown_51,incline_bench_press/incline bench press_27,0.773,0.759,0.757
+pull_up,pull up_8,side,G262,1.0,1.0,,0.725,,low,pull_up/pull up_9,pull_up/pull up_11,pull_up/pull up_10,0.725,0.691,0.689
+pull_up,pull up_9,side,G263,1.0,1.0,,0.725,,low,pull_up/pull up_8,pull_up/pull up_11,pull_up/pull up_2,0.725,0.631,0.629
+push_up,push-up_18,front_or_back,G264,1.0,1.0,,0.662,,low,push_up/push-up_27,push_up/push-up_26,russian_twist/russian twist_3,0.663,0.66,0.642
+push_up,push-up_20,front_or_back,G265,1.0,1.0,,0.741,,low,push_up/push-up_23,push_up/push-up_46,push_up/push-up_43,0.758,0.746,0.741
+push_up,push-up_29,front_or_back,G266,1.0,1.0,,0.76,,low,push_up/push-up_28,push_up/push-up_34,push_up/push-up_30,0.772,0.759,0.749
+push_up,push-up_31,front_or_back,G267,1.0,1.0,,0.753,,low,push_up/push-up_34,push_up/push-up_30,push_up/push-up_35,0.824,0.75,0.724
+push_up,push-up_32,side,G268,1.0,1.0,,0.779,,low,push_up/push-up_35,push_up/push-up_28,push_up/push-up_34,0.779,0.761,0.723
+push_up,push-up_33,oblique,G269,1.0,1.0,,0.747,,low,push_up/push-up_35,push_up/push-up_29,push_up/push-up_32,0.747,0.745,0.69
+push_up,push-up_35,oblique,G270,1.0,1.0,,0.779,,low,push_up/push-up_32,push_up/push-up_33,push_up/push-up_31,0.779,0.747,0.724
+push_up,push-up_43,front_or_back,G271,1.0,1.0,,0.767,,low,push_up/push-up_46,push_up/push-up_40,push_up/push-up_41,0.788,0.749,0.745
+push_up,push-up_48,side,G272,1.0,1.0,,0.793,,low,push_up/push-up_47,push_up/push-up_42,push_up/push-up_46,0.839,0.806,0.776
+push_up,push-up_49,front_or_back,G273,1.0,1.0,,0.695,,low,push_up/push-up_20,push_up/push-up_46,push_up/push-up_47,0.695,0.665,0.662
+push_up,push-up_50,side,G274,1.0,1.0,,0.746,,low,push_up/push-up_8,push_up/push-up_19,push_up/push-up_9,0.766,0.759,0.755
+romanian_deadlift,romanian deadlift_10,oblique,G275,1.0,1.0,,0.745,,low,romanian_deadlift/romanian deadlift_11,romanian_deadlift/romanian deadlift_13,romanian_deadlift/romanian deadlift_7,0.759,0.739,0.734
+romanian_deadlift,romanian deadlift_5,side,G276,1.0,1.0,,0.716,,low,romanian_deadlift/romanian deadlift_13,romanian_deadlift/romanian deadlift_12,romanian_deadlift/romanian deadlift_8,0.723,0.71,0.692
+romanian_deadlift,romanian deadlift_6,oblique,G277,1.0,1.0,,0.718,,low,deadlift/deadlift_7,deadlift/deadlift_8,deadlift/deadlift_25,0.719,0.717,0.67
+russian_twist,russian twist_10,oblique,G278,1.0,1.0,,0.747,,low,russian_twist/russian twist_8,russian_twist/russian twist_5,lateral_raise/lateral raise_14,0.748,0.747,0.736
+russian_twist,russian twist_13,front_or_back,G279,1.0,1.0,,0.783,,low,russian_twist/russian twist_12,russian_twist/russian twist_11,hip_thrust/hip thrust_5,0.786,0.78,0.605
+russian_twist,russian twist_4,oblique,G280,1.0,1.0,,0.776,,low,push_up/push-up_2,push_up/push-up_1,push_up/push-up_3,0.788,0.785,0.784
+russian_twist,russian twist_5,front_or_back,G281,1.0,1.0,,0.764,,low,russian_twist/russian twist_4,russian_twist/russian twist_10,push_up/push-up_47,0.764,0.747,0.713
+russian_twist,russian twist_6,front_or_back,G282,1.0,1.0,,0.622,,low,push_up/push-up_1,russian_twist/russian twist_4,push_up/push-up_5,0.622,0.622,0.614
+shoulder_press,shoulder press_15,front_or_back,G283,1.0,1.0,,0.715,,low,chest_fly_machine/chest fly machine_23,leg_extension/leg extension_11,leg_extension/leg extension_8,0.715,0.707,0.702
+shoulder_press,shoulder press_16,oblique,G284,1.0,1.0,,0.774,,low,chest_fly_machine/chest fly machine_23,chest_fly_machine/chest fly machine_27,chest_fly_machine/chest fly machine_28,0.774,0.773,0.74
+shoulder_press,shoulder press_17,front_or_back,G285,1.0,1.0,,0.755,,low,lat_pulldown/lat pulldown_46,lat_pulldown/lat pulldown_44,chest_fly_machine/chest fly machine_1,0.768,0.761,0.755
+shoulder_press,shoulder press_5,front_or_back,G286,1.0,1.0,,0.757,,low,squat/squat_29,chest_fly_machine/chest fly machine_5,squat/squat_8,0.764,0.757,0.744
+squat,squat_14,side,G287,1.0,1.0,,0.784,,low,romanian_deadlift/romanian deadlift_8,romanian_deadlift/romanian deadlift_7,squat/squat_15,0.822,0.81,0.783
+squat,squat_20,front_or_back,G288,1.0,1.0,,0.742,,low,barbell_biceps_curl/barbell biceps curl_1,squat/squat_28,barbell_biceps_curl/barbell biceps curl_8,0.747,0.742,0.726
+squat,squat_27,front_or_back,G289,1.0,1.0,,0.731,,low,incline_bench_press/incline bench press_32,barbell_biceps_curl/barbell biceps curl_7,bench_press/bench press_16,0.772,0.771,0.751
+squat,squat_28,front_or_back,G290,1.0,1.0,,0.746,,low,shoulder_press/shoulder press_13,shoulder_press/shoulder press_11,shoulder_press/shoulder press_12,0.758,0.755,0.746
+squat,squat_7,front_or_back,G291,1.0,1.0,,0.663,,low,romanian_deadlift/romanian deadlift_8,romanian_deadlift/romanian deadlift_7,squat/squat_10,0.681,0.674,0.666
+t_bar_row,t bar row_20,oblique,G292,1.0,1.0,,0.734,,low,t_bar_row/t bar row_19,t_bar_row/t bar row_18,t_bar_row/t bar row_21,0.769,0.718,0.714
+t_bar_row,t bar row_9,oblique,G293,1.0,1.0,,0.795,,low,t_bar_row/t bar row_8,t_bar_row/t bar row_10,t_bar_row/t bar row_11,0.818,0.802,0.767
+tricep_dips,tricep dips_1,oblique,G294,1.0,1.0,,0.797,,low,tricep_dips/tricep dips_2,leg_raises/leg raises_2,tricep_dips/tricep dips_3,0.797,0.733,0.728
+tricep_dips,tricep dips_14,oblique,G295,1.0,1.0,,0.738,,low,tricep_dips/tricep dips_15,tricep_dips/tricep dips_12,tricep_dips/tricep dips_13,0.75,0.74,0.725
+tricep_dips,tricep dips_16,front_or_back,G296,1.0,1.0,,0.785,,low,tricep_dips/tricep dips_18,tricep_dips/tricep dips_17,tricep_pushdown/tricep pushdown_44,0.841,0.817,0.804
+tricep_dips,tricep dips_2,side,G297,1.0,1.0,,0.797,,low,tricep_dips/tricep dips_1,tricep_dips/tricep dips_3,tricep_pushdown/tricep pushdown_48,0.797,0.78,0.769
+tricep_dips,tricep dips_20,side,G298,1.0,1.0,,0.787,,low,tricep_pushdown/tricep pushdown_50,tricep_pushdown/tricep pushdown_48,t_bar_row/t bar row_7,0.831,0.796,0.771
+tricep_pushdown,tricep pushdown_18,side,G299,1.0,1.0,,0.719,,low,tricep_pushdown/tricep pushdown_12,tricep_pushdown/tricep pushdown_11,tricep_dips/tricep dips_20,0.719,0.719,0.708
+tricep_pushdown,tricep pushdown_19,side,G300,1.0,1.0,,0.779,,low,tricep_pushdown/tricep pushdown_48,tricep_pushdown/tricep pushdown_46,tricep_pushdown/tricep pushdown_47,0.781,0.779,0.744
+tricep_pushdown,tricep pushdown_45,oblique,G301,1.0,1.0,,0.689,,low,barbell_biceps_curl/barbell biceps curl_13,chest_fly_machine/chest fly machine_24,tricep_dips/tricep dips_19,0.731,0.686,0.678
+tricep_pushdown,tricep pushdown_46,side,G302,1.0,1.0,,0.779,,low,tricep_pushdown/tricep pushdown_48,tricep_pushdown/tricep pushdown_19,squat/squat_10,0.795,0.779,0.769
+tricep_pushdown,tricep pushdown_6,side,G303,1.0,1.0,,0.728,,low,tricep_pushdown/tricep pushdown_4,tricep_pushdown/tricep pushdown_5,tricep_pushdown/tricep pushdown_7,0.732,0.724,0.722

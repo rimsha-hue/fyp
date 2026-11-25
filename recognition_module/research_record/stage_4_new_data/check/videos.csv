@@ -1,0 +1,51 @@
+folder_class,plan_ids,plan_class,plan_view,sha256,size_mb,readable,fps,frames_header,width,height,full_duration_s,trim_start_s,trim_end_s,used_first_frame,used_last_frame,used_frames,trim_beyond_end,frames_sampled_ok,duration_s,flags,best_kaggle_match,best_kaggle_sim
+barbell_biceps_curl,N009,barbell_biceps_curl,front,e432bf2992e45af5890cf594bc3fac1cb284ad4dc57f7525a0e95c1a8eff922e,0.66,True,29.97,421,1280,720,14.05,,,0,420,421,False,9,14.05,,barbell_biceps_curl/barbell biceps curl_45,1.0
+barbell_biceps_curl,N010,barbell_biceps_curl,side,f7be751575aad351e5e81fe0140326b2e745e720b525a6c7ae940c53c539b617,1.06,True,30.0,255,1080,1920,8.5,,,0,254,255,False,9,8.5,,barbell_biceps_curl/barbell biceps curl_41,0.429
+barbell_biceps_curl,N016,barbell_biceps_curl,front,ef7723c24f88571ff9e73d8477b1b2f70de44beb58507d24686a085e4201b87b,6.08,True,29.97,341,1080,1920,11.38,,,0,340,341,False,9,11.38,,barbell_biceps_curl/barbell biceps curl_55,0.559
+barbell_biceps_curl,N014,barbell_biceps_curl,front,197fcf020f2bbea8b18e57c0f995c64d1f5103629012a0ae87b38cff8fc53bc6,28.56,True,29.97,834,3840,2160,27.83,,,0,833,834,False,9,27.83,,t_bar_row/t bar row_7,0.284
+barbell_biceps_curl,N015,barbell_biceps_curl,side,063e85a461b4dee102d26b19a9f8d0203d749911cb43ededdc3c46945c3afcef,1.25,True,29.906,318,1080,1920,10.63,,,0,317,318,False,9,10.63,,hip_thrust/hip thrust_7,0.298
+chest_fly_machine,N045;N046,chest_fly_machine,front,81236e7e50e1281aa6d9d73656181326eb09e3d553961c73f609a05099f2b158,10.39,True,29.97,453,3840,2026,15.12,,,0,452,453,False,9,15.12,,chest_fly_machine/chest fly machine_22,1.0
+chest_fly_machine,,,,b50a4f9e8d44b032913462300475c1fc0d7d8828dfd0421de70c8ec8191695d9,4.19,True,29.97,2660,1280,720,88.76,,,0,2659,2660,False,9,88.76,long>60s,chest_fly_machine/chest fly machine_8,0.379
+pull_up,N032,pull_up,back,87e45ba01e2432f5f3b9e107f1b65f7420bf86fd6fe9e890e1eb2c480cd20a52,7.04,True,29.97,2142,1280,720,71.47,28.0,,839,2141,1303,False,9,43.48,,russian_twist/russian twist_6,0.191
+deadlift,N036,deadlift,front,72d19e343e161a6d75539f4619e35b9dfd336261bc0eeb9559716bce0f385dbc,3.44,True,23.976,1367,1920,1080,57.02,0.0,16.0,0,383,384,False,9,16.02,,deadlift/deadlift_2,0.74
+deadlift,N035,deadlift,side,72d19e343e161a6d75539f4619e35b9dfd336261bc0eeb9559716bce0f385dbc,3.44,True,23.976,1367,1920,1080,57.02,16.0,,384,1366,983,False,9,41.0,,deadlift/deadlift_5,0.606
+deadlift,N039,deadlift,front,458e5dd7237b10c0ef238674aab5d4ab61b2ecb488552d7c3a52ad08ff18f6de,4.99,True,23.976,1452,1920,1080,60.56,0.0,27.0,0,646,647,False,9,26.99,,deadlift/deadlift_3,0.426
+deadlift,N038,deadlift,side,458e5dd7237b10c0ef238674aab5d4ab61b2ecb488552d7c3a52ad08ff18f6de,4.99,True,23.976,1452,1920,1080,60.56,27.0,,647,1451,805,False,9,33.57,,deadlift/deadlift_3,0.447
+tricep_dips,N057,tricep_dips,side,7d6e2592d46077ff5c03274af2ad9510a9cf77220415d31040a8f6afc3e3fb47,9.17,True,29.97,1124,1920,1080,37.5,,,0,1123,1124,False,9,37.5,,pull_up/pull up_1,0.469
+tricep_dips,N059,tricep_dips,front,97c456607f853778c29bf9ecb7d7428609152af05f1ef055e8da87c0777ae1d7,6.9,True,29.97,3214,1280,720,107.24,,,0,3213,3214,False,9,107.24,long>60s,lat_pulldown/lat pulldown_15,0.185
+tricep_dips,N058,tricep_dips,side,426c3aa0bdebbd7f4883d64c0dad35bb617b264be912b83d776c8fa59130d5b3,8.51,True,29.97,801,1920,1080,26.73,,,0,800,801,False,9,26.73,,barbell_biceps_curl/barbell biceps curl_58,0.567
+tricep_dips,N055,tricep_dips,side,075f34255de1adbb36c85ac84c6ed32458281ef7ebc82fed4cdd7adfeccaf770,3.81,True,24.0,713,1280,720,29.71,,,0,712,713,False,9,29.71,,pull_up/pull up_5,0.236
+leg_raises,N060;N061,leg_raises,side,e5b31bc17f37c4d71ba226c175e056891de59c7efba69ef5b4490ce9e7e9dc9f,2.15,True,29.97,251,1920,1080,8.38,,,0,250,251,False,9,8.38,,plank/plank_2,0.689
+lateral_raise,N044,lateral_raise,front,f234296e67e3084b04a7960d1d0923dd3e315a18cac31fd9fb79967ffae93bde,14.34,True,60.0,1953,1920,1080,32.55,21.0,,1260,1952,693,False,9,11.55,,hammer_curl/hammer curl_1,0.354
+lateral_raise,N040,lateral_raise,front,ad264a1653c2057cecefe37d20666ca625368279c80835e2ebb5637d3a9f5642,0.48,True,29.97,540,1280,720,18.02,,,0,539,540,False,9,18.02,,push_up/push-up_30,0.474
+lateral_raise,N041,lateral_raise,front,fac8c5e58e1b26e6ae2124b604c778626f88e330cc0689f8f720c28924aeef4d,10.18,True,29.97,2170,1280,720,72.41,,,0,2169,2170,False,9,72.41,long>60s,tricep_dips/tricep dips_7,0.278
+lateral_raise,N042,lateral_raise,side,aae89496b8411e2672e512eab2f1bbfff5904378910a855d264deae3ee93fb10,0.88,True,30.0,621,1080,1920,20.7,,,0,620,621,False,9,20.7,,squat/squat_23,0.284
+lateral_raise,N043,lateral_raise,front,a19031d1d7b02955b9d9d0c5abd1a887e2aa118b62e0b3e2e2f62d03ad27433c,1.29,True,30.0,350,1080,1920,11.67,,,0,349,350,False,9,11.67,,pull_up/pull up_11,0.301
+leg_raises,N054,leg_raises,side,26322aea435e3c164685e80976bd0d275b76d66cdfe4fec5ce600347ba0cf5f0,12.01,True,59.94,1885,1920,1080,31.45,,,0,1884,1885,False,9,31.45,,russian_twist/russian twist_5,0.174
+leg_raises,N050,leg_raises,front,ac20a2d608f0c012b3506b63d3a1727ddb67a2dd426a4c2d02d227fc41d4b473,0.81,True,30.0,226,1080,1920,7.53,,,0,225,226,False,9,7.53,short<8s,pull_up/pull up_7,0.564
+leg_raises,N051,leg_raises,side,2112d4d27022220e095e853a6acd83d234442911f55d2f9d3050c8e219684e5d,7.32,True,59.94,831,1920,1080,13.86,,,0,830,831,False,9,13.86,,leg_raises/leg raises_7,0.957
+leg_raises,N052,leg_raises,side,ff0111313984c6f5140a52920b56eafd40aaf16c7d75281984d0c15cb375a30f,3.98,True,29.97,2207,1920,1080,73.64,,,0,2206,2207,False,9,73.64,long>60s,push_up/push-up_48,0.356
+pull_up,N031,pull_up,front,b7ace20eae7b190d815e845aa22ca8d90966b59cd64f8582c936a6a1bb707c6f,2.52,True,23.976,965,1920,1080,40.25,,,0,964,965,False,9,40.25,,russian_twist/russian twist_10,0.719
+pull_up,N034,pull_up,side,fa98d0048cb477728b124224d5e515d1f5cbcf090c07435bcbe38efb628d6617,3.97,True,30.0,400,1920,1080,13.33,,,0,399,400,False,9,13.33,,incline_bench_press/incline bench press_29,0.458
+pull_up,N030,pull_up,front,5cb9ee0e929928ce67f28a9333543de4e0678d96d52aca0854f538823fc64619,1.08,True,23.976,336,1920,1080,14.01,,,0,335,336,False,9,14.01,,barbell_biceps_curl/barbell biceps curl_60,0.385
+push_up,N029,push_up,front,ddf6ac1e266511cd3ef907af8e391dbbe90a4b12a983ab5f2e221914f5c58065,1.05,True,23.976,355,1920,1080,14.81,,,0,354,355,False,9,14.81,,barbell_biceps_curl/barbell biceps curl_58,0.467
+push_up,N027,push_up,side,e7313d4e945aab205675391793ad2a055d15f7b6a337d6c5c578109d666ef3a7,0.72,True,25.0,334,1920,1080,13.36,,,0,333,334,False,9,13.36,,pull_up/pull up_12,0.647
+push_up,N025;N026,push_up,side,1fe9eea9c5fcf0bcbaa1ef306248dabeb4093e2d081cc7ba0d9115aceda13437,55.59,True,29.97,6510,1920,1080,217.22,,,0,6509,6510,False,9,217.22,long>60s,push_up/push-up_48,0.495
+push_up,,,,5f6aae377dea6d8563a35f48e4568e4c6c4fd6945c1327c5873d3aaf143026d1,11.16,True,29.97,1196,1920,1080,39.91,,,0,1195,1196,False,9,39.91,,romanian_deadlift/romanian deadlift_13,0.358
+push_up,N028,push_up,side,9cb590b2a2201935324a84733236b7f13ccf9418dd7f6b32c9066bc4c68e4d21,5.68,True,30.0,1316,1920,1080,43.87,,,0,1315,1316,False,9,43.87,,push_up/push-up_36,0.58
+squat,N001,squat,side,8230c1ac92e64902dd1024be553aa40dbab0b53a6d2d6af2531bb9c406266313,1.05,True,30.0,255,1080,1920,8.5,,,0,254,255,False,9,8.5,,leg_extension/leg extension_25,0.569
+squat,N002,squat,front,4386771d80ea252d215b6c8f8d976658e20fec7570dc4bb761d9f61f965140ea,1.86,True,30.0,550,1080,1920,18.33,,,0,549,550,False,9,18.33,,russian_twist/russian twist_10,0.54
+squat,N003,squat,back,85a0a5c27647ef9757adb17f18275d42e7994d9f5803b33cb7377d150fea9c19,3.41,True,30.002,377,1080,1920,12.57,,,0,376,377,False,9,12.57,,pull_up/pull up_1,0.3
+squat,N004,squat,side,e67bf3f8e7e086e725ca3448cc2f4ecc777359fb87d75440e6d2de1a9fa12e8a,33.84,True,25.0,1401,3840,2160,56.04,,,0,1400,1401,False,9,56.04,,plank/plank_2,0.417
+squat,N005,squat,front,2255be1b85a6b6800a7667677cb26e758f7e79ad770e8a37a4ad6451b38ead7a,1.41,True,60.0,432,720,1280,7.2,,,0,431,432,False,9,7.2,short<8s,chest_fly_machine/chest fly machine_22,0.268
+squat,N006,squat,side,b767ad2ed7ed72a1ff038d9a793698aab550c612959eb6bf49898b66e4fb551e,0.54,True,29.97,336,1920,1080,11.21,,,0,335,336,False,9,11.21,,deadlift/deadlift_8,0.444
+squat,N008,squat,front,ae3091ebf67434595abef6b70d03210acb65e9a278bb35482b0cd721db65c6cc,1.69,True,29.924,388,720,1280,12.97,56.0,118.0,1676,387,0,True,0,0.0,short<8s;trim_start_after_end_of_video,tricep_pushdown/tricep pushdown_9,
+squat,N007,squat,side,eff07f6fde989c59ad389cebb1a11118881c3f2977d48f5611b7950dce14f1e3,2.09,True,59.94,624,1080,1920,10.41,,,0,623,624,False,9,10.41,,bench_press/bench press_7,0.234
+tricep_pushdown,N018,tricep_pushdown,side,3e9264c8448b51441ccc41219957dee990e9bfd50086d87296f2bbdc082221c2,5.71,True,25.0,396,3840,2160,15.84,,,0,395,396,False,9,15.84,,plank/plank_2,0.467
+tricep_pushdown,N017,tricep_pushdown,side,4db9438a1cffdd2b3a9b7f172e406be05d450ff3f95ed33d185e03760d4d3501,12.08,True,24.0,2219,1280,720,92.46,42.0,58.0,1008,1391,384,False,9,16.0,,tricep_pushdown/tricep pushdown_43,0.72
+tricep_pushdown,N019,tricep_pushdown,side,c53fbccf7b902313a349fc1458189fea2567883c286a439d69341e95b91ae11e,9.28,True,25.0,1428,1920,1080,57.12,30.0,,750,1427,678,False,9,27.12,,push_up/push-up_39,0.372
+tricep_pushdown,N024,tricep_pushdown,side,7f43bfc862bba85207498ac412c5aa367ffc22486d927bda82aec3e3e48b81f4,1.84,True,24.0,243,1920,1080,10.12,,,0,242,243,False,9,10.12,,russian_twist/russian twist_12,0.417
+tricep_pushdown,N020;N022,tricep_pushdown,front,2bde90ae5657f6376141b2bab4ebc54044a641282774040246e8951689362b4a,2.74,True,24.0,295,1920,1080,12.29,,,0,294,295,False,9,12.29,,bench_press/bench press_59,0.393
+tricep_pushdown,N021,tricep_pushdown,side,3e9264c8448b51441ccc41219957dee990e9bfd50086d87296f2bbdc082221c2,5.71,True,25.0,396,3840,2160,15.84,,,0,395,396,False,9,15.84,,plank/plank_2,0.467
+tricep_pushdown,N023,tricep_pushdown,front,ee0578803032caaad771f9257e1029a01a3c515ee0d3a1bce0c55e1f915d5d14,131.78,True,29.97,1408,3840,2160,46.98,,,0,1407,1408,False,9,46.98,,tricep_pushdown/tricep pushdown_39,0.334
+tricep_pushdown,N023,tricep_pushdown,side,409d56ffad6e8eb7aa7a7620be1cd6a23af60e5f048446b5cba693b06994ca2b,10.31,True,30.0,991,1920,1080,33.03,,,0,990,991,False,9,33.03,,deadlift/deadlift_7,0.353

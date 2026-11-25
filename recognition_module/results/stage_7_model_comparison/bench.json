@@ -1,0 +1,70 @@
+{
+  "median_clip_frames_30fps": 150,
+  "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+  "rows": [
+    {
+      "arm": "efficientgcn",
+      "params": 301404,
+      "gflops_per_input": 0.243,
+      "input": [
+        3,
+        4,
+        60,
+        19,
+        1
+      ],
+      "ms_per_clip_a": 13.64,
+      "ms_per_clip_d": 174.31,
+      "inputs_a": 7,
+      "inputs_d": 364
+    },
+    {
+      "arm": "ctrgcn",
+      "params": 1427768,
+      "gflops_per_input": 0.67,
+      "input": [
+        3,
+        4,
+        60,
+        19,
+        1
+      ],
+      "ms_per_clip_a": 33.82,
+      "ms_per_clip_d": 520.49,
+      "inputs_a": 7,
+      "inputs_d": 364
+    },
+    {
+      "arm": "stgcn",
+      "params": 3079406,
+      "gflops_per_input": 1.285,
+      "input": [
+        3,
+        4,
+        60,
+        19,
+        1
+      ],
+      "ms_per_clip_a": 8.0,
+      "ms_per_clip_d": 238.77,
+      "inputs_a": 7,
+      "inputs_d": 364
+    },
+    {
+      "arm": "original",
+      "params": 351000,
+      "gflops_per_input": 1.178,
+      "input": [
+        3,
+        6,
+        150,
+        33,
+        1
+      ],
+      "ms_per_clip_a": 16.88,
+      "ms_per_clip_d": 29.45,
+      "inputs_a": 1,
+      "inputs_d": 4
+    }
+  ]
+}

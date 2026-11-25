@@ -1,0 +1,28 @@
+class,video,frames_v1,no_pose_v1,no_pose_v2,delta_no_pose,no_pose_pct_v1,no_pose_pct_v2,multi_person_v1,multi_person_v2
+push_up,push-up_56,584,33,111,78,5.65,19.01,0,0
+shoulder_press,shoulder press_4,420,66,114,48,15.71,27.14,3,5
+shoulder_press,shoulder press_1,513,9,47,38,1.75,9.16,0,0
+push_up,push-up_54,778,44,82,38,5.66,10.54,0,0
+bench_press,bench press_42,125,49,63,14,39.2,50.4,7,4
+pull_up,pull up_5,145,33,47,14,22.76,32.41,0,0
+incline_bench_press,incline bench press_16,62,19,26,7,30.65,41.94,0,0
+bench_press,bench press_56,107,82,87,5,76.64,81.31,1,1
+pull_up,pull up_26,90,23,27,4,25.56,30.0,0,0
+bench_press,bench press_61,105,16,20,4,15.24,19.05,6,8
+squat,squat_23,432,23,27,4,5.32,6.25,2,2
+tricep_dips,tricep dips_9,390,33,37,4,8.46,9.49,1,4
+shoulder_press,shoulder press_14,183,0,4,4,0.0,2.19,0,0
+push_up,push-up_10,150,0,3,3,0.0,2.0,0,0
+push_up,push-up_12,150,0,2,2,0.0,1.33,0,0
+pull_up,pull up_16,58,12,14,2,20.69,24.14,2,0
+squat,squat_24,198,3,5,2,1.52,2.53,1,1
+push_up,push-up_20,150,8,10,2,5.33,6.67,0,0
+push_up,push-up_31,150,7,9,2,4.67,6.0,0,0
+pull_up,pull up_17,75,14,15,1,18.67,20.0,2,5
+lat_pulldown,lat pulldown_46,305,0,1,1,0.0,0.33,0,0
+hip_thrust,hip thrust_16,153,4,5,1,2.61,3.27,63,63
+bench_press,bench press_20,65,24,25,1,36.92,38.46,0,0
+push_up,push-up_53,663,0,1,1,0.0,0.15,0,0
+push_up,push-up_14,150,1,2,1,0.67,1.33,0,0
+russian_twist,russian twist_8,310,17,18,1,5.48,5.81,5,4
+shoulder_press,shoulder press_8,118,2,3,1,1.69,2.54,0,0

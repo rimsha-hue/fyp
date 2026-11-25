@@ -1,0 +1,6 @@
+person,evidence
+yt_025/p1,"contains the footage of Kaggle chest fly machine_8..13 (A067, frame diff 0.5); man in black sleeveless top + red shorts"
+yt_025/p1,"same man as p1 by eye (face, black sleeveless top, red shorts, same lower-third name); sim 0.75 to N046, 0.82 to N032"
+yt_025/p1,"same man as p1 by eye (black top, red shorts; face visible after the set)"
+yt_025/p2,"different person from p1 (woman, red top, own lower-third name); max sim to A067 clips 0.56"
+yt_025/p3,"different person from p1 and p2 (woman, pink top, own lower-third name); max sim to A067 clips 0.75, to N052 0.63"

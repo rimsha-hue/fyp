@@ -1,0 +1,101 @@
+item,clip,frame,n_poses
+B001,barbell_biceps_curl/barbell biceps curl_21,1,2
+B002,barbell_biceps_curl/barbell biceps curl_21,6,2
+B003,barbell_biceps_curl/barbell biceps curl_27,53,2
+B004,barbell_biceps_curl/barbell biceps curl_41,19,2
+B005,barbell_biceps_curl/barbell biceps curl_56,140,2
+B006,barbell_biceps_curl/barbell biceps curl_58,68,2
+B007,barbell_biceps_curl/barbell biceps curl_59,97,2
+B008,bench_press/bench press_14,22,2
+B009,bench_press/bench press_2,0,2
+B010,bench_press/bench press_30,41,2
+B011,bench_press/bench press_34,51,2
+B012,bench_press/bench press_42,72,2
+B013,bench_press/bench press_45,55,2
+B014,bench_press/bench press_54,32,2
+B015,bench_press/bench press_60,111,2
+B016,bench_press/bench press_61,93,2
+B017,chest_fly_machine/chest fly machine_12,38,2
+B018,chest_fly_machine/chest fly machine_15,117,2
+B019,deadlift/deadlift_11,7,2
+B020,deadlift/deadlift_25,221,2
+B021,deadlift/deadlift_26,49,2
+B022,deadlift/deadlift_28,93,2
+B023,deadlift/deadlift_32,91,2
+B024,deadlift/deadlift_32,103,2
+B025,decline_bench_press/dbp_12,45,2
+B026,decline_bench_press/dbp_2,258,2
+B027,decline_bench_press/dbp_5,728,2
+B028,decline_bench_press/dbp_7,643,2
+B029,hammer_curl/hammer curl_3,186,2
+B030,hammer_curl/hammer curl_6,319,2
+B031,hammer_curl/hammer curl_7,424,2
+B032,hammer_curl/hammer curl_8,126,2
+B033,hammer_curl/hammer curl_9,23,2
+B034,hammer_curl/hammer curl_9,122,2
+B035,hip_thrust/Barbell_Hip_Thrust_Tutorial__gluteworkout_AdobeExpress,27,2
+B036,hip_thrust/Barbell_Hip_Thrust_Tutorial__gluteworkout_AdobeExpress,97,2
+B037,hip_thrust/hip thrust_1,232,2
+B038,hip_thrust/hip thrust_13,53,2
+B039,hip_thrust/hip thrust_16,80,2
+B040,hip_thrust/hip thrust_2,10,2
+B041,hip_thrust/hip thrust_2,35,2
+B042,hip_thrust/hip thrust_4,460,2
+B043,incline_bench_press/incline bench press_1,58,2
+B044,incline_bench_press/incline bench press_27,134,2
+B045,incline_bench_press/incline bench press_29,134,2
+B046,incline_bench_press/incline bench press_30,821,2
+B047,incline_bench_press/incline bench press_31,35,2
+B048,incline_bench_press/incline bench press_32,48,2
+B049,lat_pulldown/lat pulldown_10,48,2
+B050,lat_pulldown/lat pulldown_12,85,2
+B051,lat_pulldown/lat pulldown_14,54,2
+B052,lat_pulldown/lat pulldown_44,112,2
+B053,lat_pulldown/lat pulldown_9,20,2
+B054,lateral_raise/lateral raise_22,55,2
+B055,lateral_raise/lateral raise_29,13,2
+B056,lateral_raise/lateral raise_3,15,2
+B057,lateral_raise/lateral raise_6,210,2
+B058,leg_extension/leg extension_1,221,2
+B059,leg_extension/leg extension_11,40,2
+B060,leg_extension/leg extension_15,110,2
+B061,leg_extension/leg extension_6,239,2
+B062,leg_raises/leg raises_10,168,2
+B063,leg_raises/leg raises_13,152,2
+B064,leg_raises/leg raises_18,44,2
+B065,leg_raises/leg raises_19,196,2
+B066,leg_raises/leg raises_20,42,2
+B067,plank/plank_7,6552,2
+B068,pull_up/pull up_14,90,2
+B069,pull_up/pull up_15,113,2
+B070,pull_up/pull up_17,3,2
+B071,pull_up/pull up_3,964,2
+B072,pull_up/pull up_8,126,2
+B073,push_up/push-up_22,73,2
+B074,push_up/push-up_52,279,2
+B075,romanian_deadlift/romanian deadlift_7,121,2
+B076,romanian_deadlift/romanian deadlift_7,194,2
+B077,romanian_deadlift/romanian deadlift_8,1809,2
+B078,romanian_deadlift/romanian deadlift_9,388,2
+B079,russian_twist/russian twist_5,1117,2
+B080,russian_twist/russian twist_8,41,2
+B081,squat/squat_10,92,2
+B082,squat/squat_15,118,2
+B083,squat/squat_21,224,2
+B084,squat/squat_3,255,2
+B085,squat/squat_5,43,2
+B086,squat/squat_6,57,2
+B087,t_bar_row/t bar row_12,40,2
+B088,t_bar_row/t bar row_12,41,2
+B089,t_bar_row/t bar row_19,291,2
+B090,t_bar_row/t bar row_20,437,2
+B091,t_bar_row/t bar row_4,428,2
+B092,tricep_dips/tricep dips_1,388,2
+B093,tricep_dips/tricep dips_11,327,2
+B094,tricep_dips/tricep dips_11,335,2
+B095,tricep_dips/tricep dips_2,318,2
+B096,tricep_dips/tricep dips_4,147,2
+B097,tricep_dips/tricep dips_9,385,2
+B098,tricep_pushdown/tricep pushdown_19,62,2
+B099,tricep_pushdown/tricep pushdown_3,50,2
+B100,tricep_pushdown/tricep pushdown_8,0,2

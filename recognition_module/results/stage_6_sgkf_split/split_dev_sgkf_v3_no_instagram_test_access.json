@@ -1,0 +1,9 @@
+[
+  {
+    "run_id": "stage9_final_5arms_20261122_165921",
+    "purpose": "single final test evaluation of the 5 frozen arms (efficientgcn, ctrgcn, stgcn, original, vjepa2), options a and d; approved by Rimsha, 2026-11-22 (chat: go ahead with the plan as written; run if every dev check passes)",
+    "time": "2026-11-22T17:03:05",
+    "test_sha256": "9c5a19765c88064f18c09750418cc61fcd1184f578f5a5f66b2f24d637330790",
+    "reauthorise_reason": null
+  }
+]

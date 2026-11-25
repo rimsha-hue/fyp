@@ -1,0 +1,15 @@
+﻿2026-11-22T12:54:23 start final original seed 0
+epoch=1 lr=0.0050 train_loss=2.2839 train_acc=0.1829 sec=6.0000
+epoch=20 lr=0.0467 train_loss=0.1941 train_acc=0.9390 sec=3.4000
+epoch=65 lr=0.0009 train_loss=0.0061 train_acc=1.0000 sec=3.7000
+epoch=70 lr=0.0000 train_loss=0.0071 train_acc=1.0000 sec=5.4000
+ALL-DEV done original s0: 328 train clips (dropped 0), 70 epochs, last.pt saved
+2026-11-22T12:58:58 end final original seed 0 exit 0
+2026-11-22T12:58:58 start final original seed 1
+epoch=1 lr=0.0050 train_loss=2.2474 train_acc=0.1829 sec=7.0000
+epoch=20 lr=0.0467 train_loss=0.1266 train_acc=0.9604 sec=3.6000
+epoch=65 lr=0.0009 train_loss=0.0065 train_acc=1.0000 sec=3.4000
+epoch=70 lr=0.0000 train_loss=0.0040 train_acc=1.0000 sec=3.4000
+ALL-DEV done original s1: 328 train clips (dropped 0), 70 epochs, last.pt saved
+2026-11-22T13:03:27 end final original seed 1 exit 0
+ALL DONE final original

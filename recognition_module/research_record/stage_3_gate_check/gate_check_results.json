@@ -1,0 +1,187 @@
+{
+  "A_label_counts": {
+    "P": 111,
+    "C": 80,
+    "W": 9
+  },
+  "gate_strict_W": {
+    "bad_labels": [
+      "W"
+    ],
+    "n_rejected_labelled": 100,
+    "n_accepted_labelled": 100,
+    "clips_rejected_sample": 63,
+    "clips_accepted_sample": 82,
+    "precision": 0.07,
+    "precision_ci95_clip_bootstrap": [
+      0.02631578947368421,
+      0.125
+    ],
+    "precision_ci95_wilson_items": [
+      0.034318824364064096,
+      0.13749671006529757
+    ],
+    "bad_rate_in_accepted": 0.02,
+    "bad_rate_in_accepted_ci95_clip_bootstrap": [
+      0.0,
+      0.05154639175257732
+    ],
+    "bad_rate_in_accepted_ci95_wilson_items": [
+      0.005501852234968185,
+      0.07001316294199365
+    ],
+    "recall_est": 0.07358026057370473,
+    "recall_ci95_clip_bootstrap": [
+      0.01991050672700723,
+      1.0
+    ],
+    "population": {
+      "accepted": 133964,
+      "rejected": 3040
+    },
+    "precision_by_reason": {
+      "bone_outlier": {
+        "n": 27,
+        "precision": 0.037037037037037035
+      },
+      "out_of_frame": {
+        "n": 3,
+        "precision": 0.3333333333333333
+      },
+      "spike": {
+        "n": 68,
+        "precision": 0.058823529411764705
+      },
+      "tiny": {
+        "n": 9,
+        "precision": 0.1111111111111111
+      }
+    },
+    "accepted_lower_masked": {
+      "n": 5,
+      "bad_rate": 0.0
+    }
+  },
+  "gate_lenient_WP": {
+    "bad_labels": [
+      "W",
+      "P"
+    ],
+    "n_rejected_labelled": 100,
+    "n_accepted_labelled": 100,
+    "clips_rejected_sample": 63,
+    "clips_accepted_sample": 82,
+    "precision": 0.94,
+    "precision_ci95_clip_bootstrap": [
+      0.8823529411764706,
+      0.9887640449438202
+    ],
+    "precision_ci95_wilson_items": [
+      0.8752303146877748,
+      0.9722142547333433
+    ],
+    "bad_rate_in_accepted": 0.26,
+    "bad_rate_in_accepted_ci95_clip_bootstrap": [
+      0.16964285714285715,
+      0.3617021276595745
+    ],
+    "bad_rate_in_accepted_ci95_wilson_items": [
+      0.18404578126986462,
+      0.35371172631861636
+    ],
+    "recall_est": 0.07582206014396002,
+    "recall_ci95_clip_bootstrap": [
+      0.05535213942882537,
+      0.11210718501706898
+    ],
+    "population": {
+      "accepted": 133964,
+      "rejected": 3040
+    },
+    "precision_by_reason": {
+      "bone_outlier": {
+        "n": 27,
+        "precision": 0.8888888888888888
+      },
+      "out_of_frame": {
+        "n": 3,
+        "precision": 1.0
+      },
+      "spike": {
+        "n": 68,
+        "precision": 0.9558823529411765
+      },
+      "tiny": {
+        "n": 9,
+        "precision": 1.0
+      }
+    },
+    "accepted_lower_masked": {
+      "n": 5,
+      "bad_rate": 1.0
+    }
+  },
+  "selection": {
+    "pose0": {
+      "n": 100,
+      "clips": 92,
+      "accuracy": 0.63,
+      "ci95_clip_bootstrap": [
+        0.5306122448979592,
+        0.7272727272727273
+      ],
+      "ci95_wilson_items": [
+        0.5322034757513312,
+        0.7181778743049083
+      ],
+      "person_level_accuracy": 0.64,
+      "person_level_ci95_clip_bootstrap": [
+        0.5408163265306123,
+        0.7374289772727265
+      ]
+    },
+    "tracks_pose_nostitch": {
+      "n": 100,
+      "clips": 92,
+      "accuracy": 0.52,
+      "ci95_clip_bootstrap": [
+        0.42,
+        0.6145833333333334
+      ],
+      "ci95_wilson_items": [
+        0.4231640509017654,
+        0.6153561567991945
+      ],
+      "person_level_accuracy": 0.54,
+      "person_level_ci95_clip_bootstrap": [
+        0.44329896907216493,
+        0.6336633663366337
+      ]
+    },
+    "tracks_centre_stitch": {
+      "n": 100,
+      "clips": 92,
+      "accuracy": 0.62,
+      "ci95_clip_bootstrap": [
+        0.5257731958762887,
+        0.7128712871287128
+      ],
+      "ci95_wilson_items": [
+        0.5220957382071033,
+        0.7090255079986562
+      ],
+      "person_level_accuracy": 0.64,
+      "person_level_ci95_clip_bootstrap": [
+        0.5480769230769231,
+        0.7291874999999997
+      ]
+    }
+  },
+  "selection_note": "accuracy: picked the labelled pose; person_level: for duplicates (note 'dup') any pose on the exerciser counts",
+  "B_duplicates": 5,
+  "B_label_counts": {
+    "1": 63,
+    "2": 31,
+    "0": 6
+  }
+}

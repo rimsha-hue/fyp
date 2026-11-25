@@ -1,0 +1,13 @@
+clip,class,a_0,a_1,b_0,b_1,c_0,c_1,d_ens
+barbell biceps curl_41,barbell_biceps_curl,deadlift (67% DL),deadlift (67% DL),tricep_pushdown (36% DL),tricep_pushdown (25% DL),tricep_pushdown (31% DL),tricep_pushdown (36% DL),tricep_pushdown (31% DL)
+new_curl_db_side_01,barbell_biceps_curl,barbell_biceps_curl (0% DL),barbell_biceps_curl (0% DL),barbell_biceps_curl (0% DL),barbell_biceps_curl (0% DL),barbell_biceps_curl (0% DL),pull_up (0% DL),barbell_biceps_curl (0% DL)
+squat_18,squat,lateral_raise (0% DL),lateral_raise (20% DL),lateral_raise (12% DL),lateral_raise (6% DL),lateral_raise (0% DL),lateral_raise (0% DL),lateral_raise (0% DL)
+squat_19,squat,lateral_raise (11% DL),lateral_raise (0% DL),lateral_raise (17% DL),lateral_raise (0% DL),lateral_raise (14% DL),lateral_raise (0% DL),lateral_raise (0% DL)
+tricep dips_3,tricep_dips,deadlift (77% DL),deadlift (100% DL),deadlift (78% DL),deadlift (100% DL),deadlift (70% DL),deadlift (100% DL),deadlift (90% DL)
+tricep dips_4,tricep_dips,push_up (0% DL),tricep_dips (0% DL),push_up (0% DL),tricep_dips (0% DL),push_up (0% DL),tricep_dips (0% DL),tricep_dips (0% DL)
+tricep pushdown_32,tricep_pushdown,deadlift (67% DL),barbell_biceps_curl (0% DL),deadlift (62% DL),barbell_biceps_curl (0% DL),deadlift (62% DL),barbell_biceps_curl (0% DL),barbell_biceps_curl (27% DL)
+tricep pushdown_33,tricep_pushdown,deadlift (50% DL),barbell_biceps_curl (0% DL),deadlift (57% DL),barbell_biceps_curl (0% DL),deadlift (93% DL),barbell_biceps_curl (0% DL),barbell_biceps_curl (0% DL)
+deadlift_15,deadlift,deadlift (100% DL),deadlift (100% DL),deadlift (100% DL),deadlift (100% DL),deadlift (100% DL),deadlift (100% DL),deadlift (100% DL)
+deadlift_16,deadlift,deadlift (100% DL),tricep_dips (40% DL),deadlift (100% DL),tricep_dips (36% DL),deadlift (100% DL),deadlift (48% DL),deadlift (100% DL)
+deadlift_18,deadlift,tricep_dips (50% DL),tricep_dips (0% DL),tricep_dips (35% DL),tricep_dips (0% DL),tricep_dips (37% DL),tricep_dips (0% DL),tricep_dips (13% DL)
+deadlift_24,deadlift,deadlift (50% DL),deadlift (100% DL),deadlift (66% DL),deadlift (100% DL),deadlift (55% DL),deadlift (100% DL),deadlift (80% DL)

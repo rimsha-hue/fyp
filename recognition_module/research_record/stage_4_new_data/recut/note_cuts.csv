@@ -1,0 +1,10 @@
+plan_id,note,cut_before_s,frames_before,cut_after_s,frames_after,file_s,rule
+N008,start from 0:56-1:58,0.00-12.97,388,0.00-12.97,388,12.97,whole file (decision)
+N017,start from 0:42-0:58,42.00-58.00,384,dropped,0,92.46,reviewed cut
+N019,start from 0:30,30.36-57.12,669,30.00-57.12,678,57.12,note
+N032,star from 0:28,28.13-53.35,756,27.99-51.99,719,71.47,note start + reviewed end
+N035,start form 0:16,16.27-54.85,925,16.02-57.02,983,57.02,note
+N036,start from 0:00-0:16,0.33-16.02,376,0.00-16.02,384,57.02,note
+N038,start from 0:27,27.32-57.81,731,26.99-60.56,805,60.56,note
+N039,start from 0:00-0:27,1.42-26.99,613,0.00-26.99,647,60.56,note
+N044,start from 0:21,21.00-32.55,693,21.00-32.55,693,32.55,note

@@ -1,0 +1,11 @@
+class,precision,recall,f1,support,note
+barbell_biceps_curl,1.0,0.875,0.9333333333333333,8,
+chest_fly_machine,0.6,0.75,0.6666666666666666,4,
+deadlift,0.75,1.0,0.8571428571428571,3,
+lateral_raise,1.0,0.875,0.9333333333333333,8,
+leg_raises,1.0,1.0,1.0,4,
+pull_up,0.8,1.0,0.8888888888888888,4,
+push_up,1.0,1.0,1.0,8,
+squat,0.8571428571428571,0.6666666666666666,0.75,9,
+tricep_dips,1.0,1.0,1.0,2,insufficient data
+tricep_pushdown,0.8888888888888888,1.0,0.9411764705882353,8,

@@ -1,0 +1,41 @@
+[ 2026-10-11 23:22:15,180 ] Saving folder path: ./workdir/stage_0_reference_full/temp
+[ 2026-10-11 23:22:15,180 ] 
+[ 2026-10-11 23:22:15,180 ] Starting preparing ...
+[ 2026-10-11 23:22:15,183 ] Saving model name: 3001_EfficientGCN-B0_gym-xsub
+[ 2026-10-11 23:22:17,277 ] GPU-0 used: 209.0MB
+[ 2026-10-11 23:22:17,281 ] Dataset: gym-xsub
+[ 2026-10-11 23:22:17,281 ] Batch size: train-8, eval-8
+[ 2026-10-11 23:22:17,281 ] Data shape (branch, channel, frame, joint, person): [3, 6, 150, 33, 1]
+[ 2026-10-11 23:22:17,281 ] Number of action classes: 22
+[ 2026-10-11 23:22:17,303 ] Model: EfficientGCN-B0 {'stem_channel': 64, 'block_args': [[48, 1, 0.5], [24, 1, 0.5], [64, 2, 1], [128, 2, 1]], 'fusion_stage': 2, 'act_type': 'swish', 'att_type': 'stja', 'layer_type': 'SG', 'drop_prob': 0.25, 'kernel_size': [5, 2], 'scale_args': [1.2, 1.35], 'expand_ratio': 0, 'reduct_ratio': 2, 'bias': True, 'edge': True}
+[ 2026-10-11 23:22:17,422 ] Model profile: 0.94G FLOPs and 0.28M Parameters
+[ 2026-10-11 23:22:19,026 ] Optimizer: SGD {'lr': 0.05, 'momentum': 0.9, 'nesterov': True, 'weight_decay': 0.0001}
+[ 2026-10-11 23:22:19,026 ] LR_Scheduler: cosine {'max_epoch': 70, 'warm_up': 10}
+[ 2026-10-11 23:22:19,026 ] Loss function: CrossEntropyLoss
+[ 2026-10-11 23:22:19,026 ] Successful!
+[ 2026-10-11 23:22:19,026 ] 
+[ 2026-10-11 23:22:19,026 ] Loading evaluating model ...
+[ 2026-10-11 23:22:19,026 ] Please choose the evaluating model from the following models.
+[ 2026-10-11 23:22:19,026 ] Default is the initial or pretrained model.
+[ 2026-10-11 23:22:19,026 ] (1) accuracy: 88.71% | training time: 2026-10-11 22-49-02
+[ 2026-10-11 23:22:19,027 ] Your choice (number of the model, q for quit): 
+[ 2026-10-11 23:22:19,080 ] Successful!
+[ 2026-10-11 23:22:19,080 ] 
+[ 2026-10-11 23:22:19,080 ] Starting evaluating ...
+.\.venv\Scripts\python.exe : 
+At line:17 char:1
++ .\.venv\Scripts\python.exe scripts\eval_stage0_wrapper.py 2>&1 | Tee- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  0%|          | 0/16 [00:00<?, ?it/s]
+  6%|6         | 1/16 [00:14<03:42, 14.85s/it]
+ 38%|###7      | 6/16 [00:14<00:18,  1.84s/it]
+ 69%|######8   | 11/16 [00:15<00:04,  1.20it/s]
+100%|##########| 16/16 [00:15<00:00,  2.06it/s]
+100%|##########| 16/16 [00:16<00:00,  1.02s/it]
+[ 2026-10-11 23:22:35,332 ] Top-1 accuracy: 110/124(88.71%), Top-5 accuracy: 122/124(98.39%), Mean loss:0.4824
+[ 2026-10-11 23:22:35,332 ] Evaluating time: 16.25s, Speed: 7.88 sequences/(second*GPU)
+[ 2026-10-11 23:22:35,333 ] 
+[ 2026-10-11 23:22:35,333 ] Finish evaluating!

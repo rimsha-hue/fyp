@@ -1,0 +1,11 @@
+class,clips,ids,largest_id_share_pct
+barbell_biceps_curl,61,21,29.5
+chest_fly_machine,28,15,21.4
+deadlift,32,12,40.6
+lateral_raise,37,7,27.0
+leg_raises,20,9,30.0
+pull_up,26,13,15.4
+push_up,56,15,19.6
+squat,29,10,31.0
+tricep_dips,20,9,20.0
+tricep_pushdown,50,17,16.0

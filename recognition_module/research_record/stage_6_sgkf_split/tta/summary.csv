@@ -1,0 +1,5 @@
+option,what,macro_f1_0,ci95_0,macro_f1_1,ci95_1,macro_f1,top1,deadlift_fp_windows_pct,deadlift_fp_clips_pct,deadlift_window_recall_pct,errors,n_predictions,diff_vs_a,diff_ci95,macro_f1_ens,ci95_ens,largest_class_drop,rule
+a,"current (stride 15, mean of window logits)",0.9224,"[0.8871, 0.9493]",0.9091,"[0.8732, 0.9377]",0.9157,0.9192,1.62,1.0,90.22,53,656,,,,,,
+b,every window,0.9303,"[0.896, 0.9553]",0.9126,"[0.8773, 0.9406]",0.9215,0.9238,1.64,0.66,89.43,50,656,0.0058,"[0.0004, 0.0126]",,,tricep_pushdown -0.010,FAIL (macro-F1)
+c,every window + mirror TTA,0.9206,"[0.886, 0.9462]",0.9254,"[0.8927, 0.9511]",0.923,0.9253,1.68,0.66,89.8,49,656,0.0073,"[-0.0028, 0.0178]",,,pull_up -0.028,FAIL (macro-F1)
+d,every window + mirror TTA + 2-seed ensemble,,,,,0.9351,0.936,1.45,0.33,91.14,21,328,0.0194,"[0.0075, 0.0328]",0.9351,"[0.9048, 0.9591]",pull_up -0.019,PASS

@@ -1,0 +1,43 @@
+plan_id,video,clips_before_s,clips_after_s,frames_before,frames_after,rule,reason,changed
+I001,deadlift/new_deadlift_01_DKD7cf0RQXf,0.07-31.07,8.00-32.50,930,735,reviewed cut,"report: 0-8 s intro (putting on belt, drinking)",True
+I002,deadlift/new_deadlift_02_DbGaxc3OzZm,0.03-19.23,0.00-15.50,576,465,reviewed cut,report: walks off after 15.5 s,True
+I003,deadlift/new_deadlift_03_DYiUtpasnnK,0.00-25.04,0.00-25.04,626,626,motion + card trim,,False
+I004,deadlift/new_deadlift_04_DMRvPnLhcMy,0.13-55.50,0.13-55.50,1661,1661,motion + card trim,,False
+I005,deadlift/new_deadlift_05_DeuKUSHCAqt,0.17-25.60,0.00-7.70; 7.70-14.40; 20.13-25.97,763,607,reviewed cut,"camera angle changes at 7.70, 14.40, 20.13 s (frame difference; report said ~7.5, ~14, ~20.5 s) -> one part per angle (no window across a cut); max 3 parts per video, the 3 longest kept",True
+I006,deadlift/new_deadlift_06_DerufzhIdXM,0.50-54.93,0.00-47.00,1633,1410,reviewed cut,report: man walks into frame at ~47 s,True
+I007,deadlift/new_deadlift_07_DfPooJazl4d,0.00-25.87,0.00-25.87,776,776,motion + card trim,,False
+I008,deadlift/new_deadlift_08_DRPOX8WAijF,0.00-22.03,4.00-19.50,661,465,reviewed cut,report: talking close-ups 0-4 s and 19.5 s+,True
+I009,deadlift/new_deadlift_09_De6KHh1z_eN,0.00-31.40,2.50-31.40,942,867,reviewed cut,report: 0-2.5 s walking in,True
+I010,deadlift/new_deadlift_10_DZIRPsvv7me,0.00-26.03,0.00-24.00,781,720,reviewed cut,report: walking 24 s+,True
+I011,deadlift/new_deadlift_11_DJ1po9nIsP4,0.20-44.00; 49.83-53.97,0.20-44.00; 49.83-53.97,1438,1438,motion + card trim,,False
+I012,deadlift/new_deadlift_12_DbVVsSqMk1q,0.27-46.53,0.00-40.00,1388,1200,reviewed cut,report: walks off after ~40 s,True
+I013,lateral_raise/new_lateral_raise_01_Dak_6q6t8iz,0.40-12.33,3.00-12.33,358,280,reviewed cut,report: 0-3 s selfie intro,True
+I014,lateral_raise/new_lateral_raise_02_DdKOn9GNyWD,0.10-14.03,0.10-14.03,418,418,motion + card trim,,False
+I015,lateral_raise/new_lateral_raise_03_DdVPWHCN50n,0.00-16.20,5.00-17.00,486,360,reviewed cut,report: 0-5 s picking up dumbbells,True
+I016,lateral_raise/new_lateral_raise_04_DbWFQ5fIjAm,0.27-18.43,12.00-18.97,545,209,reviewed cut,"report: 0-12 s only hands attaching a strap, no body",True
+I017,lateral_raise/new_lateral_raise_05_DOQQsu0CIp6,0.07-25.33,6.00-24.00,758,540,reviewed cut,"report: 0-5 s wrong-way swinging demo, 24 s+ putting weights down",True
+I018,lateral_raise/new_lateral_raise_06_DdEy6JeCJ_7,0.00-7.60,0.00-7.60,228,228,motion + card trim,,False
+I019,lateral_raise/new_lateral_raise_07_Dc0zgDWOteQ,0.00-33.17,1.50-9.50,995,240,reviewed cut,report: 0-1.5 s walking in; 9.5-12 s changing weights; 12-21 s raises above the head (different movement); 21-33 s pulses / standing,True
+I020,lateral_raise/new_lateral_raise_08_DfNNmUhJXo3,0.00-12.50,1.00-12.50,375,345,reviewed cut,report: 0-1 s getting ready,True
+I021,lateral_raise/new_lateral_raise_09_DYh9HdHA-9y,0.93-10.70,4.00-11.00,293,210,reviewed cut,report: 1-4 s talking close-up,True
+I022,squat/new_squat_01_DasVYRtRgEu,0.00-17.70,3.00-17.70,531,441,reviewed cut,report: 0-3 s walking in,True
+I023,squat/new_squat_02_C95BhqpNnNe,0.00-23.10,0.00-23.10,693,693,motion + card trim,,False
+I024,squat/new_squat_03_DeOPDswy6hf,0.17-16.30,3.00-13.50,484,315,reviewed cut,"report: 0-3 s intro, 13.5 s+ talking to camera",True
+I025,squat/new_squat_04_DcblyciuHUh,0.07-36.77,15.00-34.00,1101,570,reviewed cut,"report: 0-15 s setting up the bar, squats ~15-34 s",True
+I026,squat/new_squat_05_DRmKfheEnsf,0.10-12.47,0.10-12.47,371,371,motion + card trim,,False
+I027,squat/new_squat_06_DfkLlE7tt7A,0.00-20.77,4.00-12.00,623,240,reviewed cut,"report: 0-4 s unracking, 12-16 s plate hides her body, 18 s+ re-racking (16-18 s < 3 s, not kept)",True
+I028,squat/new_squat_07_DfanO40TIR7,0.20-34.37,0.00-31.00,1025,930,reviewed cut,report: 31 s+ selfie and shaky camera,True
+I029,squat/new_squat_08_DP6xZE4kSxx,0.07-12.23,3.50-11.00,365,225,reviewed cut,"report: 0-3.5 s picking up dumbbell, cut to another angle at ~11 s",True
+I030,squat/new_squat_09_DXjiNsND0wu,0.00-9.73,0.00-9.73,292,292,motion + card trim,,False
+I031,squat/new_squat_10_CrbQ3vzAYwF,0.00-14.43,0.00-14.43,433,433,motion + card trim,,False
+I032,squat/new_squat_11_C2-X_SzPmA1,0.00-15.05,0.00-15.05,361,361,motion + card trim,,False
+I033,squat/new_squat_12_De2oT9fsvS7,2.77-19.63,0.00-16.50,506,495,reviewed cut,report: 16.5 s+ putting dumbbell down,True
+I034,squat/new_squat_13_Dch3vDPimui,0.20-17.27,2.00-17.57,512,467,reviewed cut,report: 0-2 s standing / talking,True
+I035,squat/new_squat_14_DawKnqQjyNu,0.00-34.30,0.00-34.30,1029,1029,motion + card trim,,False
+I036,squat/new_squat_15_DePPm7GtMp2,0.04-10.04,0.04-10.04,240,240,motion + card trim,,False
+I037,squat/new_squat_16_DSm8EqrAbT3,0.00-15.53,4.00-15.53,466,346,reviewed cut,report: 0-4 s standing with title text,True
+I038,squat/new_squat_17_DehypH7v70W,0.00-10.70,0.00-10.70,321,321,motion + card trim,,False
+I039,squat/new_squat_18_Dc2uIdSOIIf,0.47-4.13,0.00-3.00,110,90,reviewed cut,Rimsha 2026-11-20: 3-10 s is a held squat pose (not squat motion) -> only the first rep 0-3 s kept; segments not joined,True
+I040,squat/new_squat_19_DfRf0tjTwgi,0.43-13.27,0.43-13.27,385,385,motion + card trim,,False
+I041,squat/new_squat_20_BkDGjctgV2o,0.13-10.73,0.13-10.73,318,318,motion + card trim,,False
+I042,squat/new_squat_21_DXwlYkmzWl9,0.00-8.53,0.00-7.00,256,210,reviewed cut,report: 7 s+ selfie with a second person,True

@@ -1,0 +1,17 @@
+﻿2026-11-22T14:03:38 start final ctrgcn seed 0
+all-dev: training on 328 dev clips, no validation fold
+device cuda:0; train 328 clips / 3295 windows; val 0 clips / 0 windows; V=19
+epoch=1 lr=0.0400 train_loss=1.9692 train_acc=0.5354 sec=53.9000
+epoch=20 lr=0.1000 train_loss=0.0947 train_acc=0.9720 sec=51.4000
+epoch=65 lr=0.0100 train_loss=0.0108 train_acc=0.9982 sec=51.9000
+ALL-DEV done: 65 epochs, last.pt saved
+2026-11-22T14:59:29 end final ctrgcn seed 0 exit 0
+2026-11-22T14:59:29 start final ctrgcn seed 1
+all-dev: training on 328 dev clips, no validation fold
+device cuda:0; train 328 clips / 3295 windows; val 0 clips / 0 windows; V=19
+epoch=1 lr=0.0400 train_loss=1.7423 train_acc=0.5713 sec=52.0000
+epoch=20 lr=0.1000 train_loss=0.0959 train_acc=0.9707 sec=51.3000
+epoch=65 lr=0.0100 train_loss=0.0041 train_acc=0.9988 sec=65.4000
+ALL-DEV done: 65 epochs, last.pt saved
+2026-11-22T16:04:28 end final ctrgcn seed 1 exit 0
+ALL DONE final ctrgcn

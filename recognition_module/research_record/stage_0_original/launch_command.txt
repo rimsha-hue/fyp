@@ -1,0 +1,7 @@
+# Stage 0 reference training run (PowerShell, repo root, nvml workaround from CONTEXT.md section 4)
+# Run folder: workdir/stage_0_reference_full/3001_EfficientGCN-B0_gym-xsub/2026-10-11 22-49-02
+# Code commit: 75b60864815e5f32a8316304939a5718d47ce233 (no tracked changes under src/, configs/, scripts/)
+# Data packaged beforehand (2026-10-11 22:19) with: .\.venv\Scripts\python.exe scripts\train_gcn.py --config 3001 --generate_data
+.\.venv\Scripts\python.exe -c "import ctypes,pynvml,runpy,sys; pynvml.nvmlLib=ctypes.CDLL(r'C:\Windows\System32\nvml.dll'); sys.argv=['scripts/train_gcn.py','--config','3001','--gpus','0','--work_dir','./workdir/stage_0_reference_full']; runpy.run_path('scripts/train_gcn.py',run_name='__main__')"
+
+# Evaluation of the best checkpoint (eval_log.txt): .\.venv\Scripts\python.exe scripts\eval_stage0_wrapper.py

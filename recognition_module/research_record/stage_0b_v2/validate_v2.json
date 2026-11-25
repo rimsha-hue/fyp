@@ -1,0 +1,25 @@
+{
+  "skeletons": "data/processed/skeletons_v2",
+  "json_files": 144956,
+  "bad_files": [],
+  "distinct_settings": 1,
+  "settings": [
+    {
+      "count": 144956,
+      "extraction": {
+        "git_hash": "ed8dc18a359239ea33c0d8e898f1178e569ce8b0",
+        "mediapipe_version": "0.10.35",
+        "min_pose_detection_confidence": 0.5,
+        "min_pose_presence_confidence": 0.5,
+        "min_tracking_confidence": 0.5,
+        "model": "pose_landmarker_heavy",
+        "model_sha256": "64437af838a65d18e5ba7a0d39b465540069bc8aae8308de3e318aad31fcbc7b",
+        "num_poses": 2,
+        "primary_pose": "index 0 of MediaPipe output",
+        "running_mode": "IMAGE"
+      }
+    }
+  ],
+  "incomplete_videos": [],
+  "ok": true
+}

@@ -1,0 +1,358 @@
+{
+ "cpu": {
+  "date": "2026-11-25",
+  "machine": {
+   "cpu": "11th Gen Intel(R) Core(TM) i9-11900H @ 2.50GHz",
+   "physical_cores": 8,
+   "logical_cores": 16,
+   "torch_threads_default": 8,
+   "torch": "2.6.0+cu124",
+   "mediapipe": "0.10.35",
+   "opencv": "5.0.0",
+   "python": "3.11.9",
+   "os": "Windows-10-10.0.26200-SP0",
+   "device": "cpu",
+   "cuda_visible": false,
+   "gpu": null,
+   "CUDA_VISIBLE_DEVICES": "-1"
+  },
+  "model_version": "final_a2:4bd0704b:6aa30435",
+  "settings": {
+   "stream": {
+    "buffer_seconds": 3.0,
+    "predict_every_s": 0.5,
+    "vote_size": 5,
+    "stable_votes": 3,
+    "max_interp_gap_s": 0.2,
+    "max_in_flight": 2,
+    "not_moving": {
+     "threshold": 0.08,
+     "smooth_frames": 15,
+     "min_visibility": 0.5
+    }
+   },
+   "pose": {
+    "model": "models/pose_landmarker_heavy.task",
+    "running_mode": "IMAGE",
+    "num_poses": 2,
+    "confidence": 0.5,
+    "workers": 2
+   },
+   "browser_frames": "<= 960 px wide, JPEG q85",
+   "warmup": 10
+  },
+  "videos": [
+   "data/raw/videos/squat/squat_1.MOV",
+   "data/raw/videos/barbell biceps curl/barbell biceps curl_45.mp4",
+   "data/raw/videos/tricep Pushdown/tricep pushdown_42.mp4",
+   "data/raw/videos/lateral raise/lateral raise_5.MOV",
+   "data/raw/videos/push-up/push-up_53.mp4"
+  ],
+  "part1_mediapipe": {
+   "workers_1": {
+    "n": 400,
+    "median_ms": 85.64,
+    "p90_ms": 96.52,
+    "mean_ms": 86.8,
+    "pose_fps": 11.52
+   },
+   "workers_2": {
+    "n": 400,
+    "median_ms": 125.1,
+    "p90_ms": 146.58,
+    "mean_ms": 126.02,
+    "pose_fps": 15.85
+   }
+  },
+  "part2_preprocessing": {
+   "preprocessing": {
+    "n": 155,
+    "median_ms": 14.83,
+    "p90_ms": 23.19,
+    "mean_ms": 17.04
+   },
+   "model_inside_compute": {
+    "n": 145,
+    "median_ms": 84.03,
+    "p90_ms": 94.06,
+    "mean_ms": 87.41
+   },
+   "updates": 165,
+   "status_counts": {
+    "no_body": 10,
+    "ok": 155
+   }
+  },
+  "part3_model": {
+   "threads_8_default": {
+    "live_d": {
+     "n": 155,
+     "median_ms": 83.94,
+     "p90_ms": 90.14,
+     "mean_ms": 85.69
+    },
+    "light": {
+     "n": 155,
+     "median_ms": 20.42,
+     "p90_ms": 22.99,
+     "mean_ms": 20.92
+    }
+   },
+   "threads_1": {
+    "live_d": {
+     "n": 155,
+     "median_ms": 70.05,
+     "p90_ms": 79.44,
+     "mean_ms": 73.36
+    },
+    "light": {
+     "n": 155,
+     "median_ms": 17.99,
+     "p90_ms": 29.99,
+     "mean_ms": 20.46
+    }
+   },
+   "threads_2": {
+    "live_d": {
+     "n": 155,
+     "median_ms": 67.47,
+     "p90_ms": 93.35,
+     "mean_ms": 75.28
+    },
+    "light": {
+     "n": 155,
+     "median_ms": 16.2,
+     "p90_ms": 17.09,
+     "mean_ms": 16.41
+    }
+   },
+   "threads_4": {
+    "live_d": {
+     "n": 155,
+     "median_ms": 69.67,
+     "p90_ms": 73.55,
+     "mean_ms": 70.63
+    },
+    "light": {
+     "n": 155,
+     "median_ms": 17.23,
+     "p90_ms": 18.79,
+     "mean_ms": 17.55
+    }
+   }
+  },
+  "part4_pipeline": {
+   "videos": [
+    {
+     "video": "squat_1.MOV",
+     "frames": 587,
+     "wall_s": 33.36,
+     "fps": 17.6,
+     "sets": [
+      "squat"
+     ]
+    },
+    {
+     "video": "barbell biceps curl_45.mp4",
+     "frames": 421,
+     "wall_s": 27.85,
+     "fps": 15.12,
+     "sets": [
+      "barbell_biceps_curl"
+     ]
+    },
+    {
+     "video": "tricep pushdown_42.mp4",
+     "frames": 471,
+     "wall_s": 21.88,
+     "fps": 21.53,
+     "sets": [
+      "tricep_pushdown"
+     ]
+    },
+    {
+     "video": "lateral raise_5.MOV",
+     "frames": 585,
+     "wall_s": 39.51,
+     "fps": 14.81,
+     "sets": [
+      "lateral_raise"
+     ]
+    },
+    {
+     "video": "push-up_53.mp4",
+     "frames": 663,
+     "wall_s": 44.57,
+     "fps": 14.88,
+     "sets": [
+      "push_up"
+     ]
+    }
+   ],
+   "frames": 2727,
+   "pipeline_fps": 16.31,
+   "update_under_load": {
+    "n": 175,
+    "median_ms": 160.31,
+    "p90_ms": 178.85,
+    "mean_ms": 140.76
+   }
+  },
+  "part5_offline_30s": {
+   "video": "chest fly machine_26.mp4",
+   "duration_s": 31.53,
+   "frames": 756,
+   "pose_s": 78.79,
+   "live_replay_s": 7.06,
+   "clip_option_d_s": 54.34,
+   "clip_option_d_windows": 886,
+   "clip_option_d_label": "chest_fly_machine",
+   "total_s": 140.2,
+   "total_per_video_second": 4.45,
+   "note": "pose on the native frames (recognize_video), 2 workers"
+  }
+ },
+ "gpu_reference": {
+  "date": "2026-11-25",
+  "machine": {
+   "cpu": "11th Gen Intel(R) Core(TM) i9-11900H @ 2.50GHz",
+   "physical_cores": 8,
+   "logical_cores": 16,
+   "torch_threads_default": 8,
+   "torch": "2.6.0+cu124",
+   "mediapipe": "0.10.35",
+   "opencv": "5.0.0",
+   "python": "3.11.9",
+   "os": "Windows-10-10.0.26200-SP0",
+   "device": "cuda:0",
+   "cuda_visible": true,
+   "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+   "CUDA_VISIBLE_DEVICES": null
+  },
+  "model_version": "final_a2:4bd0704b:6aa30435",
+  "settings": {
+   "stream": {
+    "buffer_seconds": 3.0,
+    "predict_every_s": 0.5,
+    "vote_size": 5,
+    "stable_votes": 3,
+    "max_interp_gap_s": 0.2,
+    "max_in_flight": 2,
+    "not_moving": {
+     "threshold": 0.08,
+     "smooth_frames": 15,
+     "min_visibility": 0.5
+    }
+   },
+   "pose": {
+    "model": "models/pose_landmarker_heavy.task",
+    "running_mode": "IMAGE",
+    "num_poses": 2,
+    "confidence": 0.5,
+    "workers": 2
+   },
+   "browser_frames": "<= 960 px wide, JPEG q85",
+   "warmup": 10
+  },
+  "videos": [
+   "data/raw/videos/squat/squat_1.MOV",
+   "data/raw/videos/barbell biceps curl/barbell biceps curl_45.mp4",
+   "data/raw/videos/tricep Pushdown/tricep pushdown_42.mp4",
+   "data/raw/videos/lateral raise/lateral raise_5.MOV",
+   "data/raw/videos/push-up/push-up_53.mp4"
+  ],
+  "part1_mediapipe": {
+   "workers_1": {
+    "n": 400,
+    "median_ms": 116.92,
+    "p90_ms": 168.03,
+    "mean_ms": 127.09,
+    "pose_fps": 7.87
+   },
+   "workers_2": {
+    "n": 400,
+    "median_ms": 165.49,
+    "p90_ms": 196.01,
+    "mean_ms": 164.45,
+    "pose_fps": 12.14
+   }
+  },
+  "part2_preprocessing": {
+   "preprocessing": {
+    "n": 155,
+    "median_ms": 13.41,
+    "p90_ms": 21.26,
+    "mean_ms": 14.94
+   },
+   "model_inside_compute": {
+    "n": 145,
+    "median_ms": 68.47,
+    "p90_ms": 82.64,
+    "mean_ms": 72.07
+   },
+   "updates": 165,
+   "status_counts": {
+    "no_body": 10,
+    "ok": 155
+   }
+  },
+  "part3_model": {
+   "threads_8_default": {
+    "live_d": {
+     "n": 155,
+     "median_ms": 71.11,
+     "p90_ms": 83.96,
+     "mean_ms": 73.1
+    },
+    "light": {
+     "n": 155,
+     "median_ms": 14.37,
+     "p90_ms": 17.63,
+     "mean_ms": 14.45
+    }
+   },
+   "threads_1": {
+    "live_d": {
+     "n": 155,
+     "median_ms": 59.15,
+     "p90_ms": 75.86,
+     "mean_ms": 63.3
+    },
+    "light": {
+     "n": 155,
+     "median_ms": 14.35,
+     "p90_ms": 18.26,
+     "mean_ms": 14.67
+    }
+   },
+   "threads_2": {
+    "live_d": {
+     "n": 155,
+     "median_ms": 56.51,
+     "p90_ms": 63.57,
+     "mean_ms": 58.71
+    },
+    "light": {
+     "n": 155,
+     "median_ms": 12.17,
+     "p90_ms": 13.7,
+     "mean_ms": 12.32
+    }
+   },
+   "threads_4": {
+    "live_d": {
+     "n": 155,
+     "median_ms": 66.78,
+     "p90_ms": 89.3,
+     "mean_ms": 70.17
+    },
+    "light": {
+     "n": 155,
+     "median_ms": 14.15,
+     "p90_ms": 21.16,
+     "mean_ms": 14.89
+    }
+   }
+  }
+ }
+}

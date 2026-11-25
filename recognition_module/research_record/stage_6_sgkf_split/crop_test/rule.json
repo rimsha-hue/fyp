@@ -1,0 +1,11 @@
+{
+  "instagram_deadlift_clips": 15,
+  "median_jitter_old": 0.0279,
+  "median_jitter_new": 0.0245,
+  "jitter_drop_pct": 12.2,
+  "jitter_ok": false,
+  "median_lowvis_old": 9.28,
+  "median_lowvis_new": 9.13,
+  "lowvis_ok": true,
+  "cleaner": false
+}

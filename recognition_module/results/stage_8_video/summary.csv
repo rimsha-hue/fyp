@@ -1,0 +1,5 @@
+arm,option,macro_f1_0,ci95_0,macro_f1_1,ci95_1,macro_f1,top1,deadlift_fp_clips_pct,deadlift_fp_windows_pct,errors_per_seed,macro_f1_ens,ci95_ens,diff_vs_efficientgcn,diff_ci95,diff_vs_efficientgcn_d,diff_vs_efficientgcn_d_ci95
+efficientgcn,a,0.9224,"[0.8871, 0.9493]",0.9091,"[0.8732, 0.9377]",0.9157,0.9192,1.0,1.62,26.5,,,,,,
+efficientgcn,d,,,,,0.9351,0.936,0.33,1.45,21.0,0.9351,"[0.9048, 0.9591]",,,,
+vjepa2,a,0.9464,"[0.917, 0.969]",0.9376,"[0.9057, 0.9634]",0.942,0.9466,0.5,,17.5,,,0.0263,"[-0.0038, 0.0564]",0.0069,"[-0.0234, 0.0374]"
+vjepa2,d,,,,,0.941,0.9451,0.66,,18.0,0.941,"[0.911, 0.9637]",0.0059,"[-0.024, 0.036]",,

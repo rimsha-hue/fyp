@@ -1,0 +1,22 @@
+{
+  "seed": 0,
+  "seed_reason": "seed 0 below 4; highest min over seeds 0-9 = 3, lowest such seed",
+  "subjects_in_more_than_one_fold": [],
+  "test_subjects_in_dev_pool": [],
+  "test_clips_in_dev_pool": [],
+  "every_pool_clip_in_exactly_one_val": true,
+  "train_val_disjoint": true,
+  "min_val_clips_per_class_fold_A3": 3,
+  "min_val_clips_per_class_fold_A2": 3,
+  "subjects_with_several_classes": 5,
+  "pool": {
+    "clips": 373,
+    "subjects": 169,
+    "by_source": {
+      "dev": 291,
+      "instagram_v3": 45,
+      "youtube_v2": 37
+    }
+  },
+  "all_ok": true
+}
