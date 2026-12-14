@@ -52,6 +52,11 @@ button:disabled { opacity: .45; cursor: default; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
 .cap { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
 .cap small { text-transform: none; letter-spacing: 0; color: var(--muted); }
+.fps-warn { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--amber); color: #231500; font-weight: 600; }
+.reps-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.reps-two b { display: block; font-size: 40px; line-height: 1.1; }
+.reps-two span { font-size: 12px; color: var(--ink-2); }
+.reps-note { margin-top: 6px; font-size: 12px; color: var(--muted); min-height: 1.2em; }
 .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
 .pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }

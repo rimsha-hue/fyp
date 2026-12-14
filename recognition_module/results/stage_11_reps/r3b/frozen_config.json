@@ -1,0 +1,34 @@
+{
+ "method": "A + R3b short-clip angle fallback",
+ "recognition_mode": "final_b1",
+ "setting": {
+  "prom_frac": {
+   "barbell_biceps_curl": 0.25,
+   "leg_raises": 0.25,
+   "other": 0.25
+  },
+  "fb_prom_frac": 0.25,
+  "buffer_s": 6.0,
+  "smooth_frac": 0.3
+ },
+ "fixed_constants": {
+  "fallback_max_a": 1,
+  "min_vis": 0.5,
+  "min_valid_share": 0.5,
+  "min_valid_frames": 8,
+  "grid_fps": 30,
+  "smooth_s": 0.3,
+  "min_gap_s": 0.8,
+  "min_range_deg": 20
+ },
+ "scope": "trimmed clips (one clip = one set)",
+ "config_sha256": "2aa58ebbe4ebed3a7357365175b1a4b1c553183752554c1ff3bbf0d17d80fdbc",
+ "code_sha256_lf": {
+  "src/live/counters_r3b.py": "c57d7935d464139dd87c03827b8f89cda08694d92472936a8c89039f09a19225",
+  "src/live/counters.py": "ee5385ec86eb5a4173279956bf2be74b432e7e36fe420013539352ecee10317c",
+  "src/live/periodicity.py": "85ada8e563bdcf65ded30d2bd68e90c41bfa123a808433c44ea44d0f22def66c",
+  "src/live/set_tracker.py": "5597e9bb1913373dca753eed0ab6ab60d11b6b5e3485ac6cd69ace1ca249b176"
+ },
+ "count_table_sha256": "2121936ee095494230482383f32f521a51e677c6c61c97d46015bdb7c339c58c",
+ "frozen_on": "2026-12-14"
+}

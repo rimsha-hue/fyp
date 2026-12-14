@@ -41,6 +41,7 @@
         <label class="ctl file-only hidden"><input type="checkbox" id="loop"> Loop</label>
         <label class="ctl"><input type="checkbox" id="show-skel" checked> Skeleton</label>
       </div>
+      <div id="fps-warn" class="fps-warn hidden" role="status"></div>
       <div id="error" class="error"></div>
     </section>
 
@@ -54,6 +55,17 @@
         <div id="label" class="label muted">-</div>
         <div id="conf" class="conf"></div>
         <div id="conf-bar" class="conf-bar"><span id="conf-fill"></span><span id="conf-thr" class="thr"></span></div>
+      </div>
+
+      <!-- only with the server flag COACH_REPS_R3B=1 -->
+      <div class="card hidden" id="reps-card">
+        <span class="cap">Reps <small>(try-out; new counter not checked on idle movement)</small></span>
+        <div class="reps-two">
+          <div><b id="reps-new">0</b><span>New: method A + fallback</span></div>
+          <div><b id="reps-old">0</b><span>Old: joint angle</span></div>
+        </div>
+        <div id="reps-note" class="reps-note"></div>
+        <button id="trace-btn" class="ghost small" disabled>Save rep trace (debug, JSON)</button>
       </div>
 
       <div class="card">

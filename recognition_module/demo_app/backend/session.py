@@ -17,6 +17,7 @@ from collections import Counter, deque
 
 import numpy as np
 
+from demo_app.backend.detection import Detection
 from demo_app.backend.form_hooks import FORM_SCORER
 from demo_app.backend.pose import PoseResult
 from demo_app.backend.recognizer import Recognizer, StreamRecognizer
@@ -59,10 +60,12 @@ class Session:
     def __init__(self, rec: Recognizer):
         self.rec = rec
         self.stream = StreamRecognizer(rec)
+        self.detection = Detection(self.stream.still_thr, self.stream.still_vis)    # display + timing only
         self.classes = rec.classes
         self.threshold = float(demo_config()["ui"]["threshold"])
         self.mode, self.target, self.source = "auto", None, "webcam"
         self.phase = "idle"
+        self.tracker_opens = False        # R3b: the set tracker says when the set opens, not the label alone
         self.set_id = 0
         self.counters = {c: RepCounter(c) for c in self.classes if c in reps_config()["classes"]}
         self.proc_times: deque = deque(maxlen=60)       # wall-clock completions -> pose fps
@@ -75,6 +78,9 @@ class Session:
         self.raw_preds: list[str] = []
         self.voted_preds: list[str] = []
         self.not_moving_preds = 0
+        self.detection.reset()
+        self.log_frames: list = []        # run log, live frames: (t, old count, old rep just counted)
+        self.log_preds: list = []
         for c in self.counters.values():
             c.count = 0
             c.reset_state()
@@ -127,6 +133,7 @@ class Session:
         self.phase = "ended"
         return {"type": "summary", "set_id": self.set_id, "mode": self.mode, "exercise": ex,
                 "reps": self.counters[ex].count if ex in self.counters else 0,
+                "detection": self.detection.report(),
                 "seconds": round(max(dur, 0.0), 1), "predictions": n,
                 "pct_windows": round(100.0 * agree / n, 1) if n else None,
                 "pct_basis": "target" if self.mode == "target" else "majority label",
@@ -148,6 +155,8 @@ class Session:
         if self.phase == "live" and self.go_t is None:
             self.go_t = t
         self.stream.add(t, p.present, p.world, p.vis)
+        if self.phase == "live":
+            self.detection.add(t, p.present, p.world, p.vis)
         fb = full_body_visible(p)
 
         ex = self.exercise_now()
@@ -169,8 +178,32 @@ class Session:
                "pose_fps": round((len(self.proc_times) - 1) / span, 1) if span > 0 else 0.0,
                "angle": angle, "rep_event": rep_event,
                "reps": self.counters[ex].count if ex in self.counters else 0,
-               "rep_exercise": ex}
+               "rep_exercise": ex, "detect": self.detect_state(t)}
+        if self.phase == "live":
+            self.log_frames.append((t, msg["reps"], rep_event))
         return msg
+
+    def detect_state(self, t: float) -> dict:
+        """Progress to the set opening: half for the first window of data, half for the votes in a row."""
+        st, need = self.stream, self.stream.stable_need
+        warm = 0.0 if st.first_t is None else min(max((t - st.first_t) / (self.rec.win / self.rec.target_fps), 0.0), 1.0)
+        votes = min(st.voted_run[1], need)
+        done = self.detection.open_t is not None
+        return {"open": done, "votes": votes, "need": need,
+                "progress": 1.0 if done else min(round(0.5 * warm + 0.5 * votes / need, 2), 0.95)}
+
+    def check_open(self, t: float) -> bool:
+        """True once per set: the label is stable (the rule that lets the reps count, unchanged) in a live set."""
+        st = self.stream.state
+        if self.tracker_opens or self.phase != "live" or not st.get("stable") or (self.mode == "target" and st["label"] != self.target):
+            return False
+        return self.detection.open(t, st["label"])
+
+    def open_message(self) -> dict:
+        d = self.detection
+        rc = self.counters.get(d.label)
+        return {"type": "set_open", "set_id": self.set_id, "t": d.open_t, "label": d.label,
+                "reps": rc.count if rc else 0, **d.report()}
 
     def _counting_allowed(self, ex: str) -> bool:
         st = self.stream.state
@@ -192,7 +225,7 @@ class Session:
     def begin_predict(self, t: float) -> dict | None:
         if not self.stream.due(t):
             return None
-        return {"set_id": self.set_id, "snap": self.stream.snapshot(t)}
+        return {"set_id": self.set_id, "t": t, "snap": self.stream.snapshot(t)}
 
     def end_predict(self, job: dict, res: dict | None) -> dict | None:
         if job["set_id"] != self.set_id:           # a new set started meanwhile
@@ -205,6 +238,12 @@ class Session:
             self.not_moving_preds += 1
         if self.mode == "auto" and st.get("stable"):
             self.rep_class = st["label"]
+        if self.phase == "live":
+            ok = st.get("status") == "ok"
+            self.log_preds.append({"t": job["t"], "status": "uncertain" if ok and st["not_sure"] else st.get("status"),
+                                   "label": st.get("label"), "conf": st["conf"] if ok else None, "raw": st.get("raw"),
+                                   "raw_conf": st.get("raw_p") if ok else None, "stable": bool(st.get("stable")),
+                                   "speed": st.get("speed")})
         st["mismatch"] = (self.mode == "target" and st.get("status") == "ok" and
                           not st.get("not_sure") and st.get("label") != self.target)
         st["form"] = FORM_SCORER.score(self.exercise_now(), None, None)   # hook, None for now

@@ -15,7 +15,7 @@ WebSocket /ws/demo protocol (index.html coaching demo and the /test page)
   client -> server, text JSON:
     {"type": "start", "mode": "auto"|"target", "target": cls|null,
      "source": "webcam"|"upload", "threshold": 0.7,
-     "set_id": n}                                        begin countdown
+     "set_id": n, "log": true?}                          begin countdown; log: write a run log at stop
     {"type": "go"}                                       countdown finished, set is live
     {"type": "threshold", "value": 0.7}
     {"type": "stop"}                                     -> {"type": "summary", ...}
@@ -24,8 +24,10 @@ WebSocket /ws/demo protocol (index.html coaching demo and the /test page)
     (set_id = the one sent with the latest "start"; frames of older sets are dropped)
   server -> client: {"type": "frame", ...} per processed frame (pose, angle, reps),
     {"type": "pred", ...} when a prediction was made, {"type": "summary"},
+    {"type": "set_open", ...} once per set, when its label is stable and reps start to count,
     {"type": "error"} (bad control message, or a frame that failed: then with "t").
-Frames are decoded in memory; nothing from the camera or an upload is written to disk.
+Frames are decoded in memory; no image from the camera or an upload is written to disk. With "log": true (the main
+page) each finished set leaves a run log without images or landmarks in workdir/run_logs/ (run_log.py).
 """
 from __future__ import annotations
 
@@ -47,6 +49,9 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from demo_app.backend import DEMO, REPO
+from demo_app.backend.live_reps_r3b import LiveRepsR3b, flag_on, gate_on
+from demo_app.backend import run_log
+from demo_app.backend.rep_trace import TracedLiveReps
 from demo_app.backend.pose import PosePool, check_against_training
 from demo_app.backend.recognizer import Recognizer
 from demo_app.backend.session import Session
@@ -76,6 +81,7 @@ async def lifespan(app: FastAPI):
     STATE["pose_exec"] = ThreadPoolExecutor(max_workers=STATE["pose"].size,
                                             thread_name_prefix="pose")
     STATE["rec"] = Recognizer()
+    STATE["rec_r3b"] = Recognizer(mode="final_b1") if flag_on() else None    # /test page only
     STATE["refs"] = refs
     STATE["ref_skel"] = {}
     # warm-up (first MediaPipe / CUDA call is slow)
@@ -85,6 +91,11 @@ async def lifespan(app: FastAPI):
     rec.logits(torch.zeros(1, 3, 4, rec.win, rec.graph.num_node, 1))
     print(f"[coach-vision] model {[str(p) for p in rec.ckpts]} ({rec.describe()['rule']}) on {rec.device}; pose {STATE['pose_check']['model']} "
           f"x{STATE['pose'].size} workers; classes {rec.classes}", flush=True)
+    if STATE["rec_r3b"] is not None:
+        b1 = STATE["rec_r3b"]
+        b1.logits(torch.zeros(1, 3, 4, b1.win, b1.graph.num_node, 1))
+        print(f"[coach-vision] COACH_REPS_R3B on: /test uses {b1.model_version} + rep counter A/R3b", flush=True)
+        print(f"[coach-vision] COACH_REPS_GATE {'on: 5 s idle end (demo-only exception)' if gate_on() else 'off'}", flush=True)
     yield
     STATE["pose_exec"].shutdown(wait=False)
 
@@ -114,6 +125,9 @@ def api_config():
         "ui": cfg["ui"],
         "stream": cfg["stream"],
         "model": rec.describe(),
+        # COACH_REPS_R3B flag: the model the /test page uses with the new rep counter (null = off)
+        "reps_r3b": None if STATE["rec_r3b"] is None else STATE["rec_r3b"].describe(),
+        "reps_gate": STATE["rec_r3b"] is not None and gate_on(),     # COACH_REPS_GATE: 5 s movement gate, demo only
         "pose": STATE["pose_check"],
         "reps": {c: {"signal": v["signal"], "arc_joint": v.get("arc_joint")}
                  for c, v in rc["classes"].items()},
@@ -152,16 +166,34 @@ def ref_skeleton(cls: str):
     return JSONResponse(STATE["ref_skel"][cls])
 
 
+@app.get("/api/run_log/{name}")
+def get_run_log(name: str):
+    path = run_log.find(name)
+    if path is None:
+        raise HTTPException(404, "no such run log")
+    return FileResponse(path, media_type="application/json", filename=name)
+
+
 FRAME_HEADER = struct.Struct("<dI")      # float64 timestamp (s) + uint32 set_id
 
 
 @app.websocket("/ws/demo")
 async def ws_demo(ws: WebSocket):
-    """The demo pages' protocol (module docstring). Unchanged, only moved from /ws."""
+    """The demo pages' protocol (module docstring). Unchanged, only moved from /ws.
+    With the COACH_REPS_R3B flag on and ?reps=r3b (the /test page): final_b1 models, extra
+    {"type": "reps_new"} messages and a "reps_new" field in the summary (live_reps_r3b.py), and
+    {"type": "trace"} -> the last stopped run's debug export (rep_trace.py). With COACH_REPS_GATE also
+    {"type": "idle_end"}, once, when no rep has moved 20 degrees for 5 s (live_reps_r3b.py)."""
     await ws.accept()
-    rec: Recognizer = STATE["rec"]
+    r3b = STATE["rec_r3b"] is not None and ws.query_params.get("reps") == "r3b"
+    rec: Recognizer = STATE["rec_r3b"] if r3b else STATE["rec"]
+    new_reps: TracedLiveReps | None = None           # r3b: one per set, from "go" to "stop"
+    save_log = False                                 # the main page asks for a run log, /test does not
+    last_run: tuple | None = None                    # (counter, summary) of the last stopped run, for "trace"
+    new_tasks: set = set()
     pose: PosePool = STATE["pose"]
     sess = Session(rec)
+    sess.tracker_opens = r3b
     loop = asyncio.get_running_loop()
     # one worker per session: predictions of a session run one at a time, off the
     # event loop, in submission order (so votes are applied in time order)
@@ -177,6 +209,33 @@ async def ws_demo(ws: WebSocket):
         async with send_lock:
             await ws.send_text(json.dumps(obj))
 
+    async def push_new(nr: LiveRepsR3b, set_id: int):
+        """Send the new counter's state when it changed, whatever changed it."""
+        now = nr.state()
+        if now != nr.sent:
+            nr.sent = now
+            await send({"type": "reps_new", "set_id": set_id, **now})
+        if nr is new_reps and nr.set_events and sess.detection.open(nr.set_events[0].t, nr.set_events[0].label):
+            await send({**sess.open_message(), "reps": now["count"]})
+        if nr is new_reps and nr.idle_end():
+            await send({"type": "idle_end", "set_id": set_id})          # the main page ends the set
+
+    async def count_new(nr: LiveRepsR3b, jobs: list, set_id: int):
+        """Feature windows of one frame -> new counter (does not hold back the next frames)."""
+        try:
+            for job in jobs:
+                nr.add_features(*await loop.run_in_executor(pred_exec, nr.compute, job))
+                await push_new(nr, set_id)
+        except WebSocketDisconnect:
+            pass
+        except Exception as e:
+            logger.exception("new rep counter failed, set=%s", set_id)
+            try:
+                await send({"type": "error", "set_id": set_id,
+                            "message": f"New rep counter failed ({type(e).__name__})"})
+            except Exception:
+                pass
+
     async def handle_frame(t: float, set_id: int, jpeg: bytes):
         nonlocal inflight
         t0 = time.perf_counter()
@@ -188,14 +247,32 @@ async def ws_demo(ws: WebSocket):
             if msg is None:
                 return
             msg["server_ms"] = round(1000 * (time.perf_counter() - t0), 1)
+            nr = new_reps
+            feat_jobs = [] if nr is None else nr.add_frame(t, res.present, res.world, res.vis)
+            if nr is not None:
+                nr.note_frame(msg)
             await send(msg)
             job = sess.begin_predict(t)              # snapshot on the event loop
+            if nr is not None and job is not None:
+                nr.expect_prediction(t)
+            if feat_jobs:
+                task = asyncio.create_task(count_new(nr, feat_jobs, set_id))
+                new_tasks.add(task)
+                task.add_done_callback(new_tasks.discard)
+            if sess.check_open(t):                   # stable already in the countdown
+                await send(sess.open_message())
             if job is not None:
                 out = None if job["snap"] is None else await loop.run_in_executor(
                     pred_exec, sess.stream.compute, job["snap"])
                 st = sess.end_predict(job, out)      # votes on the event loop
+                if nr is not None:
+                    nr.add_prediction(t, out, st)
                 if st is not None:
                     await send({"type": "pred", "set_id": job["set_id"], "t": t, "pred": st})
+                    if sess.check_open(t):
+                        await send(sess.open_message())
+                if nr is not None:                   # a set that just opened replays its earlier reps: show them now
+                    await push_new(nr, set_id)
         except WebSocketDisconnect:
             pass
         except Exception as e:                       # never lose an error in this task
@@ -236,13 +313,37 @@ async def ws_demo(ws: WebSocket):
                 if kind == "start":
                     sess.start(c.get("mode", "auto"), c.get("target"), c.get("source", "webcam"),
                                c.get("threshold"), int(c.get("set_id", 0)))
+                    new_reps, save_log = None, c.get("log") is True
                 elif kind == "go":
                     sess.go()
+                    if r3b:                          # the counter's clip = the live set, without the countdown
+                        new_reps = TracedLiveReps(rec)
                 elif kind == "threshold":
                     sess.set_threshold(c.get("value"))
                 elif kind == "stop":
                     await asyncio.gather(*tasks, return_exceptions=True)
-                    await send(sess.summary())
+                    summ = sess.summary()
+                    if new_reps is not None:
+                        await asyncio.gather(*new_tasks, return_exceptions=True)
+                        summ["reps_new"] = new_reps.finish()
+                        if new_reps.set_events:          # a short set may open only now
+                            e = new_reps.set_events[0]
+                            sess.detection.open(e.t, e.label)
+                            summ["detection"] = sess.detection.report()
+                        last_run = (new_reps, summ)
+                    if save_log:
+                        try:
+                            doc = run_log.build(sess, summ, new_reps)
+                            summ["log"] = await loop.run_in_executor(None, run_log.save, doc)
+                        except Exception:            # the summary matters more than its log
+                            logger.exception("run log not saved, set=%s", sess.set_id)
+                            summ["log"] = None
+                    new_reps, save_log = None, False
+                    await send(summ)
+                elif kind == "trace":                # debug export of the last stopped run
+                    if last_run is None:
+                        raise ValueError("no finished run to export")
+                    await send({"type": "trace", "trace": last_run[0].trace(last_run[1])})
                 elif kind == "idle":
                     sess.phase = "idle"
             except (ValueError, TypeError, KeyError) as e:   # bad message: report, keep socket
@@ -250,7 +351,7 @@ async def ws_demo(ws: WebSocket):
     except WebSocketDisconnect:
         pass
     finally:
-        for t in tasks:
+        for t in [*tasks, *new_tasks]:
             t.cancel()
         pred_exec.shutdown(wait=False, cancel_futures=True)
 

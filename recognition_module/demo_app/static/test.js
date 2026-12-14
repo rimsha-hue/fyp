@@ -18,8 +18,10 @@ const S = {
   running: false, setId: 0, threshold: 0.7,
   pending: new Map(), maxInflight: 2, lastSentT: -1,
   lastFrame: null, lastFrameWall: 0, latency: 0,
-  camFrames: [], preds: [], log: [], color: {},
+  frameT: [], camFrames: [], preds: [], log: [], color: {},
 };
+
+const MIN_POSE_FPS = 12;             // below: warning; frames get too far apart for the model ("no body")
 
 const video = $("video"), overlay = $("overlay");
 const grab = document.createElement("canvas");
@@ -27,7 +29,8 @@ const grab = document.createElement("canvas");
 // ------------------------------------------------------------------ setup
 async function init() {
   S.cfg = await (await fetch("/api/config")).json();
-  const c = S.cfg, m = c.model;
+  const c = S.cfg, m = c.reps_r3b || c.model;      // flag COACH_REPS_R3B: final_b1 + the new rep counter
+  $("reps-card").classList.toggle("hidden", !c.reps_r3b);
   S.threshold = c.ui.threshold; S.maxInflight = c.stream.max_in_flight;
   $("thr").value = S.threshold; setThr();
   $("vote-n").textContent = c.stream.vote_size;
@@ -67,6 +70,7 @@ function bindUI() {
   $("thr").oninput = (e) => { S.threshold = parseFloat(e.target.value); setThr(); send({ type: "threshold", value: S.threshold }); };
   $("speed").onchange = (e) => (video.playbackRate = parseFloat(e.target.value));
   $("csv-btn").onclick = downloadCsv;
+  $("trace-btn").onclick = () => send({ type: "trace" });      // answer: onMessage "trace"
   video.addEventListener("ended", () => {
     if (S.source !== "file" || !S.running) return;
     if ($("loop").checked) { beginSet(); video.currentTime = 0; video.play().catch(() => {}); }
@@ -118,14 +122,14 @@ function useFile() {
 
 // ------------------------------------------------------------- socket
 function connect() {
-  const ws = new WebSocket(`ws://${location.host}/ws/demo`);
+  const ws = new WebSocket(`ws://${location.host}/ws/demo${S.cfg.reps_r3b ? "?reps=r3b" : ""}`);
   ws.binaryType = "arraybuffer";
   ws.onmessage = (ev) => onMessage(JSON.parse(ev.data));
   ws.onopen = () => {
     if (S.wsLost && S.running) { beginSet(); $("error").textContent = "Connection lost, run restarted."; }
     S.wsLost = false;
   };
-  ws.onclose = () => { S.pending.clear(); S.wsLost = true; setTimeout(connect, 1000); };
+  ws.onclose = () => { S.pending.clear(); S.wsLost = true; $("trace-btn").disabled = true; setTimeout(connect, 1000); };
   S.ws = ws;
 }
 function send(o) { if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify(o)); }
@@ -137,7 +141,7 @@ function start() {
   $("error").textContent = "";
   S.preds = []; S.log = []; $("timeline").innerHTML = "";
   $("summary").textContent = "Running…"; $("summary").classList.add("muted");
-  $("csv-btn").disabled = true;
+  $("csv-btn").disabled = true; $("trace-btn").disabled = true;
   S.running = true;
   $("start-btn").disabled = true; $("stop-btn").disabled = false;
   $("live-dot").classList.remove("hidden");
@@ -153,6 +157,19 @@ function beginSet() {
          threshold: S.threshold, set_id: S.setId });
   send({ type: "go" });             // no countdown on the test page
   renderPred({ status: "warming" });
+  S.frameT = []; $("fps-warn").classList.add("hidden");
+  $("reps-new").textContent = "0"; $("reps-old").textContent = "0";
+  $("reps-note").textContent = "New count so far; 0 or 1 is re-checked with the joint angle at Stop.";
+}
+
+// final counts of a run (flag COACH_REPS_R3B only)
+function showReps(m) {
+  const n = m.reps_new;
+  $("reps-new").textContent = n.count; $("reps-old").textContent = m.reps;
+  $("reps-note").textContent = "Final. New: " +
+    (n.fallback === null ? `method A, ${n.sets} set(s) found.`
+      : `method A found ${n.count_a}, joint-angle fallback found ${n.fallback}.`) +
+    ` Old: ${m.exercise ? pretty(m.exercise) : "no exercise recognised"}.`;
 }
 
 function stop() {
@@ -201,15 +218,39 @@ function onMessage(m) {
     if (S.pending.has(m.t)) { S.latency = now() - S.pending.get(m.t); S.pending.delete(m.t); }
     if (!current) return;
     S.lastFrame = m; S.lastFrameWall = now();
-    $("st-pose").textContent = m.pose_fps.toFixed(0);
+    if (S.running) showPoseFps(m.t);
     $("st-lat").textContent = S.latency.toFixed(0);
+    if (S.running) $("reps-old").textContent = m.reps;
+  } else if (m.type === "reps_new") {
+    if (current && S.running) $("reps-new").textContent = m.count;
+  } else if (m.type === "summary") {
+    if (current && m.reps_new) { showReps(m); $("trace-btn").disabled = false; }
+  } else if (m.type === "trace") {
+    saveFile(JSON.stringify(m.trace), "application/json", `rep_trace_${runName()}_${m.trace.new.count}reps.json`);
   } else if (m.type === "pred") {
     if (current && S.running) onPred(m.pred, m.t);
   } else if (m.type === "error") {
     if (m.t !== undefined) S.pending.delete(m.t);
     $("error").textContent = m.message;
   }
-  // "summary" from the server is ignored: the page builds its own from the log
+  // the recognition summary is built by the page from the log; the server's is used for the rep counts only
+}
+
+// frames processed per second of video time over the last 3 s of THIS run (the server's pose_fps also averages over
+// the pause between two runs); judged after the first 2 s
+function showPoseFps(t) {
+  const f = S.frameT;
+  f.push(t); f.sort((a, b) => a - b);                    // two pose workers: frames can arrive out of order
+  while (f[f.length - 1] - f[0] > 3) f.shift();
+  const span = f[f.length - 1] - f[0];
+  if (span <= 0) return;
+  const fps = (f.length - 1) / span;
+  $("st-pose").textContent = fps.toFixed(0);
+  if (span < 2) return;
+  const low = fps < MIN_POSE_FPS;
+  $("fps-warn").classList.toggle("hidden", !low);
+  if (low) $("fps-warn").textContent = `Pose is slow: ${fps.toFixed(1)} fps (needs ${MIN_POSE_FPS} or more). ` +
+    "Recognition and reps are less reliable. Plug in the charger and close other tabs and apps.";
 }
 
 // ------------------------------------------------------------- predictions
@@ -297,10 +338,14 @@ function showSummary() {
 function downloadCsv() {
   const cols = ["t", "status", "label", "conf", "raw", "raw_p", "top3", "model_ms", "speed"];
   const lines = [cols.join(",")].concat(S.log.map((r) => cols.map((c) => `"${String(r[c]).replace(/"/g, '""')}"`).join(",")));
-  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+  saveFile(lines.join("\n"), "text/csv", `recognition_log_${runName()}.csv`);
+}
+
+const runName = () => (S.source === "file" && S.file ? S.file.name.replace(/\.[^.]+$/, "") : "webcam");
+
+function saveFile(text, type, name) {
   const a = document.createElement("a");
-  const base = S.source === "file" && S.file ? S.file.name.replace(/\.[^.]+$/, "") : "webcam";
-  a.href = URL.createObjectURL(blob); a.download = `recognition_log_${base}.csv`;
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
