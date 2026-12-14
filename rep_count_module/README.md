@@ -15,6 +15,8 @@ The current rep counter is **R3b**, frozen on 2026-12-14. It needs the recogniti
 **Result:** average error 0.97 reps per set on 245 development sets. These are the sets it was tuned on, so the number is
 optimistic. It is frozen for trimmed clips; live use is not validated.
 
+**One-time Fit3D test (2026-12-14): FAIL.** Average error 1.23 reps [0.92, 1.54] on 96 full videos of 4 new people, limit 1.0; it counts about one rep too many, and always answering 5 scores 0.04. Fit3D has 5 of the 10 exercises and almost only 5-rep sets, so it cannot validate counting on its own.
+
 **Known problems:** it counts false reps when a person stands still or walks. Two fixes were tried and both failed their
 own rule on the development sets (`r3b_guard/`, `r3b_gate/`). The second one is available for demos only, with
 `COACH_REPS_GATE=1`.

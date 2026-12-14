@@ -15,4 +15,5 @@ data. Frozen on 2026-12-12, before the test below was opened.
   one gym. It is a different test set from the one of A2 (0.891), so the two numbers are **not** a comparison. The set is
   spent: it cannot be used to choose a model.
 - The clips, their ids and the per-clip predictions are not shipped.
-- **Licence of the checkpoints: CC BY-NC-SA 4.0**, research / non-commercial use only.
+- **Licence of the checkpoints: CC BY-NC-SA 4.0**, research / non-commercial use only. 24 training clips come from CFRep,
+  whose licence is **not confirmed**: keep these weights private (`docs/DATA_CARD.md`).

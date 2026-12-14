@@ -13,10 +13,13 @@ repository. No video, frame, skeleton or landmark file of any source is shipped.
 | **Fit3D** (Fieraru et al., CVPR 2021) | out-of-domain evaluation only (Stage 10), never training | 210 (11 subjects) | non-commercial research licence, no redistribution | **No**; only aggregate metrics |
 
 **Added for the final B1 models** (default since `recognition-v1.1`; A2 and the tables below are unchanged): 176 new
-training clips = 143 Instagram, 24 CFRep (a research dataset of filmed workouts; its licence is not recorded here, check it
-before any use beyond research), 8 from a second Kaggle search and 1 YouTube. With the 328 clips of A2 that is 504. The
+training clips = 143 Instagram, 24 CFRep (a research dataset of filmed workouts), 8 from a second Kaggle search and 1 YouTube. With the 328 clips of A2 that is 504. The
 clips belong to their creators or dataset owners and are **not shipped**. B1 was tested once on a separate held-out set of
 113 clips, also not shipped (`results/final_b1/README.md`).
+
+> **CFRep licence: not confirmed.** We have no record of the terms of the CFRep dataset. Until they are confirmed, the final B1
+> weights stay **private** (project members only): do not make the repository or the Release `recognition-v1.1` public, and do
+> not pass the files on.
 
 Sources for the counts: `research_record/stage_0_original/README.md` (651 videos), `research_record/stage_1b_class_subset/README.md`
 (10 of the 22 classes, chosen on data quality only), `results/stage_6_sgkf_split/split_dev_sgkf_v3_no_instagram.json`

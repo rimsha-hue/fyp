@@ -21,7 +21,7 @@ Our own code is MIT (`LICENSE`). **All model weights are CC BY-NC-SA 4.0** (see 
 | **Kaggle "Workout/Exercises Video"** (Hasyim Abdillah) | CC BY-NC-SA 4.0 | https://www.kaggle.com/datasets/hasyimabdillah/workoutfitness-video | dataset page (uploader: Hasyim Abdillah, version 5, 2023-03-10) |
 | **Fit3D** (evaluation only) | non-commercial research licence, no redistribution | request access at https://fit3d.imar.ro | M. Fieraru, M. Zanfir, S. C. Pirlea, V. Olaru, C. Sminchisescu, "AIFit: Automatic 3D Human-Interpretable Feedback Models for Fitness Training", CVPR 2021 |
 | YouTube / Instagram clips | owned by their creators | not available from us | - |
-| **CFRep** clips (training of final B1) | not recorded here; check with the dataset owners | not available from us | - |
+| **CFRep** clips (training of final B1) | **not confirmed**; the final B1 weights stay private until it is | not available from us | - |
 | Python packages (`requirements.txt`) | each under its own licence | `pip` | - |
 
 ## Team credits (code written by project members other than the module author)
