@@ -51,7 +51,7 @@ from demo_app.backend.pose import PosePool, check_against_training
 from demo_app.backend.recognizer import Recognizer
 from demo_app.backend.session import Session
 from demo_app.backend.settings import demo_config, reps_config
-from src.inference.recognize import (LiveRecognition, VideoReadError, load_recognizer,
+from src.inference.recognize import (FINAL, LiveRecognition, VideoReadError, load_recognizer,
                                      recognize_skeleton, recognize_video)
 from src.live.contracts import FrameSample
 from src.research.quality import load_candidates
@@ -258,9 +258,9 @@ async def ws_demo(ws: WebSocket):
 # ------------------------------------------------------------------ recognition API (contract)
 def api_rec() -> Recognizer:
     """The recognizer behind /api/recognize and /ws: the server's own when demo.yaml model.mode is
-    final_a2 (the default), else the final A2 models loaded once (the contract is final_a2)."""
+    FINAL (final_b1, the default), else the final models loaded once (the contract is FINAL)."""
     rec: Recognizer = STATE["rec"]
-    if rec.mode == "final_a2":
+    if rec.mode == FINAL:
         return rec
     if "rec_final" not in STATE:
         STATE["rec_final"] = load_recognizer(str(rec.device))

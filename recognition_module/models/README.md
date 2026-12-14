@@ -1,11 +1,11 @@
 # Model files
 
-The model files are not in git. They are assets of the GitHub Release **`recognition-v1.0`** of this
-repository. Get them with:
+The model files are not in git. They are assets of two GitHub Releases of this
+repository: **`recognition-v1.1`** (final B1, the default) and **`recognition-v1.0`** (all others). Get them with:
 
 ```
-python scripts/download_models.py           # final_a2 (the model we ship) + MediaPipe pose model
-python scripts/download_models.py --all     # all 10 checkpoints
+python scripts/download_models.py           # final_b1 (the default) + MediaPipe pose model
+python scripts/download_models.py --all     # all 12 checkpoints
 python scripts/download_models.py --verify-only
 ```
 
@@ -14,7 +14,9 @@ The script saves each checkpoint where the code looks for it (`results/final_<mo
 
 | Model | File (Release asset) | Bytes | SHA-256 |
 |---|---|---|---|
-| EfficientGCN-B0 final A2 (**shipped model**), seed 0 | `final_a2_s0_last.pt` | 1,355,866 | `4bd0704b722c6a68edb150e9dcac0545a2960794b16e186fba0f88c69762e85b` |
+| EfficientGCN-B0 final B1 (**default**, `recognition-v1.1`), seed 0 | `final_b1_s0_last.pt` | 1,355,866 | `f3547086e3facb741a85d182fcf31d935007fd90cb6bfd50c2b3eef39405c41b` |
+| EfficientGCN-B0 final B1 (`recognition-v1.1`), seed 1 | `final_b1_s1_last.pt` | 1,355,866 | `4d0ab36c4a76bd1d072274099730c86183ef3b2fb2aed5a452c74c37d3c39aea` |
+| EfficientGCN-B0 final A2 (default of `recognition-v1.0`), seed 0 | `final_a2_s0_last.pt` | 1,355,866 | `4bd0704b722c6a68edb150e9dcac0545a2960794b16e186fba0f88c69762e85b` |
 | EfficientGCN-B0 final A2, seed 1 | `final_a2_s1_last.pt` | 1,355,866 | `6aa30435251f38bac7281b4526297d6ebddf9dded533b461c1f0e41132609b88` |
 | EfficientGCN original setup, seed 0 | `final_original_s0_last.pt` | 1,554,906 | `848fb0289e89ff05a3888d05f58e98cd88055f52040774c5a784091c6d2e3f26` |
 | EfficientGCN original setup, seed 1 | `final_original_s1_last.pt` | 1,554,906 | `2fb5367418f474bc7d10aafe565ea3ce8bd585bdff2d78350c5f9fcb45806a17` |

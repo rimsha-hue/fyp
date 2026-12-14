@@ -1,6 +1,10 @@
 # Limitations
 
-What the shipped model (EfficientGCN-B0 final A2, option d) cannot do well, with the file each fact comes from.
+What the models cannot do well, with the file each fact comes from. The rows below were measured with **final A2** (the
+default of `recognition-v1.0`). **Final B1** is the default since `recognition-v1.1`: same architecture and class list, more
+training data. On its own test set it made no curl / pushdown errors (limit 2), but that set has only 5 side-view curls.
+Limits 3, 4, 7, 8 and 11 were **not measured again** for B1. New since then, for the demo: standing still or walking is often
+called a biceps curl, because there is no "no exercise" class (limit 1).
 
 | # | Limitation | Evidence | Source |
 |---|---|---|---|

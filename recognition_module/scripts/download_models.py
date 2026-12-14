@@ -1,10 +1,12 @@
 """Download the frozen model files and check their SHA-256 (refuses any file that does not match).
 
-  python scripts/download_models.py                 # final_a2 (the shipped model) + MediaPipe pose model
-  python scripts/download_models.py --all           # all 10 checkpoints (5 models x 2 seeds, ~437 MB)
+  python scripts/download_models.py                 # final_b1 (the default model) + MediaPipe pose model
+  python scripts/download_models.py --all           # all 12 checkpoints (6 models x 2 seeds, ~440 MB)
+  python scripts/download_models.py --model final_a2   # only one other model
   python scripts/download_models.py --verify-only   # only check files already on disk (no network)
 
-Checkpoints come from the GitHub Release `recognition-v1.0` of this repo and are saved where the code
+Checkpoints come from the GitHub Releases of this repo (final_b1: `recognition-v1.1`, all others:
+`recognition-v1.0`) and are saved where the code
 expects them: results/final_<model>/<file>.pt. The MediaPipe pose model comes from Google
 (pinned version 1, the file used for training) and is saved as models/pose_landmarker_heavy.task.
 While the repo is private, downloading needs the GitHub CLI logged in (`gh auth login`) or a
@@ -27,9 +29,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = os.environ.get("RECOGNITION_REPO", "rimsha-hue/fyp")
 TAG = os.environ.get("RECOGNITION_RELEASE", "recognition-v1.0")
+TAG_B1 = os.environ.get("RECOGNITION_RELEASE_B1", "recognition-v1.1")
+DEFAULT = "final_b1"
 
 # (folder, file, bytes, sha256)
 CHECKPOINTS = [
+    ("final_b1", "final_b1_s0_last.pt", 1355866, "f3547086e3facb741a85d182fcf31d935007fd90cb6bfd50c2b3eef39405c41b"),
+    ("final_b1", "final_b1_s1_last.pt", 1355866, "4d0ab36c4a76bd1d072274099730c86183ef3b2fb2aed5a452c74c37d3c39aea"),
     ("final_a2", "final_a2_s0_last.pt", 1355866, "4bd0704b722c6a68edb150e9dcac0545a2960794b16e186fba0f88c69762e85b"),
     ("final_a2", "final_a2_s1_last.pt", 1355866, "6aa30435251f38bac7281b4526297d6ebddf9dded533b461c1f0e41132609b88"),
     ("final_original", "final_original_s0_last.pt", 1554906, "848fb0289e89ff05a3888d05f58e98cd88055f52040774c5a784091c6d2e3f26"),
@@ -64,9 +70,10 @@ def gh_exe() -> str | None:
 
 def fetch_release_asset(name: str, out: Path) -> None:
     """Release asset -> out (gh CLI if available, else the REST API with GITHUB_TOKEN)."""
+    tag = TAG_B1 if name.startswith("final_b1") else TAG
     gh = gh_exe()
     if gh:
-        r = subprocess.run([gh, "release", "download", TAG, "--repo", REPO, "--pattern", name,
+        r = subprocess.run([gh, "release", "download", tag, "--repo", REPO, "--pattern", name,
                             "--dir", str(out.parent), "--clobber"], capture_output=True, text=True)
         if r.returncode != 0:
             raise RuntimeError(f"gh release download failed: {r.stderr.strip()}")
@@ -77,10 +84,10 @@ def fetch_release_asset(name: str, out: Path) -> None:
     if token:
         hdr["Authorization"] = f"Bearer {token}"
     rel = json.load(urllib.request.urlopen(urllib.request.Request(
-        f"https://api.github.com/repos/{REPO}/releases/tags/{TAG}", headers=hdr)))
+        f"https://api.github.com/repos/{REPO}/releases/tags/{tag}", headers=hdr)))
     asset = next((a for a in rel["assets"] if a["name"] == name), None)
     if asset is None:
-        raise RuntimeError(f"{name} is not an asset of {REPO} {TAG}")
+        raise RuntimeError(f"{name} is not an asset of {REPO} {tag}")
     req = urllib.request.Request(asset["url"], headers={**hdr, "Accept": "application/octet-stream"})
     with urllib.request.urlopen(req) as resp, open(out, "wb") as fh:
         shutil.copyfileobj(resp, fh)
@@ -120,11 +127,12 @@ def get(dest: Path, size: int, digest: str, fetch, verify_only: bool) -> str:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--all", action="store_true", help="all 10 checkpoints (default: final_a2 only)")
+    ap.add_argument("--all", action="store_true", help=f"all 12 checkpoints (default: {DEFAULT} only)")
+    ap.add_argument("--model", default=DEFAULT, choices=sorted({c[0] for c in CHECKPOINTS}), help="one model")
     ap.add_argument("--verify-only", action="store_true", help="check files on disk, download nothing")
     ap.add_argument("--no-pose", action="store_true", help="skip the MediaPipe pose model")
     a = ap.parse_args()
-    todo = [c for c in CHECKPOINTS if a.all or c[0] == "final_a2"]
+    todo = [c for c in CHECKPOINTS if a.all or c[0] == a.model]
     missing = 0
     for folder, name, size, digest in todo:
         dest = ROOT / "results" / folder / name

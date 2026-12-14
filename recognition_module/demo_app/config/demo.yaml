@@ -1,12 +1,12 @@
-# Coach Vision live demo settings. Paths are relative to recognition_module/.
+# Coach Vision live demo settings. Paths are relative to the recognition_module/.
 
 model:
-  # mode: "single" | "final_a2"
+  # mode: "single" | "final_b1" | "final_a2"
   #   single    the keys right below: one CV fold model of the A2 baseline (fold 2, seed 0,
   #             last epoch = 35), no mirror. Chosen because fold 2's validation set covers
   #             all 10 classes, not for its score.
-  #   final_a2  the block `final_a2` below overrides these keys.
-  mode: final_a2          # live default = frozen final models; set "single" for the old fold model
+  #   final_b1, final_a2  the block of that name below overrides these keys.
+  mode: final_b1          # default since recognition-v1.1; "final_a2" = the models of recognition-v1.0
   run_dir: workdir/research/s4v2_new_s0_f2
   checkpoint: last.pt
   mirror_tta: false
@@ -24,6 +24,16 @@ model:
     mirror_tta: true
     readme: results/final_a2/README.md
     cache_key: b2061fd1bf37
+  # FINAL frozen B1 models (results/final_b1/README.md, Stage 8 FREEZE.md): EfficientGCN-B0 on all 504
+  # dev clips (328 old A2 + 176 new), seeds 0 and 1, last epoch, option (d). Locked test v2 (opened once):
+  # macro-F1 0.982 [0.946-1.000]. Checkpoints: GitHub Release recognition-v1.1 (scripts/download_models.py).
+  final_b1:
+    run_dir: results/final_b1
+    checkpoints: [final_b1_s0_last.pt, final_b1_s1_last.pt]
+    run_configs: [run_config_s0.json, run_config_s1.json]
+    mirror_tta: true
+    readme: results/final_b1/README.md
+    cache_key: 510c814faca9
 
 # Must equal the v2 training extraction (checked at startup against the
 # 'extraction' block stored in the skeletons_v2 frame JSONs).

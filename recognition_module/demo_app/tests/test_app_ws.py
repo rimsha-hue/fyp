@@ -106,7 +106,7 @@ def test_contract_ws_matches_file_api(client, curl_frames):
             assert max(abs(x - y) for x, y in zip(a["probs"], b["probs"])) < 1e-3
     assert [(s["kind"], s["set_id"], s["label"], s["reason"]) for s in sets] == \
            [(s["kind"], s["set_id"], s["label"], s["reason"]) for s in ref["set_events"]]
-    assert got[-1]["sets"] == ref["sets"] and got[-1]["model_version"] == "final_a2:4bd0704b:6aa30435"
+    assert got[-1]["sets"] == ref["sets"] and got[-1]["model_version"] == "final_b1:f3547086:4d0ab36c"
 
 
 def test_contract_ws_jpeg_frame_and_errors(client):
@@ -129,7 +129,7 @@ def test_api_recognize_skeleton_json(client, curl_frames):
     out = r.json()
     assert "events" not in out and out["status"] == "ok"
     assert out["clip_option_d"]["label"] == "barbell_biceps_curl"
-    assert out["model_version"] == "final_a2:4bd0704b:6aa30435"
+    assert out["model_version"] == "final_b1:f3547086:4d0ab36c"
 
 
 def test_api_recognize_video_multipart_equals_raw_body(client):

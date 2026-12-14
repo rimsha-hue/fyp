@@ -9,8 +9,14 @@ repository. No video, frame, skeleton or landmark file of any source is shipped.
 |---|---|---|---|---|
 | **Kaggle "Workout/Exercises Video"** ([kaggle.com/datasets/hasyimabdillah/workoutfitness-video](https://www.kaggle.com/datasets/hasyimabdillah/workoutfitness-video)), uploaded by Hasyim Abdillah; downloaded and prepared for this project by Ali Haider | training (dev) and the held-out test set | our copy: 651 videos in 22 class folders; 359 clips of our 10 classes (291 dev + 68 test) | **CC BY-NC-SA 4.0** (Kaggle metadata, version 5 of 2023-03-10). Its description says the videos are mostly from YouTube plus some recorded by the uploader | **No** (not redistributed; get it from Kaggle) |
 | **YouTube clips** (our selection) | training (dev), part of "A2" | 37 | owned by their creators | **No**; only pseudonymous clip names (`new_*`) and IDs (`yt_###`) |
-| **Instagram clips** (our selection) | one rejected experiment ("A3"), never in the final models | 45 (deadlift 15, lateral raise 9, squat 21) | owned by their creators | **No**; only IDs (`ig_###`) |
+| **Instagram clips** (our selection) | one rejected experiment ("A3"), not in any final model | 45 (deadlift 15, lateral raise 9, squat 21) | owned by their creators | **No**; only IDs (`ig_###`) |
 | **Fit3D** (Fieraru et al., CVPR 2021) | out-of-domain evaluation only (Stage 10), never training | 210 (11 subjects) | non-commercial research licence, no redistribution | **No**; only aggregate metrics |
+
+**Added for the final B1 models** (default since `recognition-v1.1`; A2 and the tables below are unchanged): 176 new
+training clips = 143 Instagram, 24 CFRep (a research dataset of filmed workouts; its licence is not recorded here, check it
+before any use beyond research), 8 from a second Kaggle search and 1 YouTube. With the 328 clips of A2 that is 504. The
+clips belong to their creators or dataset owners and are **not shipped**. B1 was tested once on a separate held-out set of
+113 clips, also not shipped (`results/final_b1/README.md`).
 
 Sources for the counts: `research_record/stage_0_original/README.md` (651 videos), `research_record/stage_1b_class_subset/README.md`
 (10 of the 22 classes, chosen on data quality only), `results/stage_6_sgkf_split/split_dev_sgkf_v3_no_instagram.json`

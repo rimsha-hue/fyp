@@ -143,8 +143,8 @@ def test_guard_refuses_test_clip_and_fit3d():
 # ------------------------------------------------------------------------------- with the model (CPU)
 @pytest.fixture(scope="module")
 def rec():
-    if not all((REPO / "results/final_a2" / f).exists() for f in ("final_a2_s0_last.pt", "final_a2_s1_last.pt")):
-        pytest.skip("final_a2 checkpoints not downloaded (python scripts/download_models.py)")
+    if not all((REPO / "results/final_b1" / f).exists() for f in ("final_b1_s0_last.pt", "final_b1_s1_last.pt")):
+        pytest.skip("final_b1 checkpoints not downloaded (python scripts/download_models.py)")
     return load_recognizer("cpu")
 
 
@@ -165,7 +165,7 @@ def test_recognize_skeleton_output_matches_spec(rec, fps_of):
     out = json.loads(json.dumps(out, allow_nan=False))                       # valid JSON, no NaN
     assert set(out) == {"model_version", "classes", "status", "input", "sets", "set_events", "events",
                         "clip_option_d"}
-    assert out["model_version"] == "final_a2:4bd0704b:6aa30435" and out["classes"] == CLASSES
+    assert out["model_version"] == "final_b1:f3547086:4d0ab36c" and out["classes"] == CLASSES
     assert out["status"] == "ok" and out["input"]["frames"] == len(frames)
     keys = {"type", "t", "window", "status", "raw_label", "probs", "voted_label", "voted_conf", "stable",
             "model_version", "top3", "set"}

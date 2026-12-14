@@ -5,7 +5,7 @@ Contract: docs/RECOGNITION_API.md. Message classes: src/live/contracts.py (impor
 Nothing here re-implements recognition. The live path is demo_app's StreamRecognizer
 (snapshot -> compute -> apply: 30 fps grid, preprocess_clip, last window, option (d), vote),
 pose estimation is demo_app's PosePool (training MediaPipe settings), the model is demo_app's
-Recognizer in mode "final_a2". All rules and thresholds are read from demo_app/config/demo.yaml.
+Recognizer in mode FINAL ("final_b1"). All rules and thresholds are read from demo_app/config/demo.yaml.
 New here: SetTracker (the simple set rule of the spec), the mapping of the stream state to
 RecognitionEvent, and clip_option_d (stride-1 windows of the whole clip, Stage 9 rule).
 
@@ -41,6 +41,7 @@ ACTIVE = ("ok", "uncertain")            # the model ran
 IDLE = ("not_moving", "no_body")
 SET_LOOKBACK_S = 6.0                    # a set starts at most this long before it is opened
 SET_IDLE_CLOSE_S = 5.0                  # idle this long closes a set
+FINAL = "final_b1"                      # the model of the API contract (recognition-v1.1; v1.0 used final_a2)
 
 SPLIT = REPO / "results/stage_6_sgkf_split/split_dev_sgkf_v3_no_instagram.json"
 FIT3D_TEST = re.compile(r"[\\/]s(08|09|10|11)[\\/_]", re.I)
@@ -52,15 +53,15 @@ class VideoReadError(RuntimeError):
 
 # ------------------------------------------------------------------------------------------- loading
 def load_recognizer(device: str = "cpu") -> Recognizer:
-    """The frozen final A2 models with option (d). Recognizer itself refuses to load if a checkpoint's
-    SHA-256 is not in results/final_a2/README.md or a rebuilt data config differs; this also checks
+    """The frozen final B1 models with option (d). Recognizer itself refuses to load if a checkpoint's
+    SHA-256 is not in results/final_b1/README.md or a rebuilt data config differs; this also checks
     that it really is the 2-seed + mirror setup."""
-    rec = Recognizer(mode="final_a2", device=device)
+    rec = Recognizer(mode=FINAL, device=device)
     if len(rec.nets) != 2 or not rec.mirror_tta or len(rec.sha256) != 2:
-        raise RuntimeError(f"final_a2 must be 2 seeds + mirror, got {rec.describe()['rule']}")
-    readme = (REPO / "results/final_a2/README.md").read_text(encoding="utf-8")
+        raise RuntimeError(f"{FINAL} must be 2 seeds + mirror, got {rec.describe()['rule']}")
+    readme = (REPO / f"results/{FINAL}/README.md").read_text(encoding="utf-8")
     if not all(h in readme for h in rec.sha256):
-        raise RuntimeError("checkpoint SHA-256 not in results/final_a2/README.md")
+        raise RuntimeError(f"checkpoint SHA-256 not in results/{FINAL}/README.md")
     return rec
 
 

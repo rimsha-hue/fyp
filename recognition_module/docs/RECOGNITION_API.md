@@ -12,13 +12,13 @@ Field names follow the rep-counting contract `src/live/contracts.py` (`Recogniti
 
 | Item | Value |
 |---|---|
-| Model | EfficientGCN-B0, frozen final A2 models `results/final_a2/final_a2_s0_last.pt`, `final_a2_s1_last.pt` |
+| Model | EfficientGCN-B0, frozen final **B1** models `results/final_b1/final_b1_s0_last.pt`, `final_b1_s1_last.pt` (since `recognition-v1.1`; before: final A2, `final_a2:4bd0704b:6aa30435`). The message format did not change |
 | Rule | option (d): each window averaged with its left-right mirror, then over the 2 seeds |
-| `model_version` | `"final_a2:" + first 8 hex of each checkpoint's SHA-256` = `final_a2:4bd0704b:6aa30435`. Loading fails if a SHA-256 is not the one in `results/final_a2/README.md`. Store it with every session (FR-REC-05). |
+| `model_version` | `"final_b1:" + first 8 hex of each checkpoint's SHA-256` = `final_b1:f3547086:4d0ab36c`. Loading fails if a SHA-256 is not the one in `results/final_b1/README.md`. Store it with every session (FR-REC-05). |
 | Model input | 19 joints (18 body joints incl. `mid_hip`, `mid_shoulder`, plus `nose`; no face, no hands), MediaPipe **world** coordinates, resampled to **30 fps**, windows of **60 frames (2 s)** |
 | Settings | read from `demo_app/config/demo.yaml` (`model`, `pose`, `stream`, `ui`); not repeated in code |
 
-**The 10 classes, in model order** (index 0 to 9, from `results/final_a2/run_config_s0.json`):
+**The 10 classes, in model order** (index 0 to 9, from `results/final_b1/run_config_s0.json`):
 
 ```
 0 barbell_biceps_curl   1 chest_fly_machine   2 deadlift   3 lateral_raise   4 leg_raises
@@ -82,7 +82,7 @@ simulated on the frame times, so a file gives the same events the live demo woul
  "voted_label": "squat", "voted_conf": 0.9412, "stable": true,
  "top3": [["squat", 0.9412], ["deadlift", 0.0265], ["push_up", 0.0118]],
  "set": {"set_id": 1, "label": "squat", "label_conf": 0.9375, "t_start": 3.0333, "t_end": null},
- "model_version": "final_a2:4bd0704b:6aa30435"}
+ "model_version": "final_b1:f3547086:4d0ab36c"}
 ```
 
 (Numbers are illustrative.)
@@ -183,7 +183,7 @@ Used until the rep work's set tracker replaces it. "Active prediction" = status 
 ## 6. Output for a whole video or skeleton file
 
 ```json
-{"model_version": "final_a2:4bd0704b:6aa30435",
+{"model_version": "final_b1:f3547086:4d0ab36c",
  "classes": ["barbell_biceps_curl", "...", "tricep_pushdown"],
  "status": "ok",
  "input": {"kind": "video", "frames": 1800, "frames_with_body": 1792, "duration_s": 60.0, "fps": 30.0},
@@ -258,7 +258,7 @@ curl -F "video=@squat_test.mp4" "http://127.0.0.1:8000/api/recognize?events=fals
 ```
 
 ```json
-{"model_version": "final_a2:4bd0704b:6aa30435", "classes": ["..."], "status": "ok",
+{"model_version": "final_b1:f3547086:4d0ab36c", "classes": ["..."], "status": "ok",
  "input": {"kind": "video", "frames": 900, "frames_with_body": 900, "duration_s": 30.0, "fps": 30.0},
  "sets": [{"set_id": 1, "label": "squat", "label_conf": 0.9375,
            "top3": [["squat", 0.9375], ["deadlift", 0.0301], ["push_up", 0.0122]],
@@ -297,7 +297,7 @@ The demo pages (`/` and `/test`) use their own protocol on **`/ws/demo`** (count
 summary of the coaching demo; module docstring of `app.py`). It is kept for the demo only;
 the app uses `/ws`. The other routes (`/`, `/test`, `/api/config`, `/ref/...`) are unchanged.
 
-## 8. Speed (measured 2026-11-25, i9-11900H laptop)
+## 8. Speed (measured 2026-11-25 with final A2, the same architecture; i9-11900H laptop)
 
 Details: `results/stage_12_recognition_export/cpu_benchmark.md`. MediaPipe heavy runs on the CPU:
 86 ms per frame median (1 worker, 11.5 fps); 15.9 fps with 2 workers. Per 0.5 s update:
@@ -311,4 +311,4 @@ Offline: ~4.5 s per second of video on the CPU, most of it pose and `clip_option
 Side-view curl vs tricep pushdown is the main confusion; back view is not supported; any other
 movement still gets one of the 10 labels; one person only (pose index 0). The 0.7 and 0.08
 thresholds were set with an older model and are **to confirm** with the final model. Details:
-`recognition_handoff.md` section 6 and `results/final_a2/README.md`.
+`LIMITATIONS.md` and `results/final_b1/README.md`.

@@ -57,7 +57,7 @@ from src.research.skeleton_layout import body_graph
 
 CLIP_KEYS = ("joints", "velocity", "bones", "mask", "joint_mask", "velocity_mask",
              "bone_mask")
-MODES = ("single", "final_a2")
+MODES = ("single", "final_a2", "final_b1")
 
 
 def data_config_from_run(run: dict) -> DataConfig:
@@ -77,7 +77,7 @@ def sha256_file(p: Path) -> str:
 
 
 def model_config(mode: str | None = None) -> dict:
-    """demo.yaml model block for `mode` ("single" | "final_a2"; default model.mode, else
+    """demo.yaml model block for `mode` ("single" | "final_a2" | "final_b1"; default model.mode, else
     "single"): the flat keys, overridden by the block named after the mode (if any)."""
     mc = demo_config()["model"]
     mode = mode or mc.get("mode", "single")
@@ -91,7 +91,7 @@ class Recognizer:
     """Loads the checkpoint(s) and everything needed to reproduce their inputs.
 
     demo.yaml model block (resolved by model_config(mode)):
-      mode         "single" (default) | "final_a2" (keys of the final_a2 block override)
+      mode         "single" (default) | "final_a2" | "final_b1" (keys of that block override)
       run_dir      folder holding the checkpoints and run configs
       checkpoints  list of checkpoint files (one model per seed), or
       checkpoint   a single file (old single-fold setting)
