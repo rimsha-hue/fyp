@@ -20,8 +20,8 @@ Run everything from inside `recognition_module/`.
 python -m venv .venv
 .venv\Scripts\activate                     # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu124
-python scripts/download_models.py          # final_a2 checkpoints + MediaPipe model, SHA-256 checked
-python scripts/download_models.py --all    # also the 4 comparison models (~437 MB in total)
+python scripts/download_models.py          # final_b1 checkpoints + MediaPipe model, SHA-256 checked
+python scripts/download_models.py --all    # also final_a2 and the 4 comparison models (~440 MB in total)
 ```
 
 `download_models.py` saves the checkpoints in `results/final_<model>/` (where the code expects them) and the

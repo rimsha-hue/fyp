@@ -13,7 +13,7 @@ authors:
   - family-names: Haider
     given-names: Ali
     affiliation: "NUST SEECS"
-version: "recognition-v1.0"
+version: "recognition-v1.1"
 license: MIT
 repository-code: "https://github.com/rimsha-hue/fyp"
 keywords:

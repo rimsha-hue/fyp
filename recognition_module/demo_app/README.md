@@ -5,10 +5,6 @@ you on the left (webcam or an uploaded video) with your skeleton, a reference on
 the recognised exercise, top-3, reps and speed in the bottom bar. Research prototype; everything
 runs on this machine.
 
-> **Rep counting here is a temporary heuristic** (`backend/reps.py`, `config/reps.yaml`: joint-angle
-> thresholds). It is only part of this demo page. The real rep counting module will be
-> `rep_count_module/` at the top of this repository.
-
 ## Run
 
 From `recognition_module/`, in the project venv:
@@ -39,13 +35,13 @@ second of video. Files are processed in memory and never saved. Do not use Stage
 
 ## Model
 
-The **frozen final A2 models** in `results/final_a2/` (`final_a2_s0_last.pt`, `final_a2_s1_last.pt`;
-EfficientGCN-B0 trained on all 328 dev clips, seeds 0 and 1, see that folder's README), with the
+The **frozen final B1 models** in `results/final_b1/` (`final_b1_s0_last.pt`, `final_b1_s1_last.pt`;
+EfficientGCN-B0 trained on 504 dev clips, seeds 0 and 1, see that folder's README), with the
 **option (d)** prediction rule: each window's logits = mean of the window and its left/right mirror
 (`scripts/eval_tta.mirror_batch`, imported), averaged over the two seeds (order of
 `eval_tta.option_logits`). Offline, (d) also uses every window (stride 1) of a clip; live, a new
 window ends every 0.5 s and the 5-prediction majority vote plays the role of the clip average.
-Stage 9 test (opened once): macro-F1 0.891 [0.800, 0.950], accuracy 0.868. Settings:
+Test (opened once, 113 clips): macro-F1 0.982 [0.946, 1.000], accuracy 0.982. Settings:
 `config/demo.yaml -> model` (the old single-fold model is listed there in a comment).
 
 The parity test checks the first model without mirror against the eval code
@@ -100,7 +96,7 @@ plus the 2 s warm-up and give no live prediction.
   15.9 fps with 2 (measured 2026-11-25, `results/stage_12_recognition_export/cpu_benchmark.md`;
   an earlier measurement gave 77 ms). With 2 instances the server processed **~15-18 fps** in the smoke tests, with a
   round-trip of **~90-95 ms** median (localhost).
-- Model + preprocessing every 0.5 s (final_a2, option d = 4 forward passes; measured 2026-11-25,
+- Model + preprocessing every 0.5 s (final A2, same architecture, option d = 4 forward passes; measured 2026-11-25,
   `results/stage_12_recognition_export/cpu_benchmark.md`): pre-processing ~15 ms; model ~84 ms
   median on the CPU (8 torch threads) and ~57-71 ms on the RTX 3080 (per-call overhead, not
   compute); ~160 ms median per update on the CPU while MediaPipe runs.
@@ -128,9 +124,14 @@ plus the 2 s warm-up and give no live prediction.
   "Looks like <X>" (target mode; all amber), "Set complete" (green).
 - **Bottom bar:** recognised exercise and confidence (big; **"Not sure"** in grey when the voted
   confidence is below the threshold), top-3 bars with the threshold marker, reps `n/target`
-  (labelled *heuristic*), camera fps, pose fps, latency, model device.
+  (labelled *heuristic*; with `COACH_REPS_R3B=1` plain *Reps* from the R3b counter, old count underneath), camera fps, pose fps, latency, model device.
+- **"Detecting exercise…"** with a progress bar (half = the first 2 s window, half = the votes in a row) from the
+  first frame until the set opens, i.e. the label is stable. Display only; the 3-vote rule is unchanged. The reference
+  clip of the current best guess is fetched meanwhile. `backend/detection.py` also measures the time from the first
+  movement to the set opening (`detection` in the summary message).
 - **Flow:** start screen (auto-detect or a target exercise; webcam or upload; set length;
-  rep target) -> 3-2-1 -> live set -> end screen (exercise, reps, time, % of windows with the
+  rep target; countdown 3, 10 or 15 s, default 10, to walk into position; uploaded videos always use 3 s) ->
+  countdown -> live set (both counters start only here) -> end screen (exercise, reps, time, % of windows with the
   target label / majority label, % "not sure") -> back to start.
 
 ## Rep counting (heuristic, not the model)
@@ -148,6 +149,22 @@ rest -> past `active` (peak) -> back past `rest`.
 - Reps are counted **only while the recognised class is stable** (3 consecutive confident votes
   of the same label; in target mode it must also equal the target). A set therefore loses the
   first ~3.5 s (2 s window + votes), usually 1-2 reps.
+
+### R3b counter (`COACH_REPS_R3B=1`, default off)
+
+The main page then shows the frozen R3b counter (`results/stage_11_reps/r3b`: method A on the model features, plus a
+joint-angle check at Stop if A found 0 or 1), in the bar and in the summary; the old count stays visible next to it. The
+counter was frozen with the final B1 models, the default. A set opens when the set tracker says so,
+and the reps done before that (up to 8 s back) are counted as soon as it opens. The counter sees the live set only, not
+the countdown. It was frozen on trimmed clips: live use is not validated, and it can count movement that is not exercise.
+
+**5 s rule (`COACH_REPS_GATE=1` as well, default off, demo only).** A rep in which no joint angle moved 20 degrees counts
+only within 5 s of one that did, and the main page ends the set when no such rep has come for 5 s (it waits 1.5 s more for
+late confirmations). It **failed** its dev rule and is used as a documented exception:
+`results/stage_11_reps/R3B_GATE_DEMO_EXCEPTION.md`. Pauses of more than 5 s between reps end the set. The summary and the
+run log also show R3b's own count.
+
+The **Stop** button ends a live set at once; in the countdown it goes back to the start screen.
 
 ## "Not moving" (a rule, not the model)
 
@@ -195,12 +212,16 @@ Manual checks for the browser-only fixes:
    shows (within ~1 s) pick another exercise in the menu. Expected: the new countdown runs and
    the new set continues; no summary appears for it.
 2. *Connection lost*: start a set, then stop the server (Ctrl+C) and start it again within a
-   few seconds. Expected: amber "Connection lost, set restarted", a new 3-2-1, reps back at 0.
+   few seconds. Expected: amber "Connection lost, set restarted", a new countdown, reps back at 0.
 
 ## Privacy
 
 Webcam frames and uploaded videos are decoded in memory and never written to disk. The upload
 is played by the browser from a local object URL and sent frame by frame like the webcam.
+
+Each finished set on the main page leaves a **run log** in `workdir/run_logs/` (not in git) with times, fps, labels,
+confidences, rep counts and the time from first movement to set open: no images, no landmarks. **Download log** on the
+summary screen saves the same file. Format: `backend/run_log.py`. Delete the folder at any time.
 
 ## Not implemented yet (hooks)
 
