@@ -31,6 +31,8 @@ and smooths over the whole clip; live does it over the rolling buffer.
 """
 from __future__ import annotations
 
+import os
+
 import hashlib
 import json
 import sys
@@ -329,7 +331,10 @@ class StreamRecognizer:
         self.rec = rec
         self.buffer_s = float(sc["buffer_seconds"])
         self.every = float(sc["predict_every_s"])
-        self.max_gap = float(sc["max_interp_gap_s"])
+        # COACH_MAX_INTERP_GAP_S overrides stream.max_interp_gap_s for phone clients that send fewer
+        # frames (a phone's still-photo capture gives ~3-6 fps; with 0.2 s most grid points stay missing).
+        # Not validated: frames further apart than in training are linearly interpolated.
+        self.max_gap = float(os.environ.get("COACH_MAX_INTERP_GAP_S") or sc["max_interp_gap_s"])
         self.stable_need = int(sc["stable_votes"])
         nm = sc.get("not_moving") or {}
         self.still_thr = float(nm.get("threshold", 0.0))      # 0 disables the rule
