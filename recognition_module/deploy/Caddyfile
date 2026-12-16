@@ -1,0 +1,19 @@
+# /etc/caddy/Caddyfile: HTTPS (automatic Let's Encrypt certificate) + WebSocket proxy to the app.
+# The app itself decides which paths answer (COACH_ENV=production: /healthz, /ws, /api/recognize).
+@DOMAIN@ {
+	request_body {
+		max_size 200MB
+	}
+	reverse_proxy 127.0.0.1:8000 {
+		# long-lived live streams
+		flush_interval -1
+		transport http {
+			read_timeout 0
+			write_timeout 0
+		}
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}

@@ -86,6 +86,7 @@ python -m uvicorn demo_app.backend.app:app --host 127.0.0.1 --port 8000
 | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | what the model cannot do well |
 | [docs/REPRODUCE.md](docs/REPRODUCE.md) | one command per stage, decision rules; the test set is spent |
 | [docs/SETUP.md](docs/SETUP.md) | versions, install, data layout |
+| [deploy/README.md](deploy/README.md) | deploying the server (AWS EC2, HTTPS, tokens) and connecting the React Native app |
 | [models/README.md](models/README.md) | model files (GitHub Releases `recognition-v1.1` and `recognition-v1.0`) and SHA-256 |
 | [research_record/](research_record/) | the full research history, including rejected experiments (start with `SUMMARY_research_pipeline.md`) |
 | `scripts/make_paper_figures.py` | rebuilds every figure and table in `reports/figures/` from the saved results |

@@ -1,0 +1,20 @@
+# Server-only install for a CPU Linux VM (Python 3.11). Same versions as ../requirements.txt, with:
+#  - the CPU build of torch instead of +cu124 (no GPU on the VM; the docs measured the GPU barely helps)
+#  - no V-JEPA 2 / training-only extras, no test packages
+#  - uvicorn[standard] (WebSocket support) and PyJWT[crypto] (Supabase token check)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu
+torchvision==0.21.0+cpu
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.6
+scikit-learn==1.9.1
+PyYAML==6.0.3
+tqdm==4.70.1
+pillow==12.3.0
+mediapipe==0.10.35
+opencv-python-headless==5.0.0.93
+fastapi==0.162.4
+starlette==1.10.0
+uvicorn[standard]==0.54.0
+PyJWT[crypto]==2.10.1

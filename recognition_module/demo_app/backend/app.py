@@ -10,6 +10,9 @@ Routes
   WS   /ws                                   live stream in the RECOGNITION_API contract
                                              (RecognitionEvent / SetEvent; section 7)
   WS   /ws/demo                              the demo pages' own protocol (below)
+  GET  /healthz                              liveness + model version (no token needed)
+
+Deployment (COACH_ENV=production, tokens, stream limit): backend/deploy_guard.py and deploy/README.md.
 
 WebSocket /ws/demo protocol (index.html coaching demo and the /test page)
   client -> server, text JSON:
@@ -51,6 +54,7 @@ from fastapi.staticfiles import StaticFiles
 from demo_app.backend import DEMO, REPO
 from demo_app.backend.live_reps_r3b import LiveRepsR3b, flag_on, gate_on
 from demo_app.backend import run_log
+from demo_app.backend.deploy_guard import DeployGuard
 from demo_app.backend.rep_trace import TracedLiveReps
 from demo_app.backend.pose import PosePool, check_against_training
 from demo_app.backend.recognizer import Recognizer
@@ -102,6 +106,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Coach Vision demo", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=DEMO / "static"), name="static")
+app.add_middleware(DeployGuard)          # env-driven; no env set = unchanged local behaviour
+
+
+@app.get("/healthz")
+def healthz():
+    rec: Recognizer = STATE["rec"]
+    return {"status": "ok", "model_version": rec.model_version, "device": str(rec.device),
+            "pose_workers": STATE["pose"].size, "live_streams": DeployGuard.active_streams}
 
 
 @app.get("/")

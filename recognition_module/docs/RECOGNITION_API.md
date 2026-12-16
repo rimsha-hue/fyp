@@ -297,6 +297,15 @@ The demo pages (`/` and `/test`) use their own protocol on **`/ws/demo`** (count
 summary of the coaching demo; module docstring of `app.py`). It is kept for the demo only;
 the app uses `/ws`. The other routes (`/`, `/test`, `/api/config`, `/ref/...`) are unchanged.
 
+### Deployed server: tokens and health
+
+On a deployed server (`COACH_ENV=production`, `deploy/README.md`) only `/healthz`, `/ws` and `/api/recognize`
+answer. `/ws` and `/api/recognize` need a token: the header `Authorization: Bearer <token>`, or `?token=<token>`
+when a WebSocket client cannot set headers. The token is an API key from the server's settings or the user's
+Supabase access token. A refused WebSocket handshake gets HTTP 401 (token), 503 (too many live streams) or 404.
+`GET /healthz` (no token) returns `{"status": "ok", "model_version", "device", "pose_workers", "live_streams"}`.
+Locally, with none of these settings, nothing changes.
+
 ## 8. Speed (measured 2026-11-25 with final A2, the same architecture; i9-11900H laptop)
 
 Details: `results/stage_12_recognition_export/cpu_benchmark.md`. MediaPipe heavy runs on the CPU:

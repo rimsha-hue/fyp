@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import queue
 from dataclasses import dataclass
 from pathlib import Path
@@ -58,7 +59,7 @@ class PosePool:
         c = demo_config()["pose"]
         self.settings = c
         self.model_path = repo_path(c["model"])
-        n = workers or int(c.get("workers", 1))
+        n = workers or int(os.environ.get("COACH_POSE_WORKERS") or c.get("workers", 1))
         self._q: queue.Queue = queue.Queue()
         for _ in range(n):
             self._q.put(create_landmarker(self.model_path, c["running_mode"],
