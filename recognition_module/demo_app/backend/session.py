@@ -175,6 +175,8 @@ class Session:
                "full_body": fb,
                "pose": None if not p.present else {
                    "img": np.round(p.img, 4).tolist(), "vis": np.round(p.vis, 3).tolist()},
+               # size of the image the points refer to, after EXIF rotation (clients map points with it)
+               "img_size": [int(p.width), int(p.height)],
                "pose_fps": round((len(self.proc_times) - 1) / span, 1) if span > 0 else 0.0,
                "angle": angle, "rep_event": rep_event,
                "reps": self.counters[ex].count if ex in self.counters else 0,
