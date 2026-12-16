@@ -63,7 +63,7 @@ if [[ ! -f $ENV_FILE ]]; then
     cp "$APP/deploy/coach.env.example" "$ENV_FILE"
     KEY="$(openssl rand -hex 24)"
     sed -i "s|^COACH_API_KEYS=.*|COACH_API_KEYS=$KEY|" "$ENV_FILE"
-    VCPU=$(nproc); W=$(( VCPU > 3 ? VCPU - 2 : 1 )); S=$(( W / 2 > 0 ? W / 2 : 1 ))
+    VCPU=$(nproc); W=$(( VCPU > 4 ? VCPU - 2 : (VCPU > 1 ? VCPU : 1) )); S=$(( W / 2 > 0 ? W / 2 : 1 ))   # 2 vCPU -> 2 workers, 1 stream
     sed -i "s|^COACH_POSE_WORKERS=.*|COACH_POSE_WORKERS=$W|; s|^COACH_MAX_STREAMS=.*|COACH_MAX_STREAMS=$S|" "$ENV_FILE"
     echo "created with a new API key (shown once, also in $ENV_FILE):"
     echo "    COACH_API_KEYS=$KEY"

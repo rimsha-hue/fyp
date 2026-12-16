@@ -42,7 +42,7 @@ In production (`COACH_ENV=production`) every other path, including the demo page
 
    | Type | vCPU / RAM | Live users at once (estimate) |
    |---|---|---|
-   | `c7i.large` | 2 / 4 GB | 1, borderline |
+   | `c7i.large`, `m7i-flex.large` (free tier) | 2 / 4-8 GB | 1, borderline |
    | **`c7i.xlarge`** | 4 / 8 GB | 1, comfortably (**start here**) |
    | `c7i.2xlarge` | 8 / 16 GB | about 3 |
 
@@ -126,7 +126,7 @@ sudo nano /etc/coach-vision/coach.env && sudo systemctl restart coach-vision
 | `COACH_API_KEYS` | static keys, comma-separated (testing, server-to-server). Created by the setup script |
 | `SUPABASE_URL` | `https://<project>.supabase.co`: accept the app users' Supabase access tokens (JWT signing keys, RS256/ES256) |
 | `SUPABASE_JWT_SECRET` | older Supabase projects (legacy HS256 secret) instead of `SUPABASE_URL` |
-| `COACH_POSE_WORKERS` | MediaPipe instances shared by all connections. Set by the script to vCPUs - 2 |
+| `COACH_POSE_WORKERS` | MediaPipe instances shared by all connections. Set by the script to vCPUs - 2 (2 on a 2-vCPU instance) |
 | `COACH_MAX_STREAMS` | live streams at once; more get HTTP 503 |
 | `COACH_EXPOSE_DEMO_WS`, `COACH_REPS_R3B` | `1` and `1`: also serve `/ws/demo?reps=r3b` (rep counting) |
 | `COACH_DOMAIN` | host name for HTTPS. After changing it, rerun `setup_vm.sh` (it rewrites the Caddy config) |
