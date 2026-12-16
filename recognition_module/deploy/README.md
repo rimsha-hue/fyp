@@ -128,6 +128,7 @@ sudo nano /etc/coach-vision/coach.env && sudo systemctl restart coach-vision
 | `SUPABASE_JWT_SECRET` | older Supabase projects (legacy HS256 secret) instead of `SUPABASE_URL` |
 | `COACH_POSE_WORKERS` | MediaPipe instances shared by all connections. Set by the script to vCPUs - 2 (2 on a 2-vCPU instance) |
 | `COACH_MAX_STREAMS` | live streams at once; more get HTTP 503 |
+| `COACH_MAX_IN_FLIGHT` | frames a phone may have waiting for a reply (default in the template: 8). Frames/s = in-flight / (round trip + ~0.1 s), so a distant region needs more. The app must use the same number |
 | `COACH_EXPOSE_DEMO_WS`, `COACH_REPS_R3B` | `1` and `1`: also serve `/ws/demo?reps=r3b` (rep counting) |
 | `COACH_DOMAIN` | host name for HTTPS. After changing it, rerun `setup_vm.sh` (it rewrites the Caddy config) |
 
@@ -138,8 +139,8 @@ token (`aud` = `authenticated`).
 
 ```bash
 curl https://<domain>/healthz
-python scripts/ws_client.py --url wss://<domain>/ws --token <api-key> --video some_exercise.mp4
-python scripts/ws_client.py --url wss://<domain>/ws --token <api-key> --video some_exercise.mp4 --fast --quiet
+python scripts/ws_client.py --url wss://<domain>/ws --token <api-key> --video some_exercise.mp4 --in-flight 8
+python scripts/ws_client.py --url wss://<domain>/ws --token <api-key> --video some_exercise.mp4 --in-flight 8 --fast --quiet
 ```
 
 The last line prints frames per second. With **one** stream it should be well above 15. Run 2 or 3 at once to
@@ -169,9 +170,10 @@ const ws = new WebSocket(`wss://${HOST}/ws`, undefined, {
 });
 ws.binaryType = 'arraybuffer';
 
-let inFlight = 0;                       // frames sent and not answered yet: keep at most 2
+const MAX_IN_FLIGHT = 8;                // = the server's COACH_MAX_IN_FLIGHT
+let inFlight = 0;                       // frames sent and not answered yet
 function sendFrame(captureTimeSec: number, jpeg: Uint8Array) {
-  if (ws.readyState !== WebSocket.OPEN || inFlight >= 2) return;   // drop, never queue
+  if (ws.readyState !== WebSocket.OPEN || inFlight >= MAX_IN_FLIGHT) return;   // drop, never queue
   const buf = new Uint8Array(8 + jpeg.length);
   new DataView(buf.buffer).setFloat64(0, captureTimeSec, true);   // little-endian float64
   buf.set(jpeg, 8);

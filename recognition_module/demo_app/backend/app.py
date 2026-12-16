@@ -186,6 +186,12 @@ def get_run_log(name: str):
     return FileResponse(path, media_type="application/json", filename=name)
 
 
+def _max_in_flight() -> int:
+    """Frames a client may have waiting for their reply (stream.max_in_flight; env COACH_MAX_IN_FLIGHT overrides).
+    A far-away server needs more: frames/s = in_flight / (network round trip + processing time)."""
+    return int(os.environ.get("COACH_MAX_IN_FLIGHT") or demo_config()["stream"]["max_in_flight"])
+
+
 FRAME_HEADER = struct.Struct("<dI")      # float64 timestamp (s) + uint32 set_id
 
 
@@ -213,7 +219,7 @@ async def ws_demo(ws: WebSocket):
     send_lock = asyncio.Lock()
     # the browser keeps at most max_in_flight frames outstanding; +1 slack because
     # it may send the next frame just before this side's counter is decremented
-    max_inflight = int(demo_config()["stream"]["max_in_flight"]) + 1
+    max_inflight = _max_in_flight() + 1
     inflight = 0
     tasks: set = set()
 
@@ -479,7 +485,7 @@ async def ws_contract(ws: WebSocket):
     loop = asyncio.get_running_loop()
     pred_exec = ThreadPoolExecutor(max_workers=1, thread_name_prefix="predict")
     send_lock = asyncio.Lock()
-    max_inflight = int(demo_config()["stream"]["max_in_flight"]) + 1
+    max_inflight = _max_in_flight() + 1
     inflight = 0
     tasks: set = set()
 

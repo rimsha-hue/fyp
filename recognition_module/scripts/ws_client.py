@@ -1,6 +1,6 @@
 """Stream a video file to the live endpoint /ws the way the mobile app does (docs/RECOGNITION_API.md section 7).
 
-Each frame: 8 bytes little-endian float64 capture time + JPEG. At most 2 frames wait for their "frame" reply.
+Each frame: 8 bytes little-endian float64 capture time + JPEG. At most --in-flight frames wait for their "frame" reply.
 Frames are sent at the video's own speed (--fast: as fast as the server takes them). Prints the server's
 recognition / set / summary messages.
 
@@ -19,7 +19,6 @@ import time
 import cv2
 
 HEADER = struct.Struct("<d")
-MAX_IN_FLIGHT = 2
 
 
 def frames(path: str, width: int, quality: int):
@@ -82,7 +81,7 @@ async def run(a) -> int:
                 delay = t - (time.monotonic() - t_start)
                 if delay > 0:
                     await asyncio.sleep(delay)
-            if in_flight >= MAX_IN_FLIGHT:
+            if in_flight >= a.in_flight:
                 if a.fast:
                     replied.clear()
                     await replied.wait()
@@ -104,7 +103,7 @@ async def run(a) -> int:
         task.cancel()
 
     secs = time.monotonic() - t_start
-    print(f"\nsent {stats['sent']} frames ({stats['skipped']} dropped while 2 were waiting), "
+    print(f"\nsent {stats['sent']} frames ({stats['skipped']} dropped while {a.in_flight} were waiting), "
           f"{stats['frames']} processed, {stats['body']} with a body; {stats['sent'] / secs:.1f} fps, "
           f"{stats['bytes'] / secs / 1e6:.2f} MB/s upload over {secs:.1f} s")
     return 0
@@ -117,6 +116,8 @@ def main() -> int:
     p.add_argument("--token", help="API key or Supabase access token")
     p.add_argument("--width", type=int, default=640, help="resize frames to this width (default 640)")
     p.add_argument("--quality", type=int, default=70, help="JPEG quality (default 70)")
+    p.add_argument("--in-flight", type=int, default=2,
+                   help="frames waiting for a reply at most; match the server's COACH_MAX_IN_FLIGHT (default 2)")
     p.add_argument("--fast", action="store_true", help="send as fast as the server answers, not in real time")
     p.add_argument("--quiet", action="store_true", help="print only sets and the summary")
     return asyncio.run(run(p.parse_args()))
