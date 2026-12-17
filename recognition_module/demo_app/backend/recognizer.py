@@ -60,6 +60,7 @@ from src.research.skeleton_layout import body_graph
 CLIP_KEYS = ("joints", "velocity", "bones", "mask", "joint_mask", "velocity_mask",
              "bone_mask")
 MODES = ("single", "final_a2", "final_b1")
+NOBODY = -1                # vote of a window whose label the movement contradicts
 
 
 def data_config_from_run(run: dict) -> DataConfig:
@@ -431,8 +432,10 @@ class StreamRecognizer:
         if res["status"] == "not_moving":
             return self._no_body(status="not_moving", speed=res["speed"])
         p = res["p"]
-        self.votes.append((int(p.argmax()), p))
+        why = res.get("contradicted")             # src/inference/motion_check.py: this window votes for no exercise
+        self.votes.append((NOBODY if why else int(p.argmax()), np.full(len(p), 1 / len(p)) if why else p))
         st = self._vote(threshold, p)
+        st["why"] = why or ""
         sp = res.get("speed")
         st["speed"] = None if sp is None or not np.isfinite(sp) else float(sp)
         st["model_ms"] = round(float(res.get("model_ms", 0.0)), 1)
@@ -462,8 +465,11 @@ class StreamRecognizer:
         tied = {c for c, n in counts.items() if n == best}
         voted = next(l for l in reversed(labels) if l in tied)    # tie -> most recent
         mean_p = np.mean([v[1] for v in self.votes], axis=0)
+        nobody = voted == NOBODY
+        if nobody:
+            voted = int(mean_p.argmax())                          # shown as the best guess of "not sure"
         conf = float(np.mean([v[1][voted] for v in self.votes]))
-        sure = conf >= threshold
+        sure = conf >= threshold and not nobody
         lab, run = self.voted_run
         self.voted_run = (voted, run + 1) if (lab == voted and sure) else (voted, 1 if sure else 0)
         order = np.argsort(-mean_p)[:3]

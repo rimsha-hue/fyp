@@ -57,7 +57,7 @@ Details: `docs/SETUP.md`.
 
 ```powershell
 $env:COACH_REPS_R3B = "1"        # new rep counter; leave this line out for the old heuristic
-$env:COACH_FORM = "1"            # rule-based curl, push-up and squat feedback
+$env:COACH_FORM = "1"            # form feedback for all 10 exercises
 python -m uvicorn demo_app.backend.app:app --host 127.0.0.1 --port 8000
 ```
 
@@ -65,7 +65,9 @@ python -m uvicorn demo_app.backend.app:app --host 127.0.0.1 --port 8000
 |---|---|---|
 | `COACH_REPS_R3B=1` | off | the frozen R3b rep counter on the demo pages (average error 0.97 reps on the clips it was tuned on; live use not validated) |
 | `COACH_REPS_GATE=1` (needs R3B) | off | **demo only:** ends a set after 5 s without real movement. It failed its own check on the development clips; see `results/stage_11_reps/R3B_GATE_DEMO_EXCEPTION.md` |
-| `COACH_FORM=1` | off | rule-based form feedback for curl, push-up and squat on heuristic rep completions |
+| `COACH_FORM=1` | off | form feedback per rep for all 10 exercises: one cue at a time, report at the end |
+| `COACH_FORM_STRICT=1` | off | only the 8 form checks that passed on at least 8 new people; without it the "trial" checks are active too |
+| `COACH_REPS_CYCLES=0` | on | switches the full-cycle rep counter (the shown count) off and goes back to R3b / the old heuristic |
 | Countdown 3 / 10 / 15 s | 10 s | on the start screen; reps count only after it |
 
 - The right half of the page stays empty: the reference videos are not shipped.
@@ -136,28 +138,53 @@ We thank our advisors **Dr. Neelma Naz** and **Dr. Ayesha Kanwal** for their gui
 
 See `CITATION.cff`.
 
-### Rep-by-rep form feedback (COACH_FORM=1): curl, squat, push-up
-All three exercises use the same pipeline (`CurlSet`, name kept from the curl version). For squats the depth check SQ1 and for push-ups PU2 play the role of the curl range check BC3: depth missed = partial, depth reached with another check failing (SQ2/SQ3, PU1) = form-failed. Squat/push-up checks and thresholds are the rules.yaml ones the engine already used; SQ2 needs a front view, SQ3 and PU1 a side view, otherwise they are not assessable. The curl text below applies to the other categories too.
+### Reps, exercise check and form feedback (Stage 18)
 
-Curl details: The exercise is locked when the set opens (target mode: the chosen target), so a wrong later label does not stop the check. Views: front-oblique (front + diagonal) and side. Each rep (R3b rep boundaries; old counter's events without R3b) is graded from derived numbers only: **valid full** (full range, every assessable check passes), **form-failed** (full range, BC1/BC2 fail), **partial** (range not reached; form results kept), **unverified** (no boundaries, e.g. fallback-only counts, or too little data). Checks that cannot be seen are "not assessable" and are skipped. Regrading replaces records, so recounts never double-count. The end screen shows an HTML report (cards, elbow/trunk charts vs thresholds, rep table) that can be downloaded. BC1-BC3 thresholds are the provisional rules.yaml values, not coach-certified. Code: `src/form_rules/curl.py`, `demo_app/backend/curl_report.py`.
+- **Rep counter** (`src/live/cycle_counter.py`, `cycles.yaml`): a rep is a full there-and-back movement of the exercise's own joint.
+  Standing still, walking up to the camera and doing another exercise do not count; the page says why a movement was not counted.
+  Error on new people 0.74 reps per set (R3b 0.99). Needs at least 8 frames per second.
+- **Exercise check** (`src/inference/motion_check.py`): the model cannot see whether the body or the hands move, so it called overhead
+  press a pull-up. The check uses the picture to say "not sure" there, and swaps squat and deadlift when the movement rules the
+  label out. In auto-detect the set now follows the model when it stays sure of another exercise for 2 s.
+- **Form** (`src/form_rules/grade.py`, `rules.yaml`): each rep is **valid full**, **form-failed** (full range, a form check fails),
+  **partial** (range not reached) or **unverified** (not enough visible, or cut off by the end of the recording). One cue at a time,
+  by priority, not the same one twice within 5 s. The report (HTML) shows every check.
 
-#### Form checks, views and provisional thresholds (all in `src/form_rules/rules.yaml`, none coach-certified)
-| Check | Cue | Fails when | Views |
-|---|---|---|---|
-| BC1 | Keep elbows by your sides | upper arm to trunk, 90th percentile of the rep, > 45° | side, front-oblique |
-| BC2 | Don't swing your body | trunk lean range > 15° (side/diagonal); front view: torso foreshortening, equivalent > 22° | side, front-oblique |
-| BC3 | Curl all the way up | smallest elbow angle > 131° | side, front-oblique |
-| BC4 | Lower the bar further | largest elbow angle < 140° | side, front-oblique |
-| SQ1 | Go a bit lower | knee angle at the bottom > 100° | any |
-| SQ2 | Push your knees out | knee/ankle distance < 0.8 | front |
-| SQ3 | Keep your chest up | trunk lean at the bottom > 37.3° | side |
-| SQ4 | Sit back (knees past toes) | knee ahead of toe > 0.35 of shin length (needs calibration) | side, diagonal |
-| SQ5 | Feet about shoulder width | foot distance / shoulder width outside 0.9-2.8 | front, diagonal |
-| PU1 | Keep your body straight | shoulder-hip-ankle angle, 10th percentile, < 150° | side |
-| PU2 | Lower your chest more | smallest elbow angle > 110° | side, diagonal |
-| PU3 | Tuck your elbows in | upper arm to torso at the bottom > 70° (about 45° is good, 90° flared) | any |
+**No limit is approved by a coach, and nothing here measures how many real faults are caught.** Results, per class and per check:
+[results/stage_18_live_fixes/README.md](results/stage_18_live_fixes/README.md).
 
-- A check whose view or joints are not usable is "not assessable" and skipped. Per rep, the range/depth checks (BC3/BC4, SQ1, PU2) decide partial; the others decide form-failed. ROM = largest minus smallest angle of the main joint in the rep.
-- Signals are smoothed with a 5-frame median; BC1 and PU1 use percentiles, not single-frame extremes, so skeleton jitter does not fail a rep.
-- Reps that ended before the set opened (the detection phase) are not counted. The countdown is never recorded.
-- Thresholds changed after the first runs: BC1 36.9→45, BC2 22.1→15, BC4 149.4→140, SQ5 low 1.2→0.9, SQ4 0.05→0.35, PU1 159.4→150.
+| exercise | id | cue | fails when | views | status |
+|---|---|---|---|---|---|
+| Squat | SQ1 | Go a bit lower | smallest knee angle > 100° | side, diagonal, front | trial |
+| Squat | SQ2 | Push your knees out | knee distance / ankle distance at the bottom < 0.8 | front | trial |
+| Squat | SQ3 | Keep your chest up | trunk lean at the bottom > 54.5° | side | trial |
+| Squat | SQ4 | Sit back, knees too far past your toes | knee ahead of the toe / shin length > 0.5 | side, diagonal | logged only |
+| Squat | SQ5 | Set your feet about shoulder width | foot distance / shoulder width outside 0.9-2.8 | front, diagonal | trial |
+| Deadlift | DL1 | Stand tall at the top | largest hip angle < 119° | side, diagonal | active |
+| Deadlift | DL2 | Lift chest and hips together | hips' share of the way up minus the shoulders', after a third of the lift > 0.64 | side | trial |
+| Deadlift | DL3 | Keep the bar close | wrist to mid-foot / trunk length > 1.25 | side | trial |
+| Push-up | PU1 | Keep your body straight | shoulder-hip-ankle angle < 138° | side | trial |
+| Push-up | PU2 | Lower your chest more | smallest elbow angle > 110° | side, diagonal | trial |
+| Push-up | PU3 | Tuck your elbows in, do not flare them | upper arm to trunk at the bottom > 77.5° | side, diagonal, front | logged only |
+| Lateral raise | LR1 | Stop at shoulder height | upper arm to trunk at the top > 120.5° | diagonal, front | trial |
+| Lateral raise | LR2 | Keep your body still | change of the trunk lean > 20° | side, diagonal | trial |
+| Lateral raise | LR3 | Raise both arms evenly | left-right difference of the upper arms > 37° | front | trial |
+| Curl | BC1 | Keep elbows by your sides | upper arm to trunk > 69.5° | side, diagonal, front | active |
+| Curl | BC2 | Don't swing your body | change of the trunk lean > 38.5° (front 58.5°) | side, diagonal, front | active |
+| Curl | BC3 | Curl all the way up | smallest elbow angle > 86.5° | side, diagonal, front | active |
+| Curl | BC4 | Lower the bar further | largest elbow angle < 126° | side, diagonal, front | active |
+| Chest fly | CF1 | Bring your hands together | smallest hand distance / shoulder width > 1.45 | diagonal, front | active |
+| Chest fly | CF2 | Move both arms evenly | left-right difference of the upper arms > 35° | front | active |
+| Leg raises | LG1 | Keep your legs straight | knee angle < 114° | side, diagonal | logged only |
+| Leg raises | LG2 | Raise your legs higher | smallest shoulder-hip-ankle angle > 111° | side, diagonal | logged only |
+| Dips | TD1 | Lower a little more | smallest elbow angle > 113.5° | side, diagonal | trial |
+| Dips | TD2 | Straighten your arms | largest elbow angle < 123° | side, diagonal | trial |
+| Pull-up | PL1 | Pull higher | nose below the hands at the top > 0 | side, diagonal, front | trial |
+| Pull-up | PL2 | Fully straighten your arms | largest elbow angle < 137° | side, diagonal, front | trial |
+| Pull-up | PL3 | Avoid swinging | change of the hip angle > 19° | side | logged only |
+| Pushdown | TP1 | Pin your elbows | upper arm to trunk > 53° | side, diagonal | logged only |
+| Pushdown | TP2 | Fully straighten your arms | largest elbow angle < 135° | side, diagonal | active |
+| Pushdown | TP3 | Stand upright | trunk lean > 36.5° | side | logged only |
+
+Views by the angle of the shoulder line: front below 25°, diagonal 25-60°, side above 60°. A check in another view, or with hidden
+joints, is "not assessable" and is skipped. "Trial" = tested on fewer than 8 new people; "logged only" = in the report, never a cue.

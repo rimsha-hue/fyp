@@ -17,6 +17,11 @@ def form_flag_on() -> bool:
     return _on("COACH_FORM")
 
 
+def cycles_flag_on() -> bool:
+    """COACH_REPS_CYCLES=0 goes back to the earlier counters. Default on."""
+    return os.environ.get("COACH_REPS_CYCLES", "1").strip().lower() not in ("0", "false", "no", "off")
+
+
 class FormScorer:
     def score(self, exercise: str | None, window: np.ndarray | None,
               world: np.ndarray | None) -> dict | None:

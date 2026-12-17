@@ -1,7 +1,25 @@
+import copy
 import math
 
+import pytest
+
+from src.form_rules import curl
 from src.form_rules.curl import CurlSet, NAN
 from demo_app.backend import curl_report
+
+
+@pytest.fixture(autouse=True)
+def first_limits(monkeypatch):
+    """These tests are about the grading logic and were written for the first limits (before Stage 18 moved them)."""
+    doc = copy.deepcopy(curl._load_rules())
+    old = {"SQ3": 37.2583353680898, "SQ4": 0.35, "PU1": 150.0, "PU3": 70.0, "BC1": 45.0, "BC2": 15.0, "BC3": 131.12981556604,
+           "BC4": 140.0}
+    for checks in doc["exercise"].values():
+        for k, c in checks.items():
+            c.pop("status", None)
+            c["limit"] = old.get(k, c.get("limit"))
+    doc["exercise"]["barbell_biceps_curl"]["BC2"]["limit_front"] = 22.1
+    monkeypatch.setattr(curl, "_load_rules", lambda: doc)
 
 
 def build(span=0.02, reps=((0, 2), (2, 4), (4, 6), (6, 8)), top=(40, 40, 140, 40), swing=(2, 2, 2, 2), drift=(10, 10, 10, 50),

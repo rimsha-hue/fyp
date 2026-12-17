@@ -34,7 +34,7 @@ async function init() {
   S.cfg = await (await fetch("/api/config")).json();
   const c = S.cfg, m = c.reps_r3b || c.model;      // flag COACH_REPS_R3B: final_b1 + the R3b rep counter
   for (const id of ["reps-tag", "sum-reps-note"]) $(id).classList.toggle("hidden", !!c.reps_r3b);
-  for (const id of ["reps-old-line", "sum-old-row"]) $(id).classList.toggle("hidden", !c.reps_r3b);
+  for (const id of ["reps-old-line", "sum-old-row"]) $(id).classList.toggle("hidden", !c.reps_r3b || c.reps_cycles);   // the old counter does not run then
   S.threshold = c.ui.threshold; S.setSeconds = c.ui.set_seconds; S.repTarget = c.ui.rep_target;
   S.maxInflight = c.stream.max_in_flight;
   $("in-seconds").value = S.setSeconds; $("in-reps").value = S.repTarget;
@@ -47,6 +47,7 @@ async function init() {
     (c.reps_r3b ? `Reps: R3b counter (model features + joint-angle fallback), frozen on trimmed clips; live use is not validated.` +
         (c.reps_gate ? ` 5 s rule on (demo only): a rep under 20° counts only within 5 s of a bigger one, and the set ends after 5 s without one.` : "")
       : `Reps are a joint-angle heuristic, not the model.`);
+  if (c.reps_cycles) $("model-info").innerHTML += `<br>Shown count: full-cycle counter (the exercise's own joint, there and back).`;
   buildChoices();
   bindUI();
   connect();
@@ -165,7 +166,7 @@ function useUpload() {
 
 // ------------------------------------------------------------- socket
 function connect() {
-  const ws = new WebSocket(`ws://${location.host}/ws/demo${S.cfg.reps_r3b ? "?reps=r3b" : ""}`);
+  const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/demo${S.cfg.reps_r3b ? "?reps=r3b" : ""}`);
   ws.binaryType = "arraybuffer";
   ws.onmessage = (ev) => onMessage(JSON.parse(ev.data));
   ws.onopen = () => {
@@ -231,7 +232,7 @@ function onMessage(m) {
   } else if (m.type === "curl") {
     if (current) onCurl(m);
   } else if (m.type === "reps_new") {
-    if (current && !S.curl) showReps(m.count);          // curl: the big number is the valid full reps (onCurl)
+    if (current && !S.curl) showReps(m.count);          // form on: the big number is the valid full reps (onCurl)
   } else if (m.type === "frame") {
     if (S.pending.has(m.t)) { S.latency = now() - S.pending.get(m.t); S.pending.delete(m.t); }
     if (!current) return;
@@ -321,7 +322,7 @@ function showSummary(m) {
   const n = m.reps_new;                                  // R3b: final count, incl. the short-clip check at the end
   $("sum-reps").textContent = n ? n.count : m.reps;
   $("sum-old").textContent = m.reps;
-  $("sum-r3b-row").classList.toggle("hidden", !(n && "count_r3b" in n));
+  $("sum-r3b-row").classList.toggle("hidden", S.cfg.reps_cycles || !(n && "count_r3b" in n));   // else in the log only
   if (n && "count_r3b" in n) $("sum-r3b").textContent = n.count_r3b;
   const cr = m.curl && m.curl.html;
   $("curl-report").classList.toggle("hidden", !cr);
@@ -358,6 +359,7 @@ function onFrameState(m) {
   if (S.cfg.reps_r3b) $("reps-old").textContent = m.reps; else if (!S.curl) showReps(m.reps);
   if (S.phase !== "live" && S.phase !== "countdown") return;
   if (m.form) renderForm(m.form);
+  if (m.cue) showCue(m.cue);
   // whole body visible?
   if (!m.full_body) {
     if (S.noBodySince === null) S.noBodySince = now();
@@ -396,7 +398,8 @@ function onPred(p) {
   if (S.phase !== "live") return;
   S.nsCount = p.not_sure ? S.nsCount + 1 : 0;
   S.mmCount = p.mismatch ? S.mmCount + 1 : 0;
-  if (S.nsCount >= 2) banner("Not sure which exercise", "amber", 3000, 1, "ns");
+  if (p.why) banner("Not one of the 10 exercises", "amber", 3000, 1, "why");
+  else if (S.nsCount >= 2) banner("Not sure which exercise", "amber", 3000, 1, "ns");
   else if (S.mmCount >= 2) banner(`Looks like ${pretty(p.label)}`, "amber", 3000, 1, "mm");
   renderForm(p.form);
 }
@@ -445,38 +448,24 @@ function renderTop3(rows) {
     `<span class="val">${(100 * r.p).toFixed(0)}%</span></div>`).join("");
 }
 
-const FORM_CUES = {
-  BC1: "Keep elbows by your sides",
-  BC2: "Don't swing your body",
-  BC3: "Curl all the way up",
-  BC4: "Lower the bar further",
-  PU1: "Keep your body straight",
-  PU2: "Lower your chest more",
-  SQ1: "Go a bit lower",
-  SQ2: "Push your knees out",
-  SQ3: "Keep your chest up",
-  SQ4: "Sit back, knees too far past your toes",
-  SQ5: "Set your feet about shoulder width",
-  PU3: "Tuck your elbows in, do not flare them",
-};
-
+// result of the last finished rep; cue texts come from the server (rules.yaml)
 function renderForm(form) {
   if (!form || !Array.isArray(form.rules)) return;
-  const el = $("form-feedback");
+  const el = $("form-feedback"), cues = S.cfg.form_cues || {};
   el.classList.remove("muted", "pass", "fail");
   const failed = form.rules.filter(([, status]) => status === "fail");
-  const na = form.rules.filter(([, status]) => status === "not_assessable").map(([id]) => id);
-  const cues = failed.map(([id]) => FORM_CUES[id] || id);
-  if (failed.length) {                                    // every failed check, not just the first
-    el.innerHTML = "<small>Live estimate (not final)</small>" + cues.map(c => `<div>${c}</div>`).join("");
+  const judged = form.rules.filter(([, status]) => status !== "not_assessable");
+  if (failed.length) {
+    el.innerHTML = `<small>Rep ${form.rep_idx}</small>` + failed.map(([id]) => `<div>${cues[id] || id}</div>`).join("");
     el.classList.add("fail");
-    banner(cues.join(" / "), "amber", 3500, 3, `form-${failed.map(f => f[0]).join("")}`);
-    return;
+  } else if (!judged.length) {
+    el.textContent = "Form not checked: body not clear enough, or turn to the recommended side"; el.classList.add("muted");
+  } else {
+    el.textContent = `Rep ${form.rep_idx}: no issue seen`; el.classList.add("pass");
   }
-  if (na.length === form.rules.length) { el.textContent = "Not assessable (body not clear enough)"; el.classList.add("muted"); return; }
-  el.textContent = na.length ? `Live: no issue seen (not assessable: ${na.join(", ")})` : "Live: no issue seen";
-  el.classList.add("pass");
 }
+// the one cue of a rep: the server picks it (priority, not the same one within 5 s)
+function showCue(c) { banner(c.text + (c.trial ? " (trial)" : ""), "amber", 3500, 3, `cue-${c.id}-${c.rep_idx}`, true); }
 
 // ------------------------------------------------------------- curl set (final per-rep results)
 const CURL_LABEL = {valid_full: "Valid", form_failed: "Form fault", partial: "Partial", unverified: "Unverified"};
@@ -489,11 +478,12 @@ function onCurl(m) {
   $("curl-counts").innerHTML = `<b>${c.valid_full}</b> valid full &middot; <b>${c.partial}</b> partial &middot; ` +
     `<b>${c.form_failed}</b> form-failed &middot; <b>${c.unverified}</b> unverified`;
   const last = m.reps.slice(-4).reverse().map(r => {
-    const why = (r.failed || []).map(k => m.info.cues[k] || FORM_CUES[k] || k).join(", ");
+    const why = (r.failed || []).map(k => m.info.cues[k] || k).join(", ");
     return `<li class="${r.type}">#${r.idx} ${CURL_LABEL[r.type]} &middot; ${r.duration}s` +
       `${r.rom != null ? ` &middot; ROM ${r.rom}&deg;` : ""}${why ? ` &middot; ${why}` : ""}</li>`;
   }).join("");
-  $("curl-reps").innerHTML = last;
+  const no = (m.refused || []).slice(-1)[0];
+  $("curl-reps").innerHTML = last + (no ? `<li class="unverified">Last movement not counted: ${no.why.replace(/ \(.*/, "")}</li>` : "");
   if (m.series) drawCurlChart($("curl-elbow"), m.series.t, m.series.main, m.info.main_lines.map(l => l.v));
   if (m.series) drawCurlChart($("curl-lean"), m.series.t, m.series.second, m.info.second_lines.map(l => l.v));
   $("curl-elbow").title = m.info.main; $("curl-lean").title = m.info.second;

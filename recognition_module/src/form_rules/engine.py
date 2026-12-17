@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Mapping
@@ -15,9 +16,24 @@ RULES_PATH = Path(__file__).with_name("rules.yaml")
 MIN_VISIBILITY = 0.5
 
 
-@lru_cache(maxsize=1)
+def strict() -> bool:
+    """COACH_FORM_STRICT=1: checks tested on too few people are only logged."""
+    return os.environ.get("COACH_FORM_STRICT", "").strip().lower() in ("1", "true", "yes", "on")
+
+
+@lru_cache(maxsize=2)
+def _read_rules(only_passed: bool) -> dict:
+    doc = yaml.safe_load(RULES_PATH.read_text(encoding="utf-8"))
+    if only_passed:
+        for checks in doc["exercise"].values():
+            for c in checks.values():
+                if c.get("status") == "trial":
+                    c["status"] = "logged"
+    return doc
+
+
 def _load_rules() -> dict:
-    return yaml.safe_load(RULES_PATH.read_text(encoding="utf-8"))
+    return _read_rules(strict())
 
 
 class FormRuleEngine:

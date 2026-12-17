@@ -17,6 +17,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from src.form_rules.engine import FormRuleEngine
+from src.form_rules.grade import limit_of, shown
 from src.research.skeleton_layout import MP
 
 
@@ -34,6 +35,8 @@ JOINT_NAMES = (
     "right_knee",
     "left_ankle",
     "right_ankle",
+    "left_foot_index",
+    "right_foot_index",
 )
 
 
@@ -67,6 +70,7 @@ def load_frames(folder: Path) -> list[dict]:
             "img": img,
             "vis": vis,
             "t": 0.0,
+            "aspect": data["width"] / data["height"] if data.get("height") else None,
         })
     return frames
 
@@ -80,12 +84,6 @@ def parse_args():
     return parser.parse_args()
 
 
-def threshold_label(check: str, cfg: dict) -> str | float:
-    if check == "BC3":
-        return f"{cfg['threshold_top']}/{cfg['threshold_bottom']}"
-    return cfg["threshold"]
-
-
 def main():
     args = parse_args()
     root = args.data_root
@@ -94,22 +92,10 @@ def main():
     engine = FormRuleEngine()
     skeletons = root / "skeletons"
 
-    exercise_names = {
-        "barbell_biceps_curl": "barbell_biceps_curl",
-        "push_up": "push_up",
-        "squat": "squat",
-    }
-    joint_names = {"BC1": "elbow", "BC2": "trunk", "BC3": "elbow",
-                   "PU1": "body", "PU2": "elbow",
-                   "SQ1": "knee", "SQ2": "knee", "SQ3": "trunk"}
-    phase_names = {"BC1": "whole_rep", "BC2": "whole_rep", "BC3": "top/bottom",
-                   "PU1": "whole_rep", "PU2": "bottom",
-                   "SQ1": "bottom", "SQ2": "bottom", "SQ3": "bottom"}
-
     rows = []
     selected = clips[
         (clips["people_split"] == args.split)
-        & (clips["exercise"].isin(exercise_names))
+        & (clips["exercise"].isin(engine.rules))
     ]
     for clip in selected.itertuples(index=False):
         frames = load_frames(skeletons / clip.clip_id)
@@ -121,23 +107,23 @@ def main():
             start_t = float(rep.start_frame) / fps
             end_t = float(rep.end_frame) / fps
             results = engine.evaluate_rep(
-                exercise_names[clip.exercise],
+                clip.exercise,
                 frames,
                 start_t=start_t,
                 end_t=end_t,
                 recognition_status="ok",
                 recognition_confidence=1.0,
             )
-            exercise_cfg = engine.rules[exercise_names[clip.exercise]]
+            exercise_cfg = engine.rules[clip.exercise]
             for check, result, value in results:
-                threshold = threshold_label(check, exercise_cfg[check])
+                threshold = shown(limit_of(exercise_cfg[check], ""))
                 rows.append({
                     "clip_id": clip.clip_id,
                     "rep_number": int(rep.rep_number),
                     "check_id": check,
                     "result": result,
-                    "joint": joint_names[check],
-                    "rep_phase": phase_names[check],
+                    "joint": exercise_cfg[check]["joints"][0],
+                    "rep_phase": exercise_cfg[check]["measure"],
                     "value": "" if value is None else float(value),
                     "threshold": threshold,
                 })

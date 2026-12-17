@@ -103,7 +103,7 @@ def describe(exercise: str, cfg: dict) -> dict:
     lines, text = [], []
     for k, c in cfg.items():
         lim = f"{c['low']:g} to {c['high']:g}" if "low" in c else f"{'at most' if c['fails'] == 'above' else 'at least'} {c['limit']:.3g}"
-        text.append(f"{k} {c['cue']}: {c['measure'].replace('_', ' ')} {lim}" + (" (logged only)" if c.get("status") == "logged" else ""))
+        text.append(f"{k} {c['cue']}: {c['measure'].replace('_', ' ')} {lim}" + {"logged": " (logged only)", "trial": " (trial)"}.get(c.get("status"), ""))
         if c["role"] == "range" and c["measure"].startswith(name) and c.get("status") != "logged":
             lines.append({"v": c["limit"], "label": c["cue"].lower()})
     body = exercise == PUSHUP
@@ -201,7 +201,9 @@ class CurlSet:
         out = {"exercise": self.exercise, "counts": self.counts(), "reps": self.records, "side": self.side(),
                "durations": {"avg": round(float(np.mean(d)), 2) if d else None,
                              "fastest": min(d) if d else None, "slowest": max(d) if d else None},
-               "info": {**describe(self.exercise, rules), "cues": cues, "provisional": True}}
+               "info": {**describe(self.exercise, rules), "cues": cues, "provisional": True,
+                        "trial": [k for k, v in rules.items() if v.get("status") == "trial"],
+                        "logged": [k for k, v in rules.items() if v.get("status") == "logged"]}}
         if with_series:
             out["series"] = self.series()
         return out

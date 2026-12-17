@@ -1,6 +1,13 @@
 # Rep counting module
 
-The current rep counter is **R3b**, frozen on 2026-12-14. It needs the recognition model's features, so its code lives in
+**Since 2026-12-17 the demo shows the full-cycle counter** (`src/live/cycle_counter.py`): error 0.74 reps per set on new people,
+against 0.99 for R3b, and no reps while standing still. Results and limits:
+[Stage 18](../recognition_module/results/stage_18_live_fixes/README.md). R3b still runs, opens the set and is kept for comparison.
+Its files are unchanged.
+
+## R3b
+
+R3b was frozen on 2026-12-14. It needs the recognition model's features, so its code lives in
 [`../recognition_module/`](../recognition_module/):
 
 | File (in `recognition_module/`) | What |

@@ -1,4 +1,4 @@
-"""Self-contained HTML report of one curl set (summary cards, elbow-angle and trunk-sway charts against their
+"""Self-contained HTML report of one set (summary cards, main-joint and trunk charts against their
 thresholds, per-rep table). Derived numbers only: no video, no landmarks. Thresholds are provisional, not coach-certified.
 Saved next to the run logs; the page shows it in a frame and offers it as a download."""
 from __future__ import annotations
@@ -52,8 +52,12 @@ def render(c: dict, meta: dict | None = None) -> str:
     s = c.get("series") or {"t": [], "main": [], "second": []}
     rows = []
     for r in c["reps"]:
-        failed = ", ".join(cue.get(k, k) for k in r.get("failed", [])) or ("-" if r["type"] != "unverified" else "not enough data")
+        trial = set(info.get("trial", []))
+        failed = ", ".join(cue.get(k, k) + (" (trial)" if k in trial else "") for k in r.get("failed", [])) or ("-" if r["type"] != "unverified" else "not enough data")
         na = [k for k, v in r["checks"].items() if v["status"] == "not_assessable"]
+        noted = [cue.get(k, k) for k, v in r["checks"].items() if v.get("logged") and v["status"] == "fail"]
+        if noted:
+            failed += f" [noted, not validated: {', '.join(noted)}]"
         rows.append(f'<tr class="{r["type"]}"><td>{r["idx"]}</td><td>{LABEL[r["type"]]}</td><td>{r["duration"]:g}</td>'
                     f'<td>{fmt(r["top"])} / {fmt(r["bottom"])}</td><td>{fmt(r["rom"])}</td><td>{html.escape(failed)}</td>'
                     f'<td>{r["view"].replace("_", "-")}</td><td>{", ".join(na) or "-"}</td></tr>')

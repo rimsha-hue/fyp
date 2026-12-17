@@ -134,7 +134,12 @@ plus the 2 s warm-up and give no live prediction.
   countdown -> live set (both counters start only here) -> end screen (exercise, reps, time, % of windows with the
   target label / majority label, % "not sure") -> back to start.
 
-## Rep counting (heuristic, not the model)
+## Rep counting
+
+**The shown count** comes from the full-cycle counter (`src/live/cycle_counter.py`), see
+[Stage 18](../results/stage_18_live_fixes/README.md). `COACH_REPS_CYCLES=0` goes back to the counters below.
+
+### Old heuristic
 
 `config/reps.yaml` holds, per class, the angle signal (joint triplet or "angle between upper
 arms"), `rest` / `active` hysteresis thresholds, minimum swing and minimum time between reps.
@@ -223,11 +228,11 @@ Each finished set on the main page leaves a **run log** in `workdir/run_logs/` (
 confidences, rep counts and the time from first movement to set open: no images, no landmarks. **Download log** on the
 summary screen saves the same file. Format: `backend/run_log.py`. Delete the folder at any time.
 
-## Not implemented yet (hooks)
+## Form feedback (`COACH_FORM=1`)
 
-Form score %, red "fix your form" body parts and form cues. `backend/form_hooks.py` defines the
-`FormScorer.score(...)` hook (called on every prediction; the message field `form` is `null` for
-now) and `renderForm()` in `static/app.js` is the matching no-op on the frontend.
+Every finished rep is graded by `src/form_rules/grade.py`. Frame messages carry `form` (checks of the last rep), `cue` (at most one:
+`id`, `text`, `joints`, `trial`, `rep_idx`) and `curl` (the whole set: counts, reps, `refused` movements with the reason, series). The
+name `curl` is historical; it is sent for all 10 exercises. There is no form score in percent, on purpose.
 
 ## Files
 
@@ -239,9 +244,9 @@ demo_app/
   backend/app.py                FastAPI app, routes, WebSocket
   backend/pose.py               MediaPipe wrapper + settings check
   backend/recognizer.py         model loading, whole-clip and streaming paths, voting
-  backend/reps.py               rep counter
+  backend/reps.py               old rep counter
   backend/session.py            per-connection set state, summary
-  backend/form_hooks.py         form-scoring hook (empty)
+  backend/form_hooks.py         switches and per-rep form scorer
   backend/pick_reference_clips.py
   static/                       index.html, styles.css, app.js, draw.js
   tests/                        test_parity.py, test_reps.py, reports/parity_report.json

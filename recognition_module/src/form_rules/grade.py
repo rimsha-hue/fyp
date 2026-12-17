@@ -157,7 +157,7 @@ def shown(limit) -> float | str:
 def grade(exercise: str, a: np.ndarray, side: str, cols: dict, rules: dict) -> dict:
     """rules = the exercise's block of rules.yaml. -> view, range of motion, every check, rep type."""
     checks = {k: {"status": "not_assessable", "value": None, "threshold": shown(limit_of(c, "")),
-                  "logged": c.get("status") == "logged"} for k, c in rules.items()}
+                  "logged": c.get("status") == "logged", "trial": c.get("status") == "trial"} for k, c in rules.items()}
     out = {"view": "not_assessable", "side": side, "top": None, "bottom": None, "rom": None, "checks": checks, "failed": [],
            "type": "unverified"}
     if not len(a):
@@ -202,5 +202,5 @@ def cue_of(result: dict, rules: dict) -> dict | None:
     """The one cue to give for a rep: the first failed check in the order of rules.yaml (its priority)."""
     for k, c in rules.items():
         if k in result["failed"]:
-            return {"id": k, "text": c["cue"], "joints": c.get("joints", []), "kind": "fix"}
+            return {"id": k, "text": c["cue"], "joints": c.get("joints", []), "kind": "fix", "trial": c.get("status") == "trial"}
     return None

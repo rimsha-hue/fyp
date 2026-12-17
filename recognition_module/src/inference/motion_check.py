@@ -12,6 +12,13 @@ not visible are no evidence. Limits: tuned on people of folds 0-2, results/stage
 """
 from __future__ import annotations
 
+import numpy as np
+
+from src.live.rep_shape import shape
+
+WINDOW_S = 3.0            # the recognizer's own buffer
+MIN_ROWS = 8
+
 PULL_UP, SQUAT, DEADLIFT, PUSH_UP = "pull_up", "squat", "deadlift", "push_up"
 
 OVERHEAD = "hands move, body does not: overhead press or pulldown, not a pull-up"
@@ -40,3 +47,38 @@ def check(label: str, f: dict) -> tuple:
     if label == PUSH_UP and f["lean_max"] < L["push_up_lean"]:
         return None, "the body is upright: not a push-up"
     return label, ""
+
+
+def apply(res: dict | None, classes: list, rows: list) -> dict | None:
+    """One StreamRecognizer.compute() result after the check. rows = measure() rows of the last WINDOW_S seconds.
+    Swap: the two probabilities change places. Contradicted: res["contradicted"] = the reason."""
+    if not res or res.get("status") != "ok" or len(rows) < MIN_ROWS:
+        return res
+    p = res["p"]
+    k = int(p.argmax())
+    label, why = check(classes[k], shape(np.array(rows, float)))
+    if label is None:
+        return {**res, "contradicted": why}
+    if label != classes[k]:
+        p, j = p.copy(), classes.index(label)
+        p[[k, j]] = p[[j, k]]
+        return {**res, "p": p, "swapped": why}
+    return res
+
+
+class Recent:
+    """measure() rows of the last WINDOW_S seconds, also when frames arrive slightly out of order."""
+
+    def __init__(self):
+        self.rows: list = []
+
+    def add(self, row: tuple) -> None:
+        self.rows.append(row)
+        if len(self.rows) > 1 and row[0] < self.rows[-2][0]:
+            self.rows.sort(key=lambda r: r[0])
+        cut = self.rows[-1][0] - 2 * WINDOW_S
+        while self.rows[0][0] < cut:
+            self.rows.pop(0)
+
+    def until(self, t: float) -> list:
+        return [r for r in self.rows if t - WINDOW_S < r[0] <= t + 1e-3]

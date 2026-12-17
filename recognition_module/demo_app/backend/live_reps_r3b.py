@@ -133,6 +133,8 @@ class LiveRepsR3b:
         win = (t - (rec.win - 1) / rec.target_fps, t)
         if res is None or st is None:
             ev = RecognitionEvent(t=t, window=win, status="warming", model_version=rec.model_version)
+        elif res.get("contradicted"):           # motion_check: the movement rules the label out, so it must not name the set
+            ev = RecognitionEvent(t=t, window=win, status="uncertain", model_version=rec.model_version)
         elif res["status"] == "ok":
             ev = RecognitionEvent(t=t, window=win, status="ok" if st["conf"] >= self.threshold else "uncertain",
                                   raw_label=st["raw"], probs=res["p"], voted_label=st["label"], voted_conf=st["conf"],

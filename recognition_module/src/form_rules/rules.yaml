@@ -5,27 +5,30 @@ version: 2
 #   views     camera views in which the check is judged (shoulder line: front < 25, diagonal 25-60, side > 60 degrees)
 #   from      S = SRS Table 1, G = starting value, D = 95 % of the tune people's reps stay inside, C = moved once to that value
 #             because S or G flagged more than 10 % of their reps
-#   status    logged = in the report only, no cue, never makes a rep invalid
+#   status    none   = passed on new people: flags at most 10 % of ordinary reps, at least 8 people
+#             trial  = flags at most 10 % of ordinary reps, but tested on fewer than 8 new people. Active and marked as trial;
+#                      COACH_FORM_STRICT=1 turns these into logged
+#             logged = in the report only, no cue, never makes a rep invalid
 # NO THRESHOLD IS APPROVED BY A COACH. They say how unusual a rep is among ordinary web clips, not that it is wrong.
 exercise:
   squat:
-    SQ1: {measure: knee_smallest, fails: above, limit: 100, from: S, role: range, views: [side, diagonal, front], cue: Go a bit lower, joints: [knee, hip]}
-    SQ2: {measure: knee_ankle_ratio, fails: below, limit: 0.8, from: G, role: form, views: [front], cue: Push your knees out, joints: [knee]}
-    SQ3: {measure: lean_at_bottom, fails: above, limit: 54.5, from: D, role: form, views: [side], cue: Keep your chest up, joints: [shoulder, hip]}
-    SQ4: {measure: knee_past_toe, fails: above, limit: 0.5, from: C, role: form, views: [side, diagonal], cue: "Sit back, knees too far past your toes", joints: [knee]}
-    SQ5: {measure: stance, low: 0.9, high: 2.8, from: G, role: form, views: [front, diagonal], cue: Set your feet about shoulder width, joints: [ankle]}
+    SQ1: {measure: knee_smallest, fails: above, limit: 100, from: S, role: range, views: [side, diagonal, front], cue: Go a bit lower, joints: [knee, hip], status: trial}
+    SQ2: {measure: knee_ankle_ratio, fails: below, limit: 0.8, from: G, role: form, views: [front], cue: Push your knees out, joints: [knee], status: trial}
+    SQ3: {measure: lean_at_bottom, fails: above, limit: 54.5, from: D, role: form, views: [side], cue: Keep your chest up, joints: [shoulder, hip], status: trial}
+    SQ4: {measure: knee_past_toe, fails: above, limit: 0.5, from: C, role: form, views: [side, diagonal], cue: "Sit back, knees too far past your toes", joints: [knee], status: logged}     # flagged 25 % of the reps of new people
+    SQ5: {measure: stance, low: 0.9, high: 2.8, from: G, role: form, views: [front, diagonal], cue: Set your feet about shoulder width, joints: [ankle], status: trial}
   deadlift:
     DL1: {measure: hip_largest, fails: below, limit: 119, from: C, role: range, views: [side, diagonal], cue: Stand tall at the top, joints: [hip]}
-    DL2: {measure: hips_before_shoulders, fails: above, limit: 0.64, from: D, role: form, views: [side], cue: Lift chest and hips together, joints: [hip, shoulder]}
-    DL3: {measure: bar_distance, fails: above, limit: 1.25, from: D, role: form, views: [side], cue: Keep the bar close, joints: [wrist]}
+    DL2: {measure: hips_before_shoulders, fails: above, limit: 0.64, from: D, role: form, views: [side], cue: Lift chest and hips together, joints: [hip, shoulder], status: trial}
+    DL3: {measure: bar_distance, fails: above, limit: 1.25, from: D, role: form, views: [side], cue: Keep the bar close, joints: [wrist], status: trial}
   push_up:
-    PU1: {measure: body_line_p10, fails: below, limit: 138, from: C, role: form, views: [side], cue: Keep your body straight, joints: [hip]}
-    PU2: {measure: elbow_smallest, fails: above, limit: 110, from: S, role: range, views: [side, diagonal], cue: Lower your chest more, joints: [elbow]}
-    PU3: {measure: upper_arm_at_bottom, fails: above, limit: 77.5, from: C, role: form, views: [side, diagonal, front], cue: "Tuck your elbows in, do not flare them", joints: [elbow]}
+    PU1: {measure: body_line_p10, fails: below, limit: 138, from: C, role: form, views: [side], cue: Keep your body straight, joints: [hip], status: trial}
+    PU2: {measure: elbow_smallest, fails: above, limit: 110, from: S, role: range, views: [side, diagonal], cue: Lower your chest more, joints: [elbow], status: trial}
+    PU3: {measure: upper_arm_at_bottom, fails: above, limit: 77.5, from: C, role: form, views: [side, diagonal, front], cue: "Tuck your elbows in, do not flare them", joints: [elbow], status: logged}     # flagged 26 % of the reps of new people
   lateral_raise:
-    LR1: {measure: arm_height, fails: above, limit: 120.5, from: C, role: form, views: [diagonal, front], cue: Stop at shoulder height, joints: [elbow, shoulder]}
-    LR2: {measure: sway, fails: above, limit: 20, from: D, role: form, views: [side, diagonal], cue: Keep your body still, joints: [shoulder, hip]}
-    LR3: {measure: arm_difference, fails: above, limit: 37, from: C, role: form, views: [front], cue: Raise both arms evenly, joints: [elbow]}
+    LR1: {measure: arm_height, fails: above, limit: 120.5, from: C, role: form, views: [diagonal, front], cue: Stop at shoulder height, joints: [elbow, shoulder], status: trial}
+    LR2: {measure: sway, fails: above, limit: 20, from: D, role: form, views: [side, diagonal], cue: Keep your body still, joints: [shoulder, hip], status: trial}
+    LR3: {measure: arm_difference, fails: above, limit: 37, from: C, role: form, views: [front], cue: Raise both arms evenly, joints: [elbow], status: trial}
   barbell_biceps_curl:
     BC1: {measure: upper_arm_p90, fails: above, limit: 69.5, from: C, role: form, views: [side, diagonal, front], cue: Keep elbows by your sides, joints: [elbow]}
     BC2: {measure: curl_sway, fails: above, limit: 38.5, limit_front: 58.5, from: C, role: form, views: [side, diagonal, front], cue: "Don't swing your body", joints: [shoulder, hip]}
@@ -35,16 +38,16 @@ exercise:
     CF1: {measure: hand_gap_smallest, fails: above, limit: 1.45, from: D, role: range, views: [diagonal, front], cue: Bring your hands together, joints: [wrist]}
     CF2: {measure: arm_difference, fails: above, limit: 35, from: C, role: form, views: [front], cue: Move both arms evenly, joints: [elbow]}
   leg_raises:
-    LG1: {measure: knee_p10, fails: below, limit: 114, from: C, role: form, views: [side, diagonal], cue: Keep your legs straight, joints: [knee]}
-    LG2: {measure: leg_smallest, fails: above, limit: 111, from: D, role: range, views: [side, diagonal], cue: Raise your legs higher, joints: [hip]}
+    LG1: {measure: knee_p10, fails: below, limit: 114, from: C, role: form, views: [side, diagonal], cue: Keep your legs straight, joints: [knee], status: logged}     # flagged 30 % of the reps of new people
+    LG2: {measure: leg_smallest, fails: above, limit: 111, from: D, role: range, views: [side, diagonal], cue: Raise your legs higher, joints: [hip], status: logged}     # flagged 38 % of the reps of new people
   tricep_dips:
-    TD1: {measure: elbow_smallest, fails: above, limit: 113.5, from: C, role: range, views: [side, diagonal], cue: Lower a little more, joints: [elbow]}
-    TD2: {measure: elbow_largest, fails: below, limit: 123, from: D, role: range, views: [side, diagonal], cue: Straighten your arms, joints: [elbow]}
+    TD1: {measure: elbow_smallest, fails: above, limit: 113.5, from: C, role: range, views: [side, diagonal], cue: Lower a little more, joints: [elbow], status: trial}
+    TD2: {measure: elbow_largest, fails: below, limit: 123, from: D, role: range, views: [side, diagonal], cue: Straighten your arms, joints: [elbow], status: trial}
   pull_up:
-    PL1: {measure: chin_below_hands, fails: above, limit: 0, from: S, role: range, views: [side, diagonal, front], cue: Pull higher, joints: [elbow]}
-    PL2: {measure: elbow_largest, fails: below, limit: 137, from: D, role: range, views: [side, diagonal, front], cue: Fully straighten your arms, joints: [elbow]}
-    PL3: {measure: hip_range, fails: above, limit: 19, from: D, role: form, views: [side], cue: Avoid swinging, joints: [hip]}
+    PL1: {measure: chin_below_hands, fails: above, limit: 0, from: S, role: range, views: [side, diagonal, front], cue: Pull higher, joints: [elbow], status: trial}
+    PL2: {measure: elbow_largest, fails: below, limit: 137, from: D, role: range, views: [side, diagonal, front], cue: Fully straighten your arms, joints: [elbow], status: trial}
+    PL3: {measure: hip_range, fails: above, limit: 19, from: D, role: form, views: [side], cue: Avoid swinging, joints: [hip], status: logged}     # no reps to test on
   tricep_pushdown:
-    TP1: {measure: upper_arm_p90, fails: above, limit: 53, from: D, role: form, views: [side, diagonal], cue: Pin your elbows, joints: [elbow]}
+    TP1: {measure: upper_arm_p90, fails: above, limit: 53, from: D, role: form, views: [side, diagonal], cue: Pin your elbows, joints: [elbow], status: logged}     # flagged 28 % of the reps of new people
     TP2: {measure: elbow_largest, fails: below, limit: 135, from: C, role: range, views: [side, diagonal], cue: Fully straighten your arms, joints: [elbow]}
-    TP3: {measure: lean_p90, fails: above, limit: 36.5, from: D, role: form, views: [side], cue: Stand upright, joints: [shoulder, hip]}
+    TP3: {measure: lean_p90, fails: above, limit: 36.5, from: D, role: form, views: [side], cue: Stand upright, joints: [shoulder, hip], status: logged}     # flagged 21 % of the reps of new people

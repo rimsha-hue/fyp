@@ -34,6 +34,8 @@ import numpy as np
 from demo_app.backend import DEMO, REPO
 from demo_app.backend.recognizer import Recognizer, StreamRecognizer, softmax
 from demo_app.backend.settings import demo_config
+from src.form_rules.measures import measure
+from src.inference import motion_check
 from src.live.contracts import RecognitionEvent, SetEvent, jsonable
 from src.research.dataset_v2 import WindowDataset
 
@@ -211,6 +213,7 @@ class LiveRecognition:
     def __init__(self, rec: Recognizer):
         self.rec = rec
         self.sr = StreamRecognizer(rec)
+        self.recent = motion_check.Recent()
         self.tracker = SetTracker(rec.classes)
         self.threshold = float(demo_config()["ui"]["threshold"])
         self.win_s = (rec.win - 1) / rec.target_fps
@@ -220,7 +223,9 @@ class LiveRecognition:
         self.events: list = []
         self.set_events: list = []
 
-    def add_frame(self, t: float, present: bool, world=None, vis=None) -> None:
+    def add_frame(self, t: float, present: bool, world=None, vis=None, img=None, aspect=None) -> None:
+        """img (33 x 2, 0..1) and aspect (width / height) are optional: with them the motion check can tell a pull-up from an
+        overhead press (src/inference/motion_check.py)."""
         t = float(t)
         if present:
             world = np.asarray(world, np.float32)
@@ -228,6 +233,7 @@ class LiveRecognition:
             if world.shape != (33, 3) or vis.shape != (33,):
                 raise ValueError(f"frame t={t}: world must be 33 x 3 and vis 33 values")
         self.sr.add(t, bool(present), world if present else None, vis if present else None)
+        self.recent.add(measure(t, bool(present), world, vis, img, aspect))
         self.n_frames += 1
         self.n_body += bool(present)
         self.last_t = t if self.last_t is None else max(self.last_t, t)
@@ -236,11 +242,11 @@ class LiveRecognition:
         """On the caller's (event-loop) thread: None unless a prediction is due at t."""
         if not self.sr.due(t):
             return None
-        return {"t": float(t), "snap": self.sr.snapshot(t)}
+        return {"t": float(t), "snap": self.sr.snapshot(t), "rows": self.recent.until(float(t))}
 
     def compute(self, job: dict):
         """Heavy part (grid, preprocessing, model); reads only the job's snapshot."""
-        return None if job["snap"] is None else self.sr.compute(job["snap"])
+        return None if job["snap"] is None else motion_check.apply(self.sr.compute(job["snap"]), self.rec.classes, job["rows"])
 
     def finish(self, job: dict, res) -> list:
         """Vote + set tracker on the caller's thread -> [RecognitionEvent dict, SetEvent dicts...]."""
@@ -306,11 +312,12 @@ def clip_option_d(rec: Recognizer, world: np.ndarray, present: np.ndarray, fps: 
 
 # ------------------------------------------------------------------------------------------ whole run
 def _run(ts, present, world, vis, rec: Recognizer, fps: float, kind: str,
-         events: bool = True, option_d: bool = True) -> dict:
+         events: bool = True, option_d: bool = True, img=None, aspect=None) -> dict:
     live = LiveRecognition(rec)
     for i, t in enumerate(ts):
         p = bool(present[i])
-        live.add_frame(float(t), p, world[i] if p else None, vis[i] if p else None)
+        live.add_frame(float(t), p, world[i] if p else None, vis[i] if p else None,
+                       img[i] if p and img is not None else None, aspect)
         live.step(float(t))
     live.end()
     any_body = bool(np.any(present))
@@ -417,9 +424,18 @@ def recognize_video(path, rec: Recognizer, pose=None, events: bool = True,
                     clip_option_d: bool = True) -> dict:
     """Video file -> spec section 6 dict. MediaPipe with the demo (= training) settings;
     frame time t = frame index / the file's frame rate."""
-    fps, present, world, _, vis = video_poses(path, pose)
+    fps, present, world, img, vis = video_poses(path, pose)
     ts = np.arange(len(present)) / fps
-    return _run(ts, present, world, vis, rec, fps, "video", events, clip_option_d)
+    return _run(ts, present, world, vis, rec, fps, "video", events, clip_option_d, img, video_aspect(path))
+
+
+def video_aspect(path) -> float | None:
+    """Width / height of the first decoded frame (after OpenCV applied the rotation)."""
+    import cv2
+    cap = cv2.VideoCapture(str(path))
+    ok, bgr = cap.read()
+    cap.release()
+    return bgr.shape[1] / bgr.shape[0] if ok else None
 
 
 def frames_from_skeleton_folder(folder, rec: Recognizer, fps: float) -> list:

@@ -58,7 +58,7 @@
       <div class="bar-caption"><span id="curl-title">Reps</span> <span class="tag">thresholds provisional</span></div>
       <div id="curl-counts" class="curl-counts"></div>
       <ul id="curl-reps" class="curl-reps"></ul>
-      <canvas id="curl-elbow" width="260" height="46" title="elbow angle, dashed = full-range limits"></canvas>
+      <canvas id="curl-elbow" width="260" height="46" title="main joint angle, dashed = full-range limits"></canvas>
       <canvas id="curl-lean" width="260" height="46" title="trunk lean (sway)"></canvas>
     </div>
     <div class="bar-block stats" id="stats-block">
@@ -122,15 +122,15 @@
         <div><span>Exercise</span><b id="sum-ex">-</b></div>
         <div><span>Reps <em id="sum-reps-note">(heuristic)</em></span><b id="sum-reps">-</b></div>
         <div id="sum-old-row" class="hidden"><span>Old counter <em>(heuristic, for comparison)</em></span><b id="sum-old">-</b></div>
-        <div id="sum-r3b-row" class="hidden"><span>R3b without the 5 s rule <em>(for comparison)</em></span><b id="sum-r3b">-</b></div>
+        <div id="sum-r3b-row" class="hidden"><span>R3b counter <em>(for comparison)</em></span><b id="sum-r3b">-</b></div>
         <div><span>Time</span><b id="sum-time">-</b></div>
         <div><span id="sum-pct-label">Windows with the right label</span><b id="sum-pct">-</b></div>
         <div><span>"Not sure" predictions</span><b id="sum-ns">-</b></div>
         <div><span>"Not moving" <em>(rule, not the model)</em></span><b id="sum-nm">-</b></div>
       </div>
       <div id="curl-report" class="hidden">
-        <iframe id="curl-frame" title="Curl set report" style="width:100%;height:420px;border:1px solid #333;border-radius:8px;background:#fff"></iframe>
-        <a id="curl-dl" class="log-btn" download>Download curl report (HTML)</a>
+        <iframe id="curl-frame" title="Set report" style="width:100%;height:420px;border:1px solid #333;border-radius:8px;background:#fff"></iframe>
+        <a id="curl-dl" class="log-btn" download>Download set report (HTML)</a>
       </div>
       <a id="log-btn" class="log-btn hidden" download>Download log</a>
       <button id="again-btn" class="primary">Back to start</button>

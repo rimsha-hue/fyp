@@ -18,15 +18,24 @@ from collections import Counter, deque
 import numpy as np
 
 from demo_app.backend.detection import Detection
-from demo_app.backend.form_hooks import FORM_SCORER, form_flag_on
-from src.form_rules.curl import CURL, PUSHUP, SQUAT, CurlSet
-
-FORM_SETS = (CURL, SQUAT, PUSHUP)      # exercises with per-rep grading, report and live panel
+from demo_app.backend.form_hooks import FORM_SCORER, cycles_flag_on, form_flag_on
 from demo_app.backend.pose import PoseResult
 from demo_app.backend.recognizer import Recognizer, StreamRecognizer
 from demo_app.backend.reps import RepCounter
 from demo_app.backend.settings import demo_config, reps_config
+from src.form_rules.curl import BASE, CurlSet, frame_row
+from src.form_rules.engine import _load_rules
+from src.form_rules.grade import cue_of
+from src.inference import motion_check
+from src.live.cycle_counter import LOOK_ALIKE, CycleCounter, config as cycles_config
+from src.live.contracts import FormResult
+from src.live.rep_shape import shape
 from src.research.skeleton_layout import MP
+
+FORM_SETS = tuple(_load_rules()["exercise"])      # exercises with per-rep grading, report and live panel: all 10
+CUE_REPEAT_S = 5.0        # the same cue not again within this time (SRS FR-FB-06)
+SETTLED_S = 0.4           # a rep is judged for its cue once its end has not moved for this long
+SWITCH_AFTER = 4          # auto mode: predictions in a row that must be sure of another exercise before the set changes to it
 
 # whole body visible: for each of these, at least one side visible (>= 0.5) and in frame
 BODY_PARTS = ("shoulder", "hip", "knee", "ankle")
@@ -60,6 +69,9 @@ def parse_threshold(v) -> float:
 
 
 class Session:
+    cycles: dict = {}                 # exercise -> CycleCounter; empty = the earlier counters
+    cycles_on = False
+
     def __init__(self, rec: Recognizer):
         self.rec = rec
         self.stream = StreamRecognizer(rec)
@@ -95,6 +107,16 @@ class Session:
         self.curl = CurlSet()
         self.curl_old: list = []          # old counter's rep end times (curl, non-R3b)
         self.curl_sent = None
+        self.recent = motion_check.Recent()
+        self.cycles_on = cycles_flag_on()
+        # auto mode: all 10 count from the start, so the reps before the exercise was recognised are there when the set opens
+        names = [self.target] if self.mode == "target" else self.classes
+        self.cycles = {c: CycleCounter(c, trimmed=self.source == "upload") for c in names
+                       if c in cycles_config()["exercises"]} if self.cycles_on else {}
+        self.cycle_seen = 0
+        self.other = (None, 0)            # auto mode: (another sure label, predictions in a row)
+        self.cued_rep = 0                 # reps that already had their turn for a cue
+        self.cue_t: dict = {}             # cue id -> time it was last given
 
     def start(self, mode: str, target: str | None, source: str, threshold=None,
               set_id: int = 0):
@@ -140,6 +162,42 @@ class Session:
         if self.mode == "auto" and self.locked is None and label:
             self.locked = label
 
+    def cycle(self) -> CycleCounter | None:
+        """The full-cycle counter of the exercise of this set (None: switched off, or exercise not known yet)."""
+        return self.cycles.get(self.assess_exercise())
+
+    def shown_reps(self, r3b: dict) -> dict:
+        """R3b's state with the count the page shows. R3b's own number stays next to it."""
+        if not self.cycles_on:
+            return r3b
+        c = self.cycle()
+        return {**r3b, "count": c.count if c else 0, "count_r3b": r3b["count"]}
+
+    def switch(self, st: dict) -> None:
+        """Auto mode: the set was opened with a wrong label, or the person changed exercise. The set follows the model once it
+        is sure of another exercise several times in a row; until Stage 18 it kept its first label for good."""
+        new = st.get("label") if st.get("stable") else None
+        if self.mode != "auto" or self.locked is None or new in (None, self.locked):
+            self.other = (None, 0)
+            return
+        self.other = (new, self.other[1] + 1 if self.other[0] == new else 1)
+        if self.other[1] >= SWITCH_AFTER:
+            self.locked, self.other = new, (None, 0)
+            self.cued_rep, self.cycle_seen = 0, 0
+
+    def next_cue(self, t: float) -> dict | None:
+        """At most one cue per rep: the failed check with the highest priority, not the same one twice within 5 s."""
+        while self.cued_rep < len(self.curl.records):
+            r = self.curl.records[self.cued_rep]
+            if t < r["end"] + SETTLED_S:
+                return None
+            self.cued_rep += 1
+            cue = cue_of(r, _load_rules()["exercise"][self.curl.exercise])
+            if cue is not None and t - self.cue_t.get(cue["id"], -1e9) >= CUE_REPEAT_S:
+                self.cue_t[cue["id"]] = t
+                return {**cue, "rep_idx": r["idx"]}
+        return None
+
     def curl_active(self) -> bool:
         return form_flag_on() and self.assess_exercise() in FORM_SETS
 
@@ -150,6 +208,10 @@ class Session:
             return None
         if self.curl.exercise != self.assess_exercise():
             self.curl.exercise, self.curl._sig = self.assess_exercise(), None      # regrade with this exercise's rules
+        if self.cycle() is not None:               # every rep has its own start, peak and end
+            c = self.cycle()
+            whole = [(r.start, r.peak, r.end) for r in c.reps if not r.cut]
+            return self._curl_out(whole, c.count if c.count > len(whole) else None, series, force)
         if reps is None:
             prev, reps = self.go_t if self.go_t is not None else 0.0, []
             for t in self.curl_old:
@@ -161,10 +223,17 @@ class Session:
             if final_count is not None:
                 final_count = max(0, final_count - (len(reps) - len(kept)))
             reps = kept
+        return self._curl_out(reps, final_count, series, force)
+
+    def _curl_out(self, reps: list, final_count, series: bool, force: bool) -> dict | None:
         if not self.curl.set_reps(reps, final_count) and self.curl_sent is not None and not force:
             return None
         self.curl_sent = True
-        return {"type": "curl", "set_id": self.set_id, **self.curl.snapshot(series)}
+        out = {"type": "curl", "set_id": self.set_id, **self.curl.snapshot(series)}
+        c = self.cycle()
+        if c is not None:
+            out["refused"] = [{"start": round(r.start, 2), "end": round(r.end, 2), "why": r.why} for r in c.all_reps if not r.ok]
+        return out
 
     def summary(self) -> dict:
         if self.mode == "target":
@@ -177,8 +246,14 @@ class Session:
         dur = (self.last_frame_t - self.go_t) if (self.go_t is not None and
                                                     self.last_frame_t is not None) else 0.0
         self.phase = "ended"
+        for c in self.cycles.values():
+            c.finish()
+        if self.cycles and self.assess_exercise() is None and ex:
+            self.locked = ex                       # a short set that never opened
+        if self.cycle() is not None:
+            ex = self.assess_exercise()
         return {"type": "summary", "set_id": self.set_id, "mode": self.mode, "exercise": ex,
-                "reps": self.counters[ex].count if ex in self.counters else 0,
+                "reps": self.cycle().count if self.cycle() is not None else self.counters[ex].count if ex in self.counters else 0,
                 "detection": self.detection.report(),
                 "curl": self.curl_message(final_count=self.counters[ex].count if ex in self.counters else 0, force=True),
                 "seconds": round(max(dur, 0.0), 1), "predictions": n,
@@ -218,8 +293,14 @@ class Session:
             if float(frame["t"]) >= t - 30.0
         ]
 
-        if self.phase == "live" and form_flag_on():      # derived numbers only; kept from the start in case the lock comes later
-            self.curl.add_frame(t, p.present, p.world, p.vis, p.img)
+        aspect = p.width / p.height if p.height else None
+        row = frame_row(float(t), p.present, p.world, p.vis, p.img, aspect)      # derived numbers only
+        self.recent.add(row[BASE:])
+        if self.phase == "live":                         # kept from the start in case the lock comes later
+            if form_flag_on():
+                self.curl.rows.append(row)
+            for c in self.cycles.values():
+                c.add(row[BASE:])
         ex = self.exercise_now()
         angle, rep_event = None, False
         if p.present and ex in self.counters:
@@ -229,7 +310,7 @@ class Session:
                 angle = {"value": round(m["value"], 1), "idx": m["idx"],
                          "arc": rc.arc_joint is not None and m["idx"] is not None,
                          "exercise": ex}
-                if self.phase == "live" and self._counting_allowed(ex):
+                if self.phase == "live" and not self.cycles_on and self._counting_allowed(ex):
                     rep_event = rc.step(t, m["value"])
                     if rep_event:
                         if not self.tracker_opens:
@@ -251,6 +332,11 @@ class Session:
                             recognition_status=status,
                             recognition_confidence=confidence,
                         )
+        cyc, cue = self.cycle(), None
+        if self.phase == "live" and cyc is not None:
+            rep_event = cyc.count > self.cycle_seen
+            self.cycle_seen = cyc.count
+            ex = self.assess_exercise()
         span = (self.proc_times[-1] - self.proc_times[0]) if len(self.proc_times) > 1 else 0
         msg = {"type": "frame", "set_id": self.set_id, "t": t, "phase": self.phase,
                "full_body": fb,
@@ -261,10 +347,21 @@ class Session:
                "pose_fps": round((len(self.proc_times) - 1) / span, 1) if span > 0 else 0.0,
                "angle": angle, "rep_event": rep_event,
                "form": self.last_form if rep_event else None,
-               "reps": self.counters[ex].count if ex in self.counters else 0,
+               "reps": cyc.count if cyc is not None else 0 if self.cycles_on else self.counters[ex].count if ex in self.counters else 0,
                "rep_exercise": ex, "detect": self.detect_state(t)}
-        if rep_event and not self.tracker_opens and self.curl_active():
+        if self.phase == "live" and cyc is not None and self.curl_active():
+            cm = self.curl_message() if rep_event or self.cued_rep < len(self.curl.records) else None
+            if cm is not None:
+                msg["curl"] = cm
+            cue = self.next_cue(t)
+            if self.curl.records and (rep_event or cue):
+                r = self.curl.records[-1]
+                self.last_form = FormResult(set_id=self.set_id, rep_idx=r["idx"], rules=[
+                    (k, c["status"], c["value"]) for k, c in r["checks"].items() if not c["logged"]]).to_json()
+                msg["form"] = self.last_form
+        elif rep_event and not self.tracker_opens and self.curl_active():
             msg["curl"] = self.curl_message()
+        msg["cue"] = cue
         if self.phase == "live":
             self.log_frames.append((t, msg["reps"], rep_event))
         return msg
@@ -288,7 +385,7 @@ class Session:
     def open_message(self) -> dict:
         d = self.detection
         self.lock(d.label)
-        rc = self.counters.get(d.label)
+        rc = self.cycle() if self.cycles_on else self.counters.get(d.label)
         return {"type": "set_open", "set_id": self.set_id, "t": d.open_t, "label": d.label,
                 "reps": rc.count if rc else 0, **d.report()}
 
@@ -312,7 +409,15 @@ class Session:
     def begin_predict(self, t: float) -> dict | None:
         if not self.stream.due(t):
             return None
-        return {"set_id": self.set_id, "t": t, "snap": self.stream.snapshot(t)}
+        return {"set_id": self.set_id, "t": t, "snap": self.stream.snapshot(t), "rows": self.recent.until(t)}
+
+    def compute(self, job: dict) -> dict | None:
+        """The model, then the motion check. Reads only the job (runs in the worker thread)."""
+        return motion_check.apply(self.stream.compute(job["snap"]), self.classes, job["rows"])
+
+    def fits_target(self, rows: list) -> bool:
+        """Squat and deadlift are mixed up by the model: no mismatch warning while the movement allows the selected one."""
+        return len(rows) >= motion_check.MIN_ROWS and motion_check.check(self.target, shape(np.array(rows, float)))[0] == self.target
 
     def end_predict(self, job: dict, res: dict | None) -> dict | None:
         if job["set_id"] != self.set_id:           # a new set started meanwhile
@@ -323,10 +428,16 @@ class Session:
             self.voted_preds.append(None if st["not_sure"] else st["label"])
         if self.phase == "live" and st.get("status") == "not_moving":
             self.not_moving_preds += 1
+        if self.phase == "live" and res is not None and res["status"] == "ok":
+            probs = {} if res.get("contradicted") else dict(zip(self.classes, map(float, res["p"])))
+            for c in self.cycles.values():
+                c.add_prediction(job["t"], probs)
         if self.mode == "auto" and st.get("stable"):
             self.rep_class = st["label"]
         if self.phase == "live" and st.get("stable") and self.detection.open_t is not None:
             self.lock(st["label"])
+        if self.phase == "live":
+            self.switch(st)
         if self.phase == "live":
             ok = st.get("status") == "ok"
             self.log_preds.append({"t": job["t"], "status": "uncertain" if ok and st["not_sure"] else st.get("status"),
@@ -334,7 +445,11 @@ class Session:
                                    "raw_conf": st.get("raw_p") if ok else None, "stable": bool(st.get("stable")),
                                    "speed": st.get("speed")})
         st["mismatch"] = (self.mode == "target" and st.get("status") == "ok" and
-                          not st.get("not_sure") and st.get("label") != self.target)
+                          not st.get("not_sure") and st.get("label") != self.target and
+                          not ({st.get("label"), self.target} == LOOK_ALIKE and self.fits_target(job.get("rows", []))))
+        if self.cycles_on:                        # judged per finished rep (frame messages), not on half a movement
+            st["form"] = self.last_form if form_flag_on() else None
+            return st
         exercise = self.assess_exercise() or self.exercise_now()
         locked = self.assess_exercise() is not None
         live_frames = [
@@ -359,5 +474,5 @@ class Session:
         job = self.begin_predict(t)
         if job is None:
             return None
-        res = None if job["snap"] is None else self.stream.compute(job["snap"])
+        res = None if job["snap"] is None else self.compute(job)
         return self.end_predict(job, res)

@@ -62,7 +62,8 @@ from demo_app.backend.pose import PosePool, check_against_training
 from demo_app.backend.recognizer import Recognizer
 from demo_app.backend.session import Session
 from demo_app.backend.settings import demo_config, reps_config
-from demo_app.backend.form_hooks import form_flag_on
+from demo_app.backend.form_hooks import cycles_flag_on, form_flag_on
+from src.form_rules.engine import _load_rules
 from src.inference.recognize import (FINAL, LiveRecognition, VideoReadError, load_recognizer,
                                      recognize_skeleton, recognize_video)
 from src.live.contracts import FrameSample
@@ -145,6 +146,8 @@ def api_config():
         "reps_r3b": None if STATE["rec_r3b"] is None else STATE["rec_r3b"].describe(),
         "reps_gate": STATE["rec_r3b"] is not None and gate_on(),     # COACH_REPS_GATE: 5 s movement gate, demo only
         "form_rules": form_flag_on(),
+        "reps_cycles": cycles_flag_on(),                             # COACH_REPS_CYCLES: full-cycle counter (default on)
+        "form_cues": {k: v["cue"] for checks in _load_rules()["exercise"].values() for k, v in checks.items()},
         "pose": STATE["pose_check"],
         "reps": {c: {"signal": v["signal"], "arc_joint": v.get("arc_joint")}
                  for c, v in rc["classes"].items()},
@@ -242,7 +245,7 @@ async def ws_demo(ws: WebSocket):
 
     async def push_new(nr: LiveRepsR3b, set_id: int):
         """Send the new counter's state when it changed, whatever changed it."""
-        now = nr.state()
+        now = sess.shown_reps(nr.state())
         if now != nr.sent:
             nr.sent = now
             await send({"type": "reps_new", "set_id": set_id, **now})
@@ -251,7 +254,11 @@ async def ws_demo(ws: WebSocket):
             if cm is not None:
                 await send(cm)
         if nr is new_reps and nr.set_events and sess.detection.open(nr.set_events[0].t, nr.set_events[0].label):
-            await send({**sess.open_message(), "reps": now["count"]})
+            opened = sess.open_message()                 # names the exercise of the set, so its reps are known only now
+            await send(opened if sess.cycles_on else {**opened, "reps": now["count"]})
+            cm = sess.curl_message() if sess.cycles_on else None
+            if cm is not None:
+                await send(cm)
         if nr is new_reps and nr.idle_end():
             await send({"type": "idle_end", "set_id": set_id})          # the main page ends the set
 
@@ -287,6 +294,8 @@ async def ws_demo(ws: WebSocket):
             if nr is not None:
                 nr.note_frame(msg)
             await send(msg)
+            if nr is not None and msg["rep_event"] and sess.cycles_on:      # do not wait for R3b's next analysis
+                await push_new(nr, set_id)
             job = sess.begin_predict(t)              # snapshot on the event loop
             if nr is not None and job is not None:
                 nr.expect_prediction(t)
@@ -298,7 +307,7 @@ async def ws_demo(ws: WebSocket):
                 await send(sess.open_message())
             if job is not None:
                 out = None if job["snap"] is None else await loop.run_in_executor(
-                    pred_exec, sess.stream.compute, job["snap"])
+                    pred_exec, sess.compute, job)
                 st = sess.end_predict(job, out)      # votes on the event loop
                 if nr is not None:
                     nr.add_prediction(t, out, st)
@@ -360,7 +369,7 @@ async def ws_demo(ws: WebSocket):
                     summ = sess.summary()
                     if new_reps is not None:
                         await asyncio.gather(*new_tasks, return_exceptions=True)
-                        summ["reps_new"] = new_reps.finish()
+                        summ["reps_new"] = sess.shown_reps(new_reps.finish())
                         if new_reps.set_events:          # a short set may open only now
                             e = new_reps.set_events[0]
                             sess.detection.open(e.t, e.label)
@@ -533,7 +542,8 @@ async def ws_contract(ws: WebSocket):
             res = await loop.run_in_executor(STATE["pose_exec"], pose.detect_jpeg, jpeg)
             if stream is not live:
                 return
-            stream.add_frame(t, res.present, res.world, res.vis)
+            stream.add_frame(t, res.present, res.world, res.vis, res.img,
+                             res.width / res.height if res.height else None)
             if echo:
                 await send(FrameSample(t=t, present=res.present, world=res.world, img=res.img,
                                        vis=res.vis).to_json())
@@ -572,7 +582,7 @@ async def ws_contract(ws: WebSocket):
                 kind = c.get("type")
                 if kind == "frame":
                     f = FrameSample.from_json(c)
-                    live.add_frame(f.t, f.present, f.world, f.vis)
+                    live.add_frame(f.t, f.present, f.world, f.vis, f.img)
                     await predict(f.t, live)
                 elif kind == "end":
                     await asyncio.gather(*tasks, return_exceptions=True)
