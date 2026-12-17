@@ -100,15 +100,20 @@ def _rules(exercise: str) -> dict:
 def describe(exercise: str, cfg: dict) -> dict:
     """Series labels, threshold lines and the rule text the page and the report show."""
     name, _ = MAIN[exercise]
-    lines, text = [], []
+    lines, text, body = [], [], exercise == PUSHUP
+    second = [{"v": cfg["PU1"]["limit"], "label": "straight-body limit"}] if body else []
     for k, c in cfg.items():
         lim = f"{c['low']:g} to {c['high']:g}" if "low" in c else f"{'at most' if c['fails'] == 'above' else 'at least'} {c['limit']:.3g}"
         text.append(f"{k} {c['cue']}: {c['measure'].replace('_', ' ')} {lim}" + {"logged": " (logged only)", "trial": " (trial)"}.get(c.get("status"), ""))
-        if c["role"] == "range" and c["measure"].startswith(name) and c.get("status") != "logged":
-            lines.append({"v": c["limit"], "label": c["cue"].lower()})
-    body = exercise == PUSHUP
+        if c.get("status") == "logged" or "limit" not in c:
+            continue
+        line = {"v": c["limit"], "label": c["cue"].lower()}
+        if (c["role"] == "range" and c["measure"].startswith(name)) or (name == "upper" and c["measure"] == "arm_height"):
+            lines.append(line)
+        elif c["measure"] == "lean_at_bottom" and not body:
+            second.append({**line, "label": line["label"] + " (side view, at the bottom)"})
     return {"title": TITLES[exercise], "main": JOINT[name], "second": "Body line (shoulder-hip-ankle)" if body else "Trunk lean from vertical",
-            "main_lines": lines, "second_lines": [{"v": cfg["PU1"]["limit"], "label": "straight-body limit"}] if body else [],
+            "main_lines": lines, "second_lines": second,
             "rules": "; ".join(text)}
 
 

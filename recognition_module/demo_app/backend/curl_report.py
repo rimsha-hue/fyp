@@ -17,7 +17,8 @@ COLOR = {"valid_full": "#2e9e5b", "form_failed": "#d98a00", "partial": "#7a869a"
 
 
 def chart(title: str, t: list, y: list, reps: list, lines: list, unit: str = "deg") -> str:
-    """Inline SVG line chart; `lines` = [(value, label)] thresholds; rep spans shaded by type."""
+    """Inline SVG line chart; `lines` = [(value, label)] thresholds; rep spans shaded by type;
+    a red upright line with the rep number at every rep with a form fault."""
     W, H, L, B = 640, 190, 40, 22
     pts = [(a, b) for a, b in zip(t, y) if b is not None]
     if len(pts) < 2:
@@ -31,6 +32,11 @@ def chart(title: str, t: list, y: list, reps: list, lines: list, unit: str = "de
     for r in reps:
         o.append(f'<rect x="{X(r["start"]):.1f}" y="8" width="{max(X(r["end"]) - X(r["start"]), 1):.1f}" '
                  f'height="{H - B - 8}" fill="{COLOR[r["type"]]}" opacity=".16"/>')
+    for r in reps:
+        if r.get("failed"):
+            x = X(r["peak"] if r.get("peak") is not None else (r["start"] + r["end"]) / 2)
+            o.append(f'<line class="flag" x1="{x:.1f}" x2="{x:.1f}" y1="8" y2="{H - B}" stroke="#e02020" stroke-width="1.8"/>'
+                     f'<text x="{x + 3:.1f}" y="{H - B - 4}" font-size="10" font-weight="600" fill="#e02020">#{r["idx"]}</text>')
     for v, lab in lines:
         o.append(f'<line x1="{L}" x2="{W - 8}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#c0392b" stroke-dasharray="5 4"/>'
                  f'<text x="{W - 10}" y="{Y(v) - 3:.1f}" font-size="10" text-anchor="end" fill="#c0392b">{lab} {v:.0f}</text>')
@@ -66,7 +72,7 @@ def render(c: dict, meta: dict | None = None) -> str:
     if extra > 0:
         rows.append(f'<tr class=unverified><td>+{extra}</td><td>Unverified</td><td colspan=6>counted by the angle fallback, no rep boundaries, so not form-checked</td></tr>')
     lines = lambda ls: [(x["v"], x["label"]) for x in ls]      # noqa: E731
-    elbow = chart(info["main"] + " (shaded = rep, by type)", s["t"], s["main"], c["reps"], lines(info["main_lines"]))
+    elbow = chart(info["main"] + " (shaded = rep, by type; red line = rep with a fault, see the table)", s["t"], s["main"], c["reps"], lines(info["main_lines"]))
     lean = chart(info["second"], s["t"], s["second"], c["reps"], lines(info["second_lines"]))
     when = (meta or {}).get("saved") or datetime.now().isoformat(timespec="seconds")
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{info["title"]} set report</title>

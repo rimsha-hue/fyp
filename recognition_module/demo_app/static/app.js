@@ -15,7 +15,7 @@ const S = {
   threshold: 0.7, setSeconds: 60, repTarget: 10, countdown: 10,
   pending: new Map(), maxInflight: 2, lastSentT: -1,
   setId: 0, finishTimer: null, wsLost: false,   // setId: sent with 'start' and every frame
-  lastFrame: null, lastFrameT: -1, lastPred: null,
+  lastFrame: null, lastFrameT: -1, lastPred: null, steady: CV_DRAW.steady(),
   showArc: true, rightPane: "video",
   refClass: null, refSkel: {}, refBlob: {},     // refBlob: clips preloaded while the votes build up
   setOpen: false,                    // the set's exercise is recognised, reps count
@@ -242,7 +242,10 @@ function onMessage(m) {
   } else if (m.type === "frame") {
     if (S.pending.has(m.t)) { S.latency = now() - S.pending.get(m.t); S.pending.delete(m.t); }
     if (!current) return;
-    if (m.t >= S.lastFrameT) { S.lastFrame = m; S.lastFrameT = m.t; }
+    if (m.t >= S.lastFrameT) {
+      m.pose = S.steady(m.pose, m.t, m.img_size[0] / m.img_size[1]);      // drawing only
+      S.lastFrame = m; S.lastFrameT = m.t;
+    }
     $("fps-pose").textContent = m.pose_fps.toFixed(0);
     $("latency").textContent = S.latency.toFixed(0);
     onFrameState(m);
@@ -549,11 +552,11 @@ function onCurl(m) {
   renderRep();
   const no = (m.refused || []).slice(-1)[0];
   $("curl-reps").innerHTML = last + (no ? `<li class="unverified">Last movement not counted: ${no.why.replace(/ \(.*/, "")}</li>` : "");
-  if (m.series) drawCurlChart($("curl-elbow"), m.series.t, m.series.main, m.info.main_lines.map(l => l.v));
-  if (m.series) drawCurlChart($("curl-lean"), m.series.t, m.series.second, m.info.second_lines.map(l => l.v));
+  if (m.series) drawCurlChart($("curl-elbow"), m.series.t, m.series.main, m.info.main_lines.map(l => l.v), m.reps);
+  if (m.series) drawCurlChart($("curl-lean"), m.series.t, m.series.second, m.info.second_lines.map(l => l.v), m.reps);
   $("curl-elbow").title = m.info.main; $("curl-lean").title = m.info.second;
 }
-function drawCurlChart(cv, t, y, lines) {
+function drawCurlChart(cv, t, y, lines, reps) {
   const g = cv.getContext("2d"), W = cv.width, H = cv.height;
   g.clearRect(0, 0, W, H);
   const pts = t.map((x, i) => [x, y[i]]).filter(p => p[1] !== null);
@@ -563,7 +566,12 @@ function drawCurlChart(cv, t, y, lines) {
   const X = v => (v - t0) / Math.max(t1 - t0, 1e-6) * W, Y = v => (hi - v) / (hi - lo) * (H - 4) + 2;
   g.strokeStyle = "#c0392b"; g.setLineDash([4, 3]);
   for (const v of lines) { g.beginPath(); g.moveTo(0, Y(v)); g.lineTo(W, Y(v)); g.stroke(); }
-  g.setLineDash([]); g.strokeStyle = "#6aa2ff"; g.beginPath();
+  g.setLineDash([]); g.strokeStyle = "#ff3b30"; g.lineWidth = 2;        // upright red line = rep with a fault
+  for (const r of reps) {
+    const x = r.peak ?? (r.start + r.end) / 2;
+    if ((r.failed || []).length && x >= t0) { g.beginPath(); g.moveTo(X(x), 0); g.lineTo(X(x), H); g.stroke(); }
+  }
+  g.lineWidth = 1; g.strokeStyle = "#6aa2ff"; g.beginPath();
   pts.filter(p => p[0] >= t0).forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])));
   g.stroke();
 }

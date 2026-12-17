@@ -39,7 +39,53 @@ const CV_DRAW = (() => {
     return (x, y) => [ox + x * srcW * s, oy + y * srcH * s];
   }
 
-  function visible(pose, i) { return pose.vis[i] >= MIN_VIS; }
+  function visible(pose, i) { return pose.show ? pose.show[i] : pose.vis[i] >= MIN_VIS; }
+
+  // Steadies the drawn skeleton only; counting and form checks run in the backend on the raw points. From the side the far
+  // arm and leg are hidden, and the pose model misplaces them for single frames. Per joint:
+  //  - a jump too fast for a body is held back until it has lasted HOLD s
+  //  - One Euro filter: strong smoothing at rest, little delay in a movement
+  //  - visibility is averaged; shown from 0.6, hidden below 0.4, so it does not flicker around one limit
+  //  - left and right swapped from one frame to the next (legs or arms over each other): swapped back
+  const HOLD = 0.3, REACH = 0.2, SPEED = 2.5, CUT = 1.2, BETA = 4;      // REACH in trunk lengths, SPEED in trunk lengths/s
+  const LIMBS = [[13, 15, 17, 19, 21], [25, 27, 29, 31]];                // left points; the right one is the next number
+  function steady() {
+    let last = null;
+    return (pose, t, aspect) => {
+      if (!pose) return pose;
+      const dt = last ? t - last.t : 0, P = pose.img, k = aspect || 1;
+      const gap = (a, b) => Math.hypot((a[0] - b[0]) * k, a[1] - b[1]);
+      const mid = (a, b) => [(P[a][0] + P[b][0]) / 2, (P[a][1] + P[b][1]) / 2];
+      const trunk = Math.max(gap(mid(11, 12), mid(23, 24)), 0.05);
+      if (!last || dt <= 0 || dt > 0.6) {
+        last = { t, trunk, j: P.map((p, i) => ({ p: [...p], v: 0, raw: p, since: null, vis: pose.vis[i], show: pose.vis[i] >= MIN_VIS })) };
+      } else {
+        last.t = t; last.trunk += 0.2 * (trunk - last.trunk);
+        const size = last.trunk, al = (cut) => 1 / (1 + 1 / (2 * Math.PI * cut * dt));
+        const from = P.map((_, i) => i);
+        for (const limb of LIMBS) {
+          const far = (o) => limb.reduce((d, i) => d + gap(P[i + o], last.j[i].raw) + gap(P[i + 1 - o], last.j[i + 1].raw), 0);
+          if (far(1) < 0.6 * far(0)) for (const i of limb) { from[i] = i + 1; from[i + 1] = i; }
+        }
+        last.j.forEach((s, i) => {
+          const raw = P[from[i]];
+          s.vis += al(1.5) * (pose.vis[from[i]] - s.vis);
+          s.show = s.show ? s.vis >= 0.4 : s.vis >= 0.6;
+          if (gap(raw, s.raw) > (REACH + SPEED * dt) * size) {
+            if (s.since === null) s.since = t;
+            if (t - s.since < HOLD) return;                // keep the last good place
+            s.v = 0.5;                                     // it stayed there: glide over, the body really is there
+          } else {
+            s.v += al(1) * (gap(raw, s.raw) / size / dt - s.v);
+            const a = al(CUT + BETA * s.v);
+            s.p = [s.p[0] + a * (raw[0] - s.p[0]), s.p[1] + a * (raw[1] - s.p[1])];
+          }
+          s.raw = raw; s.since = null;
+        });
+      }
+      return { ...pose, img: last.j.map(s => [...s.p]), show: last.j.map(s => s.show) };
+    };
+  }
 
   // both sides of the named joints, for "fix this" marks
   const IDX = { shoulder: [11, 12], elbow: [13, 14], wrist: [15, 16], hip: [23, 24], knee: [25, 26], ankle: [27, 28] };
@@ -117,5 +163,6 @@ const CV_DRAW = (() => {
     ctx.restore();
   }
 
-  return { marks, sizeCanvas, coverMap, containMap, skeleton, angleArc };
+  return { marks, steady, sizeCanvas, coverMap, containMap, skeleton, angleArc };
 })();
+if (typeof module !== "undefined") module.exports = CV_DRAW;      // node test
