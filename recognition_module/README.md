@@ -166,10 +166,10 @@ See `CITATION.cff`.
 | Push-up | PU1 | Keep your body straight | shoulder-hip-ankle angle < 138° | side | trial |
 | Push-up | PU2 | Lower your chest more | smallest elbow angle > 90° | side, diagonal | trial |
 | Push-up | PU3 | Tuck your elbows in, do not flare them | upper arm to trunk at the bottom > 60° | side, diagonal, front | trial |
-| Lateral raise | LR4 | Raise your arms to shoulder height | hands more than 0.2 trunk lengths below the shoulders at the top; more than 0.3 = half rep | side, diagonal, front | trial |
-| Lateral raise | LR1 | Stop at shoulder height | upper arm to trunk at the top > 120.5° | diagonal, front | trial |
+| Lateral raise | LR4 | Raise your arms to shoulder height | hands more than 0.2 trunk lengths below the shoulders at the top; not counted | side, diagonal, front | trial |
+| Lateral raise | LR1 | Stop at shoulder height | upper arm to trunk at the top > 120.5°; not counted | diagonal, front | trial |
 | Lateral raise | LR2 | Keep your body still | change of the trunk lean > 20° | side, diagonal | trial |
-| Lateral raise | LR3 | Raise both arms evenly | left-right difference of the upper arms > 37° | front | trial |
+| Lateral raise | LR3 | Raise both arms evenly | height difference of the hands in the picture > 0.25 trunk lengths | front | trial |
 | Curl | BC1 | Keep elbows by your sides | upper arm to trunk > 69.5° | side, diagonal, front | active |
 | Curl | BC2 | Don't swing your body | change of the trunk lean > 38.5° (front 58.5°) | side, diagonal, front | active |
 | Curl | BC3 | Curl all the way up | smallest elbow angle > 86.5° | side, diagonal, front | active |
@@ -184,7 +184,7 @@ See `CITATION.cff`.
 | Pull-up | PL2 | Fully straighten your arms | largest elbow angle < 137° | side, diagonal, front | trial |
 | Pull-up | PL3 | Avoid swinging | change of the hip angle > 19° | side | logged only |
 | Pushdown | TP1 | Pin your elbows | upper arm to trunk > 53° | side, diagonal | logged only |
-| Pushdown | TP2 | Fully straighten your arms | largest elbow angle < 135° | side, diagonal | active |
+| Pushdown | TP2 | Fully straighten your arms | largest elbow angle < 135°; under 130° not counted | side, diagonal | active |
 | Pushdown | TP3 | Stand upright | trunk lean > 36.5° | side | logged only |
 
 BC4, TD2 and PL2 are also judged against the person's own straight arm in the set: more than 15° short gives the cue, more than 25° short

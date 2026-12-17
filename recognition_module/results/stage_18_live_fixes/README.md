@@ -84,9 +84,9 @@ check calls wrong. Nobody has judged those reps, so this is a false-alarm estima
 | Push-up | PU1 | Keep your body straight | shoulder-hip-ankle angle < 138° | side | trial | 0 % | 2 |
 | Push-up | PU2 | Lower your chest more | smallest elbow angle > 110° | side, diagonal | trial | 0 % | 2 |
 | Push-up | PU3 | Tuck your elbows in, do not flare them | upper arm to trunk at the bottom > 77.5° | side, diagonal, front | logged only | 25.6 % | 7 |
-| Lateral raise | LR1 | Stop at shoulder height | upper arm to trunk at the top > 120.5° | diagonal, front | trial | 3.1 % | 5 |
+| Lateral raise | LR1 | Stop at shoulder height | upper arm to trunk at the top > 120.5°; not counted since 2026-12-18 (asked for) | diagonal, front | trial | 3.1 % | 5 |
 | Lateral raise | LR2 | Keep your body still | change of the trunk lean > 20° | side, diagonal | trial | 0 % | 2 |
-| Lateral raise | LR3 | Raise both arms evenly | left-right difference of the upper arms > 37° | front | trial | 3.8 % | 5 |
+| Lateral raise | LR3 | Raise both arms evenly | height difference of the hands in the picture > 0.25 trunk lengths (until 2026-12-18 the 3D arm angles, > 37°: 31-45° on the user's even reps) | front | trial | all folds: 3.8 % | - |
 | Curl | BC1 | Keep elbows by your sides | upper arm to trunk > 69.5° | side, diagonal, front | active | 2.4 % | 27 |
 | Curl | BC2 | Don't swing your body | change of the trunk lean > 38.5° (front 58.5°) | side, diagonal, front | active | 1.6 % | 27 |
 | Curl | BC3 | Curl all the way up | smallest elbow angle > 86.5° | side, diagonal, front | active | 4.8 % | 27 |
@@ -101,7 +101,7 @@ check calls wrong. Nobody has judged those reps, so this is a false-alarm estima
 | Pull-up | PL2 | Fully straighten your arms | largest elbow angle < 137° | side, diagonal, front | trial | 5.7 % | 4 |
 | Pull-up | PL3 | Avoid swinging | change of the hip angle > 19° | side | logged only | - | 0 |
 | Pushdown | TP1 | Pin your elbows | upper arm to trunk > 53° | side, diagonal | logged only | 27.5 % | 9 |
-| Pushdown | TP2 | Fully straighten your arms | largest elbow angle < 135° | side, diagonal | active | 0 % | 9 |
+| Pushdown | TP2 | Fully straighten your arms | largest elbow angle < 135°; under 130° not counted (was 125°) | side, diagonal | active | 0 % | 9 |
 | Pushdown | TP3 | Stand upright | trunk lean > 36.5° | side | logged only | 21.2 % | 7 |
 
 - **active:** at most 10 % flagged, at least 8 new people. **logged only:** more than 10 % flagged; in the report, no cue, never

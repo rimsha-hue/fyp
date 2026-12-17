@@ -524,7 +524,7 @@ function renderRep() {
     const name = (k) => (m.info.cues[k] || k) + (m.info.trial.includes(k) ? " (trial)" : "");
     const st = Object.entries(r.checks);
     note = st.filter(([, v]) => v.logged && v.status === "fail").map(([k]) => m.info.cues[k] || k);
-    if (r.failed.length) { cls = "fail"; lines = r.failed.map(name); if (r.type === "partial") head += ": half rep, not counted"; }
+    if (r.failed.length) { cls = "fail"; lines = r.failed.map(name); if (r.type === "partial") head += ": wrong range, not counted"; }
     else if (r.type === "unverified" || !st.some(([, v]) => v.status === "pass")) lines = ["Not checked: body not clear enough, or turn to the recommended side"];
     else { cls = "pass"; lines = ["No issue seen"]; }
   } else return;
@@ -534,7 +534,7 @@ function renderRep() {
 }
 
 // ------------------------------------------------------------- curl set (final per-rep results)
-const CURL_LABEL = {valid_full: "Full", form_failed: "Form fault", partial: "Half rep, not counted", unverified: "Not checked"};
+const CURL_LABEL = {valid_full: "Full", form_failed: "Form fault", partial: "Wrong range, not counted", unverified: "Not checked"};
 const fullReps = (c) => c.valid_full + c.form_failed + c.unverified;      // a half rep is never counted
 function onCurl(m) {
   S.curl = m;
@@ -543,7 +543,7 @@ function onCurl(m) {
   const c = m.counts;
   showReps(fullReps(c));
   $("curl-counts").innerHTML = `<b>${c.valid_full}</b> clean &middot; <b>${c.form_failed}</b> form fault &middot; ` +
-    `<b>${c.partial}</b> half (not counted)` + (c.unverified ? ` &middot; <b>${c.unverified}</b> not checked` : "");
+    `<b>${c.partial}</b> wrong range (not counted)` + (c.unverified ? ` &middot; <b>${c.unverified}</b> not checked` : "");
   const last = m.reps.slice(-4).reverse().map(r => {
     const why = (r.failed || []).map(k => (m.info.cues[k] || k) + (r.checks[k].own ? ` (${Math.round(r.checks[k].value)}°, your straight arm ${Math.round(r.checks[k].own)}°)` : "")).join(", ");
     return `<li class="${r.type}">#${r.idx} ${CURL_LABEL[r.type]} &middot; ${r.duration}s` +

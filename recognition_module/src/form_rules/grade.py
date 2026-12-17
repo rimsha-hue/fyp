@@ -138,6 +138,7 @@ MEASURES = {
     "hand_height_at_top": lambda r: r.at_work(r.smooth("hand_h")),
     "arm_height": lambda r: r.at_work(_both(r, "upper")),
     "arm_difference": lambda r: _diff(r, "upper"),
+    "hands_uneven": lambda r: r.at_work(r.smooth("hand_dy")),
     "lean_at_bottom": lambda r: r.at_work(r.smooth("lean")),
     "lean_p90": lambda r: r.pc(r.smooth("lean"), 90),
     "sway": _sway,
@@ -155,7 +156,7 @@ MEASURES = {
 
 # measures that are final as soon as the movement turns back from its working position
 AT_PEAK = {"hand_height_at_top", "knee_smallest", "leg_smallest", "lean_at_bottom", "knee_past_toe", "knee_ankle_ratio", "upper_arm_at_bottom", "arm_height",
-           "arm_difference", "hand_gap_smallest", "chin_below_hands"}
+           "arm_difference", "hands_uneven", "hand_gap_smallest", "chin_below_hands"}
 
 
 def known_at(exercise: str, c: dict) -> str:

@@ -30,10 +30,10 @@ exercise:
     PU2: {measure: elbow_smallest, fails: above, limit: 90, from: U, role: range, margin: 10, views: [side, diagonal], cue: Lower your chest more, joints: [elbow], status: trial}
     PU3: {measure: upper_arm_at_bottom, fails: above, limit: 60, from: U, role: form, views: [side, diagonal, front], cue: "Tuck your elbows in, do not flare them", joints: [elbow], status: trial}
   lateral_raise:
-    LR4: {measure: hand_height_at_top, fails: below, limit: -0.2, from: U, role: range, margin: 0.1, views: [side, diagonal, front], cue: Raise your arms to shoulder height, joints: [elbow, shoulder], status: trial}     # hands against the shoulders, trunk lengths; 0 = level
-    LR1: {measure: arm_height, fails: above, limit: 120.5, from: C, role: form, views: [diagonal, front], cue: Stop at shoulder height, joints: [elbow, shoulder], status: trial}
+    LR4: {measure: hand_height_at_top, fails: below, limit: -0.2, from: U, role: range, views: [side, diagonal, front], cue: Raise your arms to shoulder height, joints: [elbow, shoulder], status: trial}     # hands against the shoulders, trunk lengths; 0 = level
+    LR1: {measure: arm_height, fails: above, limit: 120.5, from: U, role: range, views: [diagonal, front], cue: Stop at shoulder height, joints: [elbow, shoulder], status: trial}     # too high is not counted either (asked for)
     LR2: {measure: sway, fails: above, limit: 20, from: D, role: form, views: [side, diagonal], cue: Keep your body still, joints: [shoulder, hip], status: trial}
-    LR3: {measure: arm_difference, fails: above, limit: 37, from: C, role: form, views: [front], cue: Raise both arms evenly, joints: [elbow], status: trial}
+    LR3: {measure: hands_uneven, fails: above, limit: 0.25, from: D, role: form, views: [front], cue: Raise both arms evenly, joints: [elbow], status: trial}     # height of the hands in the picture; the angles need depth, 31-45 degrees apart on even reps
   barbell_biceps_curl:
     BC1: {measure: upper_arm_p90, fails: above, limit: 69.5, from: C, role: form, views: [side, diagonal, front], cue: Keep elbows by your sides, joints: [elbow]}
     BC2: {measure: curl_sway, fails: above, limit: 38.5, limit_front: 58.5, from: C, role: form, views: [side, diagonal, front], cue: "Don't swing your body", joints: [shoulder, hip]}
@@ -54,5 +54,5 @@ exercise:
     PL3: {measure: hip_range, fails: above, limit: 19, from: D, role: form, views: [side], cue: Avoid swinging, joints: [hip], status: logged}     # no reps to test on
   tricep_pushdown:
     TP1: {measure: upper_arm_p90, fails: above, limit: 53, from: D, role: form, views: [side, diagonal], cue: Pin your elbows, joints: [elbow], status: logged}     # flagged 28 % of the reps of new people
-    TP2: {measure: elbow_largest, fails: below, limit: 135, from: C, role: range, margin: 10, views: [side, diagonal], cue: Fully straighten your arms, joints: [elbow]}
+    TP2: {measure: elbow_largest, fails: below, limit: 135, from: U, role: range, margin: 5, views: [side, diagonal], cue: Fully straighten your arms, joints: [elbow]}
     TP3: {measure: lean_p90, fails: above, limit: 36.5, from: D, role: form, views: [side], cue: Stand upright, joints: [shoulder, hip], status: logged}     # flagged 21 % of the reps of new people

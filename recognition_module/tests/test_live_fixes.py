@@ -370,7 +370,7 @@ def test_a_half_lowered_arm_between_two_curls_is_a_rep_of_its_own():
 
 def test_half_lateral_raises_are_not_counted():
     rules = _load_rules()["exercise"]["lateral_raise"]
-    for height, kind in ((-0.02, "valid_full"), (-0.25, "form_failed"), (-0.42, "partial")):
+    for height, kind in ((-0.02, "valid_full"), (-0.25, "partial"), (-0.42, "partial")):
         rows = np.full((31, len(COL) + len(COLS)), np.nan)
         for i in range(31):
             up = wave(i / 15)

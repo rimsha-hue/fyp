@@ -40,6 +40,7 @@ NAMES = (
     "torso", "width",                     # picture trunk length and shoulder width
     "z_arm_l", "z_arm_r", "z_leg_l", "z_leg_r",
     "c_arms", "c_hip_l", "c_hip_r", "c_elbow_l", "c_elbow_r",   # for COUNTING only: joints hidden by a machine or the body allowed
+    "hand_dy",                            # one hand higher than the other, each against its own shoulder, picture trunk lengths
 )
 COL = {n: i for i, n in enumerate(NAMES)}
 
@@ -123,6 +124,12 @@ def measure(t: float, present: bool, world, vis, img=None, aspect: float | None 
             r["hip_y"] = float(np.mean([x[1] for x in H]))
         if A:
             r["hand_y"] = float(np.mean([x[1] for x in A]))
+        ids = [MP[f"{s}_{n}"] for n in ("shoulder", "wrist") for s in ("left", "right")]
+        if both_sh and both_hip and min(V[ids]) >= MIN_VIS:
+            y = [float(I[i][1]) for i in ids]
+            size = abs(float(I[MP["left_hip"]][1] + I[MP["right_hip"]][1]) - y[0] - y[1]) / 2
+            if size > 1e-6:
+                r["hand_dy"] = abs((y[2] - y[0]) - (y[3] - y[1])) / size
         if V[MP["nose"]] >= MIN_VIS:
             r["nose_y"] = float(I[MP["nose"], 1])
         if S and H:

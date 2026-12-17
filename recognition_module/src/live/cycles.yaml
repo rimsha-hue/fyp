@@ -27,7 +27,8 @@ exercises:
   pull_up:
     {signal: elbow, working: small, min_rom: 50, shape: {hand_hi: [0.5, 9], sh_move: [0.4, 9], hand_share: [0, 0.65]}}
   lateral_raise:
-    {signal: hand_h, working: large, scale: 90, min_rom: 40, shape: {hand_share: [0.75, 1], elbow: [110, 180], lean: [0, 30], sh_move: [0, 0.3]}}
+    {signal: hand_h, working: large, scale: 90, min_rom: 25, frac: 0.25,     # small, so that a half raise is seen and gets its cue; LR4 keeps it out of the count
+      shape: {hand_share: [0.75, 1], elbow: [110, 180], lean: [0, 30], sh_move: [0, 0.3]}}
   chest_fly_machine:
     {signal: c_arms, working: small, min_rom: 45, shape: {lean: [0, 20], hand_h: [-0.7, 0.2], hand_move: [0, 0.75], sh_move: [0, 0.55]}}
   squat:
