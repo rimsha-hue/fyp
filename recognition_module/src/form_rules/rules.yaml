@@ -1,79 +1,50 @@
-version: 1
+version: 2
+# One entry per check. Order inside an exercise = priority of its cue.
+#   measure   src/form_rules/grade.py MEASURES            fails    above / below the limit (or outside low..high)
+#   role      range = a miss makes the rep partial; form = a form fault
+#   views     camera views in which the check is judged (shoulder line: front < 25, diagonal 25-60, side > 60 degrees)
+#   from      S = SRS Table 1, G = starting value, D = 95 % of the tune people's reps stay inside, C = moved once to that value
+#             because S or G flagged more than 10 % of their reps
+#   status    logged = in the report only, no cue, never makes a rep invalid
+# NO THRESHOLD IS APPROVED BY A COACH. They say how unusual a rep is among ordinary web clips, not that it is wrong.
 exercise:
-  barbell_biceps_curl:
-    BC1:
-      joint: elbow
-      rep_phase: whole_rep
-      threshold: 45.0        # provisional: was 36.9 on the max; good reps read 20-36 and skeleton jitter pushed single frames past it. Now judged on the 90th percentile
-      cue: Keep elbows by your sides
-      views: [side, front_oblique]
-    BC2:
-      joint: trunk
-      rep_phase: whole_rep
-      threshold: 15.0        # form_rules_for_mudassir.md C3 (was 22.1: a swinging set never failed it)
-      threshold_front: 22.1  # front view: swing seen as torso foreshortening, in equivalent degrees (arccos(min/max torso length))
-      cue: "Don't swing your body"
-      views: [side, front_oblique]
-    BC3:
-      joint: elbow
-      rep_phase: top/bottom
-      threshold_top: 131.12981556604
-      cue: Curl all the way up
-      views: [side, front_oblique]
-    BC4:
-      joint: elbow
-      rep_phase: bottom
-      threshold: 140.0        # bottom of the range: elbow must extend to at least this (guide C4)
-      cue: Lower the bar further
-      views: [side, front_oblique]
-  push_up:
-    PU1:
-      joint: body
-      rep_phase: whole_rep
-      threshold: 150.0        # provisional: was 159.4 on the minimum; now the 10th percentile of the rep must stay above this
-      cue: Keep your body straight
-      views: [side]
-    PU2:
-      joint: elbow
-      rep_phase: bottom
-      threshold: 110.0
-      cue: Lower your chest more
-      views: [side, diagonal]
-    PU3:
-      joint: elbow
-      rep_phase: bottom
-      threshold: 70.0        # provisional [guess]: upper arm vs torso at the bottom; ~45 deg tucked is good, ~90 deg is flared out
-      cue: Tuck your elbows in, do not flare them
-      views: [side, diagonal, front]
   squat:
-    SQ1:
-      joint: knee
-      rep_phase: bottom
-      threshold: 100.0
-      cue: Go a bit lower
-      views: [side, diagonal, front]   # as implemented: the knee angle is measured in any view
-    SQ2:
-      joint: knee
-      rep_phase: bottom
-      threshold: 0.80
-      cue: Push your knees out
-      views: [front]
-    SQ3:
-      joint: trunk
-      rep_phase: bottom
-      threshold: 37.2583353680898
-      cue: Keep your chest up
-      views: [side]
-    SQ4:
-      joint: knee
-      rep_phase: bottom
-      threshold: 0.35        # provisional [guess]: knee ahead of the toe / shin length. 0.05 flagged every rep (measured 0.18-0.49 on one set), so raised; needs calibration
-      cue: Sit back, knees too far past your toes
-      views: [side, diagonal]
-    SQ5:
-      joint: feet
-      rep_phase: whole_rep
-      threshold_low: 0.9     # provisional: measured ~1.1 for a shoulder-width stance (1.2 from the guide flagged it); foot-to-foot / shoulder width
-      threshold_high: 2.8
-      cue: Set your feet about shoulder width
-      views: [front, diagonal]
+    SQ1: {measure: knee_smallest, fails: above, limit: 100, from: S, role: range, views: [side, diagonal, front], cue: Go a bit lower, joints: [knee, hip]}
+    SQ2: {measure: knee_ankle_ratio, fails: below, limit: 0.8, from: G, role: form, views: [front], cue: Push your knees out, joints: [knee]}
+    SQ3: {measure: lean_at_bottom, fails: above, limit: 54.5, from: D, role: form, views: [side], cue: Keep your chest up, joints: [shoulder, hip]}
+    SQ4: {measure: knee_past_toe, fails: above, limit: 0.5, from: C, role: form, views: [side, diagonal], cue: "Sit back, knees too far past your toes", joints: [knee]}
+    SQ5: {measure: stance, low: 0.9, high: 2.8, from: G, role: form, views: [front, diagonal], cue: Set your feet about shoulder width, joints: [ankle]}
+  deadlift:
+    DL1: {measure: hip_largest, fails: below, limit: 119, from: C, role: range, views: [side, diagonal], cue: Stand tall at the top, joints: [hip]}
+    DL2: {measure: hips_before_shoulders, fails: above, limit: 0.64, from: D, role: form, views: [side], cue: Lift chest and hips together, joints: [hip, shoulder]}
+    DL3: {measure: bar_distance, fails: above, limit: 1.25, from: D, role: form, views: [side], cue: Keep the bar close, joints: [wrist]}
+  push_up:
+    PU1: {measure: body_line_p10, fails: below, limit: 138, from: C, role: form, views: [side], cue: Keep your body straight, joints: [hip]}
+    PU2: {measure: elbow_smallest, fails: above, limit: 110, from: S, role: range, views: [side, diagonal], cue: Lower your chest more, joints: [elbow]}
+    PU3: {measure: upper_arm_at_bottom, fails: above, limit: 77.5, from: C, role: form, views: [side, diagonal, front], cue: "Tuck your elbows in, do not flare them", joints: [elbow]}
+  lateral_raise:
+    LR1: {measure: arm_height, fails: above, limit: 120.5, from: C, role: form, views: [diagonal, front], cue: Stop at shoulder height, joints: [elbow, shoulder]}
+    LR2: {measure: sway, fails: above, limit: 20, from: D, role: form, views: [side, diagonal], cue: Keep your body still, joints: [shoulder, hip]}
+    LR3: {measure: arm_difference, fails: above, limit: 37, from: C, role: form, views: [front], cue: Raise both arms evenly, joints: [elbow]}
+  barbell_biceps_curl:
+    BC1: {measure: upper_arm_p90, fails: above, limit: 69.5, from: C, role: form, views: [side, diagonal, front], cue: Keep elbows by your sides, joints: [elbow]}
+    BC2: {measure: curl_sway, fails: above, limit: 38.5, limit_front: 58.5, from: C, role: form, views: [side, diagonal, front], cue: "Don't swing your body", joints: [shoulder, hip]}
+    BC3: {measure: elbow_smallest, fails: above, limit: 86.5, from: D, role: range, views: [side, diagonal, front], cue: Curl all the way up, joints: [elbow]}
+    BC4: {measure: elbow_largest, fails: below, limit: 126, from: C, role: range, views: [side, diagonal, front], cue: Lower the bar further, joints: [elbow]}
+  chest_fly_machine:
+    CF1: {measure: hand_gap_smallest, fails: above, limit: 1.45, from: D, role: range, views: [diagonal, front], cue: Bring your hands together, joints: [wrist]}
+    CF2: {measure: arm_difference, fails: above, limit: 35, from: C, role: form, views: [front], cue: Move both arms evenly, joints: [elbow]}
+  leg_raises:
+    LG1: {measure: knee_p10, fails: below, limit: 114, from: C, role: form, views: [side, diagonal], cue: Keep your legs straight, joints: [knee]}
+    LG2: {measure: leg_smallest, fails: above, limit: 111, from: D, role: range, views: [side, diagonal], cue: Raise your legs higher, joints: [hip]}
+  tricep_dips:
+    TD1: {measure: elbow_smallest, fails: above, limit: 113.5, from: C, role: range, views: [side, diagonal], cue: Lower a little more, joints: [elbow]}
+    TD2: {measure: elbow_largest, fails: below, limit: 123, from: D, role: range, views: [side, diagonal], cue: Straighten your arms, joints: [elbow]}
+  pull_up:
+    PL1: {measure: chin_below_hands, fails: above, limit: 0, from: S, role: range, views: [side, diagonal, front], cue: Pull higher, joints: [elbow]}
+    PL2: {measure: elbow_largest, fails: below, limit: 137, from: D, role: range, views: [side, diagonal, front], cue: Fully straighten your arms, joints: [elbow]}
+    PL3: {measure: hip_range, fails: above, limit: 19, from: D, role: form, views: [side], cue: Avoid swinging, joints: [hip]}
+  tricep_pushdown:
+    TP1: {measure: upper_arm_p90, fails: above, limit: 53, from: D, role: form, views: [side, diagonal], cue: Pin your elbows, joints: [elbow]}
+    TP2: {measure: elbow_largest, fails: below, limit: 135, from: C, role: range, views: [side, diagonal], cue: Fully straighten your arms, joints: [elbow]}
+    TP3: {measure: lean_p90, fails: above, limit: 36.5, from: D, role: form, views: [side], cue: Stand upright, joints: [shoulder, hip]}
