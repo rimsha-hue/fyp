@@ -27,6 +27,8 @@ from urllib.parse import parse_qsl, urlencode
 PUBLIC_PATHS = ("/healthz", "/ws", "/api/recognize")      # reachable in production
 NO_AUTH_PATHS = ("/healthz",)
 STREAM_PATHS = ("/ws", "/ws/demo")
+# With COACH_EXPOSE_DEMO_WS=1 the mobile demo also needs these (JWT query token, same as /ws/demo).
+DEMO_HTTP_PREFIXES = ("/api/curl_report/", "/api/run_log/")
 
 
 def _on(name: str) -> bool:
@@ -160,13 +162,26 @@ class DeployGuard:
         else:
             await send({"type": "websocket.close", "code": 1008})
 
+    def _demo_http_path(self, path: str) -> bool:
+        return self.cfg.expose_demo_ws and path.startswith(DEMO_HTTP_PREFIXES)
+
+    def _path_allowed(self, path: str) -> bool:
+        if path in self.cfg.allowed:
+            return True
+        return self._demo_http_path(path)
+
+    def _path_protected(self, path: str) -> bool:
+        if path in self.cfg.protected:
+            return True
+        return self._demo_http_path(path)
+
     async def __call__(self, scope, receive, send):
         if scope["type"] not in ("http", "websocket"):
             return await self.app(scope, receive, send)
         path = scope.get("path", "")
-        if self.cfg.production and path not in self.cfg.allowed:
+        if self.cfg.production and not self._path_allowed(path):
             return await self._reject(scope, receive, send, 404, "Not Found")
-        if path in self.cfg.protected and (self.cfg.auth_enabled or self.cfg.production):
+        if self._path_protected(path) and (self.cfg.auth_enabled or self.cfg.production):
             token, query = _token_and_clean_query(scope)
             scope = {**scope, "query_string": query}
             if self.cfg.auth_enabled and not await self.verifier.check(token):

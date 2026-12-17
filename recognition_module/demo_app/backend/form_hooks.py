@@ -1,19 +1,20 @@
-"""HOOK for later: form score %, body parts to highlight, form cues.
-
-NOT implemented in this demo. The session calls `FORM_SCORER.score(...)` on
-every prediction and puts the result in the "form" field of the WebSocket
-message (currently always null). The frontend has a matching no-op hook
-(`renderForm` in static/app.js) that would colour bones red and show cues.
-
-To add form scoring later, implement a class with the same `score` signature
-and assign it to FORM_SCORER. Expected return value:
-    {"score": 0-100,
-     "bad_joints": [MediaPipe landmark indices to draw red],
-     "cue": "one short sentence"}
-"""
+"""Feature-gated rule-based form hook for the live demo."""
 from __future__ import annotations
 
+import os
+
 import numpy as np
+
+from src.form_rules.engine import FormRuleEngine
+from src.live.contracts import FormResult
+
+
+def _on(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def form_flag_on() -> bool:
+    return _on("COACH_FORM")
 
 
 class FormScorer:
@@ -23,5 +24,50 @@ class FormScorer:
         (3, 4, T, V, 1) or None; world: latest (33, 3) world landmarks."""
         return None
 
+    def score_rep(self, set_id: int, rep_idx: int, exercise: str | None,
+                  frames: list, recognition_status: str = "ok",
+                  recognition_confidence: float = 1.0) -> dict | None:
+        return None
 
-FORM_SCORER = FormScorer()
+    def score_live(self, set_id: int, exercise: str | None,
+                   frames: list, recognition_status: str = "ok",
+                   recognition_confidence: float = 1.0) -> dict | None:
+        return None
+
+
+class RuleFormScorer(FormScorer):
+    def __init__(self):
+        self.engine = FormRuleEngine()
+
+    def score_rep(self, set_id: int, rep_idx: int, exercise: str | None,
+                  frames: list, recognition_status: str = "ok",
+                  recognition_confidence: float = 1.0) -> dict | None:
+        if exercise not in self.engine.rules:
+            return None
+        rules = self.engine.evaluate_rep(
+            exercise,
+            frames,
+            recognition_status=recognition_status,
+            recognition_confidence=recognition_confidence,
+        )
+        if not rules:
+            return None
+        return FormResult(set_id=set_id, rep_idx=rep_idx, rules=rules).to_json()
+
+    def score_live(self, set_id: int, exercise: str | None,
+                   frames: list, recognition_status: str = "ok",
+                   recognition_confidence: float = 1.0) -> dict | None:
+        if exercise not in self.engine.rules:
+            return None
+        rules = self.engine.evaluate_rep(
+            exercise,
+            frames,
+            recognition_status=recognition_status,
+            recognition_confidence=recognition_confidence,
+        )
+        if not rules:
+            return None
+        return FormResult(set_id=set_id, rep_idx=0, rules=rules).to_json()
+
+
+FORM_SCORER = RuleFormScorer() if _on("COACH_FORM") else FormScorer()

@@ -10,8 +10,9 @@ Taken from the code of release `recognition-v1.1` (2026-12-14). This describes t
 | `/test` | Debug page: no countdown, no rep target, can save a rep trace | on |
 | `COACH_REPS_R3B=1` | **[R3B]** New rep counter. The page must connect to `/ws/demo?reps=r3b` | **off** |
 | `COACH_REPS_GATE=1` | **[GATE] Demo only.** 5-second idle rule; needs R3B too. It **failed** its check on our development clips and is kept as a documented exception. Do not build the app on it | **off** |
+| `COACH_FORM=1` | **[FORM]** Rule-based curl, push-up and squat feedback on heuristic rep completions | **off** |
 
-Without a switch, the page shows the old joint-angle counter, labelled "heuristic". `GET /api/config` tells you what is on: `reps_r3b` (null = off) and `reps_gate` (true/false).
+Without a switch, the page shows the old joint-angle counter, labelled "heuristic". `GET /api/config` tells you what is on: `reps_r3b` (null = off), `reps_gate` (true/false), and `form_rules` (true/false).
 
 ## States of a set (main page)
 
@@ -48,7 +49,7 @@ Without a switch, the page shows the old joint-angle counter, labelled "heuristi
 
 | State | Message | Fields you need |
 |---|---|---|
-| Start to live (every frame) | `frame` | `t`, `phase`, `pose` {`img`, `vis`} or null, `pose_fps`, `full_body`, `angle`, `reps` and `rep_event` (**old counter**), `rep_exercise`, `detect` {`open`, `votes`, `need`, `progress` 0–1} |
+| Start to live (every frame) | `frame` | `t`, `phase`, `pose` {`img`, `vis`} or null, `pose_fps`, `full_body`, `angle`, `reps` and `rep_event` (**old counter**), `form` (`FormResult`, only on a heuristic rep when `COACH_FORM=1`), `rep_exercise`, `detect` {`open`, `votes`, `need`, `progress` 0–1} |
 | Start to live (every 0.5 s) | `pred` → `pred` | `status`: `warming`, `ok`, `not_moving`, `no_body`. With `ok`: `label`, `conf`, `not_sure`, `stable`, `top3`, `probs`, `speed`, `mismatch` (not the chosen exercise). `form` is always null for now |
 | Live, once | `set_open` | `label`, `reps` (show it at once), `movement_to_open_s` |
 | Live, on change **[R3B]** | `reps_new` | `count`, `set_open`, `label` |
@@ -72,4 +73,4 @@ If the connection drops during a set, the server forgets the set. The page recon
 - **R3b settings are frozen.** Please do not change them or add smoothing to the count in the app. They were fixed on trimmed clips (average error 0.97 reps on the clips used to tune it). Live use is not validated.
 - **One exercise per set** in the summary, even if the user did two.
 - The skeleton hides joints the pose model is less than 50 % sure of. This is intended.
-- Form scoring is not built yet.
+- Form scoring is experimental and feature-gated (`COACH_FORM=1`) for curl, push-up and squat. It is not yet connected to R3b rep windows and is not a measured clinical or coaching result.

@@ -36,6 +36,7 @@ def build(sess: Session, summary: dict, nr: TracedLiveReps | None) -> dict:
                                                                          "idle_end", "gate") if k in new},
                                                   "reps": [{"start": r.t_start, "peak": r.t_peak, "end": r.t_end}
                                                            for r in nr.reps()]}},
+        "curl": None if not summary.get("curl") else {k: v for k, v in summary["curl"].items() if k != "type"},
         "predictions": sess.log_preds,
         "frames": {"t": [f[0] for f in sess.log_frames], "old_count": [f[1] for f in sess.log_frames]}})
 

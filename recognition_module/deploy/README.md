@@ -16,8 +16,12 @@ React Native app ──wss://<domain>/ws────────────▶ 
 | `WSS /ws` | yes | live stream: the app contract, `docs/RECOGNITION_API.md` section 7 |
 | `POST /api/recognize` | yes | a whole video, or skeleton frames: section 7 of the same doc |
 | `WSS /ws/demo` | yes | only with `COACH_EXPOSE_DEMO_WS=1`: the demo protocol, the only socket with the R3b rep counter today (`docs/UI_HANDOFF_for_Ali.md`) |
+| `GET /api/curl_report/{name}` | yes | with `COACH_EXPOSE_DEMO_WS=1` and `COACH_FORM=1`: HTML set form report saved at stop (`summary.curl.html`) |
+| `GET /api/run_log/{name}` | yes | with `COACH_EXPOSE_DEMO_WS=1`: run log download when `log: true` on start |
 
 In production (`COACH_ENV=production`) every other path, including the demo pages, returns 404.
+
+WebSocket `/ws/demo` also sends `type: "curl"` live updates and puts the final snapshot on `summary.curl` when `COACH_FORM=1` (curl, squat, push-up).
 
 ## Files
 

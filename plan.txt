@@ -1,0 +1,64 @@
+Detailed implementation plan — bicep curls only
+Goal and current behavior
+Improve curl feedback so it displays all simultaneous issues, only counts form-correct full reps as valid, labels partial reps separately, and provides live analysis plus a downloadable end-of-set report.
+
+Current code indicates:
+
+The exercise recognizer identifies the exercise; view detection is separate. The R3b counter uses time-series features and an angle fallback, not front/side view labels.
+The form engine categorizes views as front, diagonal, or side. Current curl rules allow side and diagonal but exclude front.
+The UI displays only the first failed rule. Also, the legacy session rep counter and the R3b counter are separate from curl form scoring, so a rep can be counted without passing form checks.
+The current run log is a JSON download with counts and timings; it has no curl form metrics or charts.
+Confirmed decisions
+Views: use front-oblique (front + diagonal) and side.
+Counting: valid full reps must achieve full ROM and pass all applicable form checks. Track partial reps separately. Keep full-ROM attempts with form faults in the report, but exclude them from valid reps.
+Unverified reps: R3b fallback-only counts have no individual rep boundaries, so they cannot be form-checked. Show them separately as unverified, not as valid reps.
+Report: display it in the app and provide a downloadable HTML report.
+Form graph: plot measured elbow-angle and trunk-sway values against their thresholds. Do not invent a single 0–100 form score.
+Implementation tasks
+Lock curl assessment to the active set
+
+In target mode, use the selected curl target.
+In auto mode, lock the assessment exercise when the set opens on a stable curl identification.
+Keep assessing curls against that locked identity through later uncertain or incorrect classifier labels.
+Keep recognition diagnostics separate from the form-assessment exercise identity.
+Support the agreed curl views
+
+Map existing front and diagonal estimates to front-oblique; keep side separate.
+Review BC1–BC3 geometry and visibility requirements for each view. Apply checks only where their measurements are meaningful; report unsupported or obscured checks as not assessable rather than reusing a questionable measurement.
+Retain current experimental thresholds unless evaluation justifies changes. Clearly label them as provisional, not coach-certified.
+Show every live curl issue
+
+Update the UI to render all failed applicable checks, not just the first.
+Show a clear not-assessable state when no check can be evaluated.
+Separate interim live cues from finalized rep results so estimates during an unfinished rep are not presented as a final judgment.
+Grade reps before updating valid counts
+
+Align pose frames to each rep’s start, peak, and end, using the individual rep events where available.
+Classify each curl attempt as:
+Valid full: full ROM and all applicable checks pass.
+Partial: detected rep attempt that does not meet full-ROM criteria; retain its form results.
+Form-failed full attempt: full ROM reached, but one or more applicable checks fail.
+Unverified: no individual boundaries or insufficient data to assess it.
+Handle rep recount/replacement events idempotently so they update an existing rep record instead of double-counting it.
+Gate the displayed valid full-rep count on the finalized form result. Keep partial, form-failed, and unverified totals separate.
+Keep the optional five-second gate disabled (COACH_REPS_GATE=0) during this work.
+Track per-rep metrics and create visualizations
+
+Store derived metrics per rep: type, timing/duration, top and bottom elbow angles, ROM, BC1/BC2 measurements, each rule status, and view/assessability.
+Maintain the time-series values needed for a live and end-of-set elbow-angle/ROM graph and trunk-sway graph.
+Show rep-duration history, average duration, and useful fastest/slowest summaries.
+Avoid storing raw video or pose landmarks in the report; use derived metrics to preserve the existing privacy approach.
+Create the live and end-of-set report
+
+Extend the live UI to show valid full reps, partial reps, form-failed attempts, and unverified reps.
+Add charts and a per-rep table with rep type, duration, ROM/angles, and failed checks.
+Add a curl-focused final report screen modeled on the examples’ summary-card, chart, and rep-table layout.
+Provide a self-contained HTML download with the same report data and charts.
+Test and document the behavior
+
+Add focused engine tests for front-oblique and side views, multiple simultaneous failures, and not-assessable cases.
+Add rep-count integration tests for valid full reps, partials, form-failed full attempts, unverified fallback counts, and recounts.
+Verify UI feedback and HTML download with live/sample curl data.
+Confirm squat and push-up behavior remains unchanged and document the curl-specific categories and provisional thresholds.
+Relevant existing code
+The main integration points are engine.py, rules.yaml, session.py, live_reps_r3b.py, rep_trace.py, run_log.py, and the UI in app.js, index.html, and styles.css.
