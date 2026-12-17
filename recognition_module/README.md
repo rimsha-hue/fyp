@@ -157,7 +157,7 @@ See `CITATION.cff`.
 |---|---|---|---|---|---|
 | Squat | SQ1 | Go a bit lower | smallest knee angle > 100° | side, diagonal, front | trial |
 | Squat | SQ2 | Push your knees out | knee distance / ankle distance at the bottom < 0.8 | front | trial |
-| Squat | SQ3 | Keep your chest up | trunk lean at the bottom > 54.5° | side | trial |
+| Squat | SQ3 | Keep your chest up | trunk lean at the bottom > 50° (diagonal 60°), or > 40° and 10° more than your own earlier good reps | side, diagonal | trial |
 | Squat | SQ4 | Sit back, knees too far past your toes | knee ahead of the toe / shin length > 0.35 | side, diagonal | trial |
 | Squat | SQ5 | Set your feet about shoulder width | foot distance / shoulder width outside 0.9-2.1 | front, diagonal | trial |
 | Deadlift | DL1 | Stand tall at the top | largest hip angle < 119° | side, diagonal | active |

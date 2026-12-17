@@ -333,8 +333,8 @@ class StreamRecognizer:
         self.buffer_s = float(sc["buffer_seconds"])
         self.every = float(sc["predict_every_s"])
         # COACH_MAX_INTERP_GAP_S overrides stream.max_interp_gap_s for phone clients that send fewer
-        # frames (a phone's still-photo capture gives ~3-6 fps; with 0.2 s most grid points stay missing).
-        # Not validated: frames further apart than in training are linearly interpolated.
+        # frames (a phone's still-photo capture gives ~3-6 fps; with 0.2 s, the limit until 2026-12-18, most grid points stayed missing).
+        # Frames further apart are linearly interpolated; 0.5 s was checked on held-out clips thinned to 5-6 fps (demo.yaml).
         self.max_gap = float(os.environ.get("COACH_MAX_INTERP_GAP_S") or sc["max_interp_gap_s"])
         self.stable_need = int(sc["stable_votes"])
         nm = sc.get("not_moving") or {}

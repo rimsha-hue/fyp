@@ -166,18 +166,28 @@ class CurlSet:
         name, _ = MAIN[self.exercise]
         return a[:, COL[name if name in COL else f"{name}_{side[0]}"]]
 
+    def _usual(self, recs: list) -> dict:
+        """{(check, view): median of the earlier reps that passed it}, for the checks with `rise`."""
+        out: dict = {}
+        for k in (k for k, c in _rules(self.exercise).items() if "rise" in c):
+            for r in recs:
+                if r["checks"][k]["status"] == "pass":
+                    out.setdefault((k, r["view"]), []).append(r["checks"][k]["value"])
+        return {k: float(np.median(v)) for k, v in out.items()}
+
     def regrade(self) -> None:
         a = self._arr()
         a = a[np.argsort(a[:, 0], kind="stable")]       # frames can arrive out of order
         side = self.side(a)
         recs = []
         for i, (s, p, e, back) in enumerate(self.reps, 1):
-            key = (s, p, e, back, side, self.exercise)
+            usual = self._usual(recs)
+            key = (s, p, e, back, side, self.exercise, tuple(sorted(usual.items())))
             if key in self._graded:
                 recs.append({**self._graded[key], "idx": i})
                 continue
             w = a[(a[:, 0] >= s) & (a[:, 0] <= e)] if len(a) else a
-            g = grade(self.exercise, w, side, COL, _rules(self.exercise), back)
+            g = grade(self.exercise, w, side, COL, _rules(self.exercise), back, usual)
             if self.exercise == CURL and g["view"] in ("front", "diagonal"):
                 g["view"] = "front_oblique"
             if p is None and len(w):
@@ -198,7 +208,7 @@ class CurlSet:
             return []
         a = a[np.searchsorted(a[:, 0], start - 1.0):]
         a = a[np.argsort(a[:, 0], kind="stable")]
-        return grade(self.exercise, a[(a[:, 0] >= start) & (a[:, 0] <= end)], self.side(), COL, rules)["failed"]
+        return grade(self.exercise, a[(a[:, 0] >= start) & (a[:, 0] <= end)], self.side(), COL, rules, usual=self._usual(self.records))["failed"]
 
     def counts(self) -> dict:
         c = {"valid_full": 0, "form_failed": 0, "partial": 0, "unverified": 0}

@@ -18,7 +18,7 @@ exercise:
   squat:
     SQ1: {measure: knee_smallest, fails: above, limit: 100, from: S, role: range, margin: 10, views: [side, diagonal, front], cue: Go a bit lower, joints: [knee, hip], status: trial}
     SQ2: {measure: knee_ankle_ratio, fails: below, limit: 0.8, from: G, role: form, views: [front], cue: Push your knees out, joints: [knee], status: trial}
-    SQ3: {measure: lean_at_bottom, fails: above, limit: 54.5, from: D, role: form, views: [side], cue: Keep your chest up, joints: [shoulder, hip], status: trial}
+    SQ3: {measure: lean_at_bottom, fails: above, limit: 50, limit_diagonal: 60, rise: 10, floor: 40, from: U, role: form, views: [side, diagonal], cue: Keep your chest up, joints: [shoulder, hip], status: trial}     # also fails above 40 when 10 degrees more than the person's own earlier good reps
     SQ4: {measure: knee_past_toe, fails: above, limit: 0.35, from: U, role: form, views: [side, diagonal], cue: "Sit back, knees too far past your toes", joints: [knee], status: trial}
     SQ5: {measure: stance, low: 0.9, high: 2.1, from: U, role: form, views: [front, diagonal], cue: Set your feet about shoulder width, joints: [ankle], status: trial}
   deadlift:

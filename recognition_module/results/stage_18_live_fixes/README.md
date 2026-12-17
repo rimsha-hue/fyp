@@ -75,7 +75,7 @@ check calls wrong. Nobody has judged those reps, so this is a false-alarm estima
 |---|---|---|---|---|---|---|---|
 | Squat | SQ1 | Go a bit lower | smallest knee angle > 100° | side, diagonal, front | trial | 2.1 % | 3 |
 | Squat | SQ2 | Push your knees out | knee distance / ankle distance at the bottom < 0.8 | front | trial | 0 % | 3 |
-| Squat | SQ3 | Keep your chest up | trunk lean at the bottom > 54.5° | side | trial | 5.3 % | 3 |
+| Squat | SQ3 | Keep your chest up | trunk lean at the bottom > 50° (diagonal 60°), or > 40° and 10° more than own earlier good reps (changed on request 2026-12-18; was > 54.5°, side, 5.3 %) | side, diagonal | trial | all folds: side 25 %, diagonal 16 % | - |
 | Squat | SQ4 | Sit back, knees too far past your toes | knee ahead of the toe / shin length > 0.5 | side, diagonal | logged only | 25 % | 3 |
 | Squat | SQ5 | Set your feet about shoulder width | foot distance / shoulder width outside 0.9-2.8 | front, diagonal | trial | 0 % | 3 |
 | Deadlift | DL1 | Stand tall at the top | largest hip angle < 119° | side, diagonal | active | 1.5 % | 8 |

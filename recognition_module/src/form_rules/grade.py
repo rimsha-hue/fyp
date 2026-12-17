@@ -36,6 +36,9 @@ class Rep:
         name, end = MAIN[exercise]
         self.main = self.smooth(name if name in cols else f"{name}_{self.s}")
         v = -self.main if end == "min" else self.main
+        self.ranged = int(np.isfinite(self.main).sum()) >= max(MIN_SAMPLES, MIN_SHARE * self.n)
+        if not self.ranged and exercise == "squat":        # knee hidden (side view, trunk leaning over it): the hip gives the bottom
+            v = -self.smooth(f"c_hip_{self.s}")
         self.work = int(np.nanargmax(v)) if np.isfinite(v).any() else 0       # index of the working position
         v = finite(self.col("view"))
         self.view = view_name(float(np.median(v))) if len(v) else _span_view(median(self.col("span")))
@@ -168,17 +171,20 @@ def limit_of(c: dict, view: str):
     """The limit that applies in this view: a number, or (low, high)."""
     if "low" in c:
         return c["low"], c["high"]
-    return c.get("limit_front", c["limit"]) if view == "front" else c["limit"]
+    return c.get(f"limit_{view}", c["limit"])
 
 
 def shown(limit) -> float | str:
     return f"{limit[0]}-{limit[1]}" if isinstance(limit, tuple) else limit
 
 
-def grade(exercise: str, a: np.ndarray, side: str, cols: dict, rules: dict, returned: tuple | None = None) -> dict:
+def grade(exercise: str, a: np.ndarray, side: str, cols: dict, rules: dict, returned: tuple | None = None,
+          usual: dict | None = None) -> dict:
     """rules = the exercise's block of rules.yaml. -> view, range of motion, every check, rep type.
     returned = (angle where the return ended, own rest angle) from CycleCounter.returned. Without it a check with `own` falls back
-    to the largest angle inside the rep, which also sees the straight arm the rep started from."""
+    to the largest angle inside the rep, which also sees the straight arm the rep started from.
+    usual = {check: the person's usual value in earlier good reps of this set and view}, for checks with `rise`: people differ in
+    how far they lean, so a rep also fails when it is `rise` more than usual and above `floor`."""
     checks = {k: {"status": "not_assessable", "value": None, "threshold": shown(limit_of(c, "")),
                   "logged": c.get("status") == "logged", "trial": c.get("status") == "trial"} for k, c in rules.items()}
     out = {"view": "not_assessable", "side": side, "top": None, "bottom": None, "rom": None, "checks": checks, "failed": [],
@@ -186,16 +192,21 @@ def grade(exercise: str, a: np.ndarray, side: str, cols: dict, rules: dict, retu
     if not len(a):
         return out
     r = Rep(exercise, a, side, cols)
+    if exercise in LEGS and not r.ranged:                  # the person turned during the set: the other leg may be the one in view
+        o = Rep(exercise, a, "right" if side == "left" else "left", cols)
+        if np.isfinite(o.main).sum() > np.isfinite(r.main).sum():
+            r, out["side"] = o, "right" if side == "left" else "left"
     out["view"] = r.view
-    if r.view == "not_assessable" or np.isfinite(r.main).sum() < MIN_SAMPLES or np.isfinite(r.main).sum() < MIN_SHARE * r.n:
+    if r.view == "not_assessable" or not (r.ranged or exercise == "squat"):
         return out
-    lo, hi = float(np.nanmin(r.main)), float(np.nanmax(r.main))
-    out.update(top=round(lo, 1), bottom=round(hi, 1), rom=round(hi - lo, 1))
-    if hi - lo < MIN_MOVEMENT:
-        return out
+    if r.ranged:
+        lo, hi = float(np.nanmin(r.main)), float(np.nanmax(r.main))
+        out.update(top=round(lo, 1), bottom=round(hi, 1), rom=round(hi - lo, 1))
+        if hi - lo < MIN_MOVEMENT:
+            return out
     ranges = []
     for k, c in rules.items():
-        if r.view not in c["views"]:
+        if r.view not in c["views"] or (c["role"] == "range" and not r.ranged):
             continue
         lim = limit_of(c, r.view)
         if "own" in c and returned is not None:
@@ -206,6 +217,9 @@ def grade(exercise: str, a: np.ndarray, side: str, cols: dict, rules: dict, retu
             v = MEASURES[c["measure"]](r)
         if not math.isfinite(v):
             continue
+        u = (usual or {}).get((k, r.view))
+        if "rise" in c and u is not None:
+            lim = round(min(lim, max(c["floor"], u + c["rise"])), 1)
         bad = not lim[0] <= v <= lim[1] if isinstance(lim, tuple) else v > lim if c["fails"] == "above" else v < lim
         checks[k].update(status="fail" if bad else "pass", value=round(v, 2 if abs(v) < 10 else 1), threshold=shown(lim))
         if not checks[k]["logged"]:
@@ -216,7 +230,7 @@ def grade(exercise: str, a: np.ndarray, side: str, cols: dict, rules: dict, retu
                 ranges.append(v <= lim + m if c["fails"] == "above" else v >= lim - m)
     need = [k for k, c in rules.items() if c["role"] == "range" and c.get("status") != "logged"]
     if need and not ranges:
-        out["type"] = "unverified"                         # the range could not be judged, so neither can the rep
+        out["type"] = "form_failed" if out["failed"] else "unverified"       # range not judged: never "valid", but a seen fault counts
     elif not all(ranges):
         out["type"] = "partial"
     else:

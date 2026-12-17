@@ -42,15 +42,16 @@ pose:
   running_mode: IMAGE
   num_poses: 2            # MediaPipe returns up to 2 poses; pose[0] is used (as in training)
   confidence: 0.5         # detection / presence / tracking
-  workers: 2              # landmarker instances (IMAGE mode is stateless per frame)
+  workers: 3              # landmarker instances (IMAGE mode is stateless per frame); on battery 14 fps with 2, 16 with 3
 
 stream:
   buffer_seconds: 3.0     # rolling buffer passed through preprocess_clip
   predict_every_s: 0.5
   vote_size: 5            # majority vote over the last N predictions
   stable_votes: 3         # voted label unchanged this many predictions -> "stable"
-  max_interp_gap_s: 0.2   # grid points between two frames further apart stay missing
-  max_in_flight: 2        # frames being processed at once per connection
+  max_interp_gap_s: 0.5   # grid points between two frames further apart stay missing. 0.2 left most windows empty ("no_body") on a
+                          # laptop on battery (5-6 uneven fps); at 5-6 fps 0.5 gives 89 % right squat windows, 0.2 gives 82 %, full rate 89 %
+  max_in_flight: 3        # frames being processed at once per connection
   # "Not moving" = a RULE, not the model: mean speed of the visible joints over the
   # last window (2 s), in torso lengths per second, measured on the model's
   # normalised joints after a moving average over smooth_frames (removes the
