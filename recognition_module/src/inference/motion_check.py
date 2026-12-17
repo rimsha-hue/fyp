@@ -1,0 +1,42 @@
+"""Second opinion on the model's label from what the model cannot see (Stage 18).
+
+The model's input is centred on the hips. Two things are therefore invisible to it:
+  - whether the body moves past the hands (pull-up) or the hands past the body (overhead press, lat pulldown). Both look like
+    "hands above the head come closer and go away again". Overhead press and pulldown are not among the 10 classes, so without
+    this check they are called pull_up;
+  - movements outside the 10 classes in general: the model always answers with one of its 10 labels.
+
+`check` gets the label of one window and the shape of the same window (src/live/rep_shape.shape). It can keep the label, swap
+squat <-> deadlift, or contradict it (the caller then reports "not sure"). It never invents another exercise. Features that are
+not visible are no evidence. Limits: tuned on people of folds 0-2, results/stage_18_live_fixes/README.md.
+"""
+from __future__ import annotations
+
+PULL_UP, SQUAT, DEADLIFT, PUSH_UP = "pull_up", "squat", "deadlift", "push_up"
+
+OVERHEAD = "hands move, body does not: overhead press or pulldown, not a pull-up"
+LIMITS = {
+    "pull_up_hand_share": 0.68,       # more than this share of the movement is done by the hands ...
+    "pull_up_hand_move": 0.5,         # ... and they really move (trunk lengths)
+    "deadlift_hand_h": -0.75,         # deadlift: hands hang at least this far below the shoulders (trunk lengths)
+    "deadlift_lean": 35.0,            # ... and the trunk leans at least this far forward at the bottom
+    "squat_lean": 75.0,               # squat: trunk never this far forward while ...
+    "squat_hand_h": -0.95,            # ... the arms hang straight down
+    "leg_work": 45.0,                 # hips or knees bend at least this much: a squat or a deadlift is really going on
+    "push_up_lean": 40.0,             # push-up: the trunk is not upright
+}
+
+
+def check(label: str, f: dict) -> tuple:
+    """-> (label, reason). reason "" = nothing speaks against the label. label None = contradicted."""
+    L = LIMITS
+    if label == PULL_UP and f["hand_share"] > L["pull_up_hand_share"] and f["hand_move"] > L["pull_up_hand_move"]:
+        return None, OVERHEAD
+    if label == DEADLIFT and f["hip_rom"] > L["leg_work"] and f["knee_rom"] > L["leg_work"]:
+        if f["hand_h"] > L["deadlift_hand_h"] or f["lean_max"] < L["deadlift_lean"]:
+            return SQUAT, "hands are up or the trunk is upright: squat, not deadlift"
+    if label == SQUAT and f["hip_rom"] > L["leg_work"] and f["lean_max"] > L["squat_lean"] and f["hand_h"] < L["squat_hand_h"]:
+        return DEADLIFT, "trunk bent over with hanging arms: deadlift, not squat"
+    if label == PUSH_UP and f["lean_max"] < L["push_up_lean"]:
+        return None, "the body is upright: not a push-up"
+    return label, ""

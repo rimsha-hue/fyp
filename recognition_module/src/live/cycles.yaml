@@ -1,0 +1,38 @@
+version: 1
+# signal   column of src/form_rules/measures.py ("elbow" = elbow_l and elbow_r); working = is the value small or large in the
+#          working position; scale = factor for signals that are not degrees
+# min_rom  degrees the joint must travel, there and back: just under the smallest 1-3 % of real reps of the tune people.
+#          Standing still moves a joint by a few degrees, walking swings the elbow by about 20
+# shape    what a rep must look like: [lowest, highest] of features of src/live/rep_shape.py. Wide limits: about 98 % of the real
+#          reps of the tune people pass each one. A feature that is not visible is skipped
+defaults:
+  frac: 0.5               # a rep is at least this share of the set's usual rep
+  back: 0.6               # the return must cover this share of the way
+  edge: 0.6               # a last rep cut off by the end of the recording: at least this share of a usual rep,
+  edge_back: 0.1          #   and this share of the way back
+  both_bonus: 0
+  # walking up to the camera is not a rep: body size (ratio) and body centre (trunk lengths) at the start against the end
+  max_size: 1.6
+  max_shift: 1.2
+  size_and_shift: [1.25, 0.4]
+exercises:
+  barbell_biceps_curl:
+    {signal: elbow, working: small, min_rom: 35, shape: {hand_share: [0.55, 1], sh_move: [0, 1], lean: [0, 35], upper_max: [0, 90]}}
+  tricep_pushdown:
+    {signal: elbow, working: large, min_rom: 32, shape: {hand_share: [0.55, 1], sh_move: [0, 1], lean: [0, 40], hand_h: [-9, 0]}}
+  push_up:
+    {signal: c_elbow, working: small, min_rom: 30, shape: {lean: [60, 180], sh_move: [0.35, 9], hand_share: [0, 0.5]}}
+  tricep_dips:
+    {signal: elbow, working: small, min_rom: 22, shape: {hand_h: [-9, -0.2], sh_move: [0.4, 9], hand_share: [0, 0.55], lean: [0, 80]}}
+  pull_up:
+    {signal: elbow, working: small, min_rom: 50, shape: {hand_hi: [0.5, 9], sh_move: [0.4, 9], hand_share: [0, 0.65]}}
+  lateral_raise:
+    {signal: hand_h, working: large, scale: 90, min_rom: 40, shape: {hand_share: [0.75, 1], elbow: [110, 180], lean: [0, 30], sh_move: [0, 0.3]}}
+  chest_fly_machine:
+    {signal: c_arms, working: small, min_rom: 45, shape: {lean: [0, 20], hand_h: [-0.7, 0.2], hand_move: [0, 0.75], sh_move: [0, 0.55]}}
+  squat:
+    {signal: c_hip, working: small, min_rom: 45, shape: {sh_move: [0.15, 9], hip_move: [0.15, 9], hand_share: [0.2, 0.62], lean: [0, 57], knee_rom: [24, 180]}}
+  deadlift:
+    {signal: lean, working: large, min_rom: 25, shape: {sh_move: [0.9, 9], lean_max: [45, 180], hand_h: [-9, -0.85], hand_share: [0, 0.65]}}
+  leg_raises:
+    {signal: c_hip, working: small, min_rom: 45, shape: {sh_move: [0, 0.3]}}
