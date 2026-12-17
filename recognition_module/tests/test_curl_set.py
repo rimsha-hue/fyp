@@ -148,3 +148,54 @@ def test_curl_front_view_swing_and_split_range_checks():
         hi.rows[i] = (r[0],) + tuple(min(x, 120) if k < 2 else x for k, x in enumerate(r[1:3])) + r[3:]   # never extends past 120
     hi.set_reps([(0, None, 2)])
     assert hi.records[0]["failed"] == ["BC4"]
+
+
+def _spike(cs, col, value, every=None, at=None):
+    for i, r in enumerate(cs.rows):
+        row = list(r) + [NAN] * (22 - len(r))
+        if (at is not None and i == at) or (every and i % every == 0):
+            row[col] = value
+        cs.rows[i] = tuple(row)
+
+
+def test_bc1_judged_on_percentile_not_single_frame():
+    cs = build(drift=(10, 10, 10, 10))
+    _spike(cs, 3, 90.0, at=5)
+    _spike(cs, 4, 90.0, at=5)
+    cs.set_reps([(0, None, 2)])
+    assert cs.records[0]["checks"]["BC1"]["status"] == "pass"          # one jittery frame
+    cs2 = build(drift=(10, 10, 10, 10))
+    _spike(cs2, 3, 60.0, every=2)
+    _spike(cs2, 4, 60.0, every=2)
+    cs2.set_reps([(0, None, 2)])
+    assert cs2.records[0]["checks"]["BC1"]["status"] == "fail"         # sustained drift
+
+
+def test_pu1_judged_on_percentile_not_single_frame():
+    reps = [(0, 2)]
+    cs = rows_for("push_up", reps, low=(80,), extra=((0, 0, 170),))
+    _spike(cs, 12, 100.0, at=5)
+    _spike(cs, 13, 100.0, at=5)
+    cs.set_reps([(0, None, 2)])
+    assert cs.records[0]["checks"]["PU1"]["status"] == "pass"
+    cs2 = rows_for("push_up", reps, low=(80,), extra=((0, 0, 170),))
+    _spike(cs2, 12, 140.0, every=2)
+    _spike(cs2, 13, 140.0, every=2)
+    cs2.set_reps([(0, None, 2)])
+    assert cs2.records[0]["checks"]["PU1"]["status"] == "fail"
+
+
+def test_reps_before_set_open_are_not_counted(monkeypatch):
+    from types import SimpleNamespace
+    from demo_app.backend.session import Session
+    monkeypatch.setenv("COACH_FORM", "1")
+    s = object.__new__(Session)
+    s.mode, s.target, s.locked, s.set_id, s.go_t = "target", "barbell_biceps_curl", None, 1, 0.0
+    s.curl, s.curl_old, s.curl_sent = build(), [], None
+    s.detection = SimpleNamespace(open_t=3.0)
+    reps = [(0, None, 2), (2, None, 4), (4, None, 6)]
+    m = s.curl_message(reps, final_count=5, force=True)               # 3 graded + 2 fallback; rep 1 ended before open
+    assert len(m["reps"]) == 2 and m["reps"][0]["start"] == 2
+    assert m["counts"]["unverified"] == 2                              # 5 - 1 excluded - 2 graded
+    s.detection = SimpleNamespace(open_t=None)
+    assert len(s.curl_message(reps, final_count=3, force=True)["reps"]) == 3
