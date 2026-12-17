@@ -160,8 +160,10 @@ def shown(limit) -> float | str:
     return f"{limit[0]}-{limit[1]}" if isinstance(limit, tuple) else limit
 
 
-def grade(exercise: str, a: np.ndarray, side: str, cols: dict, rules: dict) -> dict:
-    """rules = the exercise's block of rules.yaml. -> view, range of motion, every check, rep type."""
+def grade(exercise: str, a: np.ndarray, side: str, cols: dict, rules: dict, returned: tuple | None = None) -> dict:
+    """rules = the exercise's block of rules.yaml. -> view, range of motion, every check, rep type.
+    returned = (angle where the return ended, own rest angle) from CycleCounter.returned. Without it a check with `own` falls back
+    to the largest angle inside the rep, which also sees the straight arm the rep started from."""
     checks = {k: {"status": "not_assessable", "value": None, "threshold": shown(limit_of(c, "")),
                   "logged": c.get("status") == "logged", "trial": c.get("status") == "trial"} for k, c in rules.items()}
     out = {"view": "not_assessable", "side": side, "top": None, "bottom": None, "rom": None, "checks": checks, "failed": [],
@@ -180,10 +182,15 @@ def grade(exercise: str, a: np.ndarray, side: str, cols: dict, rules: dict) -> d
     for k, c in rules.items():
         if r.view not in c["views"]:
             continue
-        v = MEASURES[c["measure"]](r)
+        lim = limit_of(c, r.view)
+        if "own" in c and returned is not None:
+            v, own = returned
+            lim = round(max(lim, own - c["own"]), 1)
+            checks[k]["own"] = round(own, 1)
+        else:
+            v = MEASURES[c["measure"]](r)
         if not math.isfinite(v):
             continue
-        lim = limit_of(c, r.view)
         bad = not lim[0] <= v <= lim[1] if isinstance(lim, tuple) else v > lim if c["fails"] == "above" else v < lim
         checks[k].update(status="fail" if bad else "pass", value=round(v, 2 if abs(v) < 10 else 1), threshold=shown(lim))
         if not checks[k]["logged"]:

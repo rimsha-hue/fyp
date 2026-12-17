@@ -71,6 +71,7 @@ def parse_threshold(v) -> float:
 class Session:
     cycles: dict = {}                 # exercise -> CycleCounter; empty = the earlier counters
     cycles_on = False
+    low_t = 0.0
 
     def __init__(self, rec: Recognizer):
         self.rec = rec
@@ -182,7 +183,8 @@ class Session:
         if self.curl.exercise != self.assess_exercise():
             self.curl.exercise, self.curl._sig = self.assess_exercise(), None
         self.curl.arm = c.arm
-        whole = [(r.start, r.peak, r.end) for r in c.reps if not r.cut]
+        whole = [(r.start, r.peak, r.end, c.returned(r)) for r in c.reps if not r.cut]
+        self.low_t = c.reps[-1].t_low if c.reps else 0.0
         return self.curl.set_reps(whole, c.count if c.count > len(whole) else None)
 
     def reps_state(self, final: bool = False) -> dict:
@@ -212,7 +214,8 @@ class Session:
         """At most one cue per rep: the failed check with the highest priority, not the same one twice within 5 s."""
         while self.cued_rep < len(self.curl.records):
             r = self.curl.records[self.cued_rep]
-            if t < r["end"] + SETTLED_S:
+            last = self.cued_rep == len(self.curl.records) - 1
+            if t < max(r["end"], self.low_t if last else 0.0) + SETTLED_S:      # the arm may still be on its way down
                 return None
             self.cued_rep += 1
             cue = cue_of(r, _load_rules()["exercise"][self.curl.exercise])

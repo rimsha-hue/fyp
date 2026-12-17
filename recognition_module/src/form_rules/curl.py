@@ -133,7 +133,8 @@ class CurlSet:
 
     def set_reps(self, reps: list, final_count: int | None = None) -> bool:
         """Replace the rep list (recounts/replacements overwrite, never add). True if anything changed."""
-        reps = [(float(s), None if p is None else float(p), float(e)) for s, p, e in reps]
+        # a rep may carry a 4th value: CycleCounter.returned, where its return ended
+        reps = [(float(r[0]), None if r[1] is None else float(r[1]), float(r[2]), r[3] if len(r) > 3 else None) for r in reps]
         sig = (tuple(reps), final_count, len(self.rows) if final_count is not None else 0, self.arm, self.exercise)
         if sig == self._sig:
             return False
@@ -165,13 +166,13 @@ class CurlSet:
         a = a[np.argsort(a[:, 0], kind="stable")]       # frames can arrive out of order
         side = self.side(a)
         recs = []
-        for i, (s, p, e) in enumerate(self.reps, 1):
-            key = (s, p, e, side, self.exercise)
+        for i, (s, p, e, back) in enumerate(self.reps, 1):
+            key = (s, p, e, back, side, self.exercise)
             if key in self._graded:
                 recs.append({**self._graded[key], "idx": i})
                 continue
             w = a[(a[:, 0] >= s) & (a[:, 0] <= e)] if len(a) else a
-            g = grade(self.exercise, w, side, COL, _rules(self.exercise))
+            g = grade(self.exercise, w, side, COL, _rules(self.exercise), back)
             if self.exercise == CURL and g["view"] in ("front", "diagonal"):
                 g["view"] = "front_oblique"
             if p is None and len(w):
@@ -219,6 +220,13 @@ class CurlSet:
                "info": {**describe(self.exercise, rules), "cues": cues, "provisional": True,
                         "trial": [k for k, v in rules.items() if v.get("status") == "trial"],
                         "logged": [k for k, v in rules.items() if v.get("status") == "logged"]}}
+        own = {k for k, v in rules.items() if "own" in v}
+        if self.records and out["info"]["main_lines"]:         # the line this set was judged by, not the general one
+            for line in out["info"]["main_lines"]:
+                for k in own:
+                    th = self.records[-1]["checks"][k]["threshold"]
+                    if line["label"] == cues[k].lower() and isinstance(th, (int, float)):
+                        line["v"] = th
         if with_series:
             out["series"] = self.series()
         return out

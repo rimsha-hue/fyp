@@ -53,7 +53,8 @@ def render(c: dict, meta: dict | None = None) -> str:
     rows = []
     for r in c["reps"]:
         trial = set(info.get("trial", []))
-        failed = ", ".join(cue.get(k, k) + (" (trial)" if k in trial else "") for k in r.get("failed", [])) or ("-" if r["type"] != "unverified" else "not enough data")
+        short = {k: f" ({v['value']:.0f}\u00b0, your straight arm {v['own']:.0f}\u00b0)" for k, v in r["checks"].items() if v.get("own")}
+        failed = ", ".join(cue.get(k, k) + short.get(k, "") + (" (trial)" if k in trial else "") for k in r.get("failed", [])) or ("-" if r["type"] != "unverified" else "not enough data")
         na = [k for k, v in r["checks"].items() if v["status"] == "not_assessable"]
         noted = [cue.get(k, k) for k, v in r["checks"].items() if v.get("logged") and v["status"] == "fail"]
         if noted:
@@ -75,7 +76,7 @@ def render(c: dict, meta: dict | None = None) -> str:
 th,td{{border-bottom:1px solid #e1e5ec;padding:4px 6px;text-align:left}}tr.valid_full td:nth-child(2){{color:#2e9e5b;font-weight:600}}
 tr.form_failed td:nth-child(2){{color:#d98a00;font-weight:600}}tr.partial td:nth-child(2){{color:#7a869a;font-weight:600}}</style></head><body>
 <h1>{info["title"]} set report</h1><p class=m>{html.escape(when)}. Thresholds are provisional experimental values, not coach-certified: {info["rules"]}.
-Valid reps reach the depth/range limit and pass every assessable check; a rep that misses it by more than 10 degrees is a half rep and is not counted. Derived numbers only; no video or landmarks are stored.</p>
+Valid reps reach the depth/range limit and pass every assessable check; a rep that misses it by more than 10 degrees is a half rep and is not counted. Lowering is judged against your own straight arm in this set. Derived numbers only; no video or landmarks are stored.</p>
 <div class=cards>{cards}</div>{elbow}{lean}
 <h3>Reps</h3><table><tr><th>#</th><th>Type</th><th>Duration (s)</th><th>Min / max joint angle (&deg;)</th><th>ROM (&deg;)</th><th>Failed checks</th><th>View</th><th>Not assessable</th></tr>{"".join(rows)}</table>
 </body></html>"""

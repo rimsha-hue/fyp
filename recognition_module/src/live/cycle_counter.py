@@ -56,6 +56,9 @@ class Rep:
     end: float
     rise: float                           # degrees from rest to the working position
     fall: float                           # degrees back
+    top: float = 0.0                      # signal at the working position
+    t_low: float = 0.0                    # last time the return went further
+    rest: float | None = None             # rest position of this person so far in the set (signal)
     cut: bool = False                     # the recording starts or ends inside this rep
     side: str = ""
     ok: bool = True
@@ -97,7 +100,7 @@ class Cycle:
                 self.hi, self.t_hi = v, t
             rise = self.hi - self.lo
             if self.hi - v >= max(self.thr(), self.back * rise):
-                self.reps.append(Rep(self.t_lo, self.t_hi, t, rise, self.hi - v))
+                self.reps.append(Rep(self.t_lo, self.t_hi, t, rise, self.hi - v, top=self.hi, t_low=t))
                 self.sizes.append(rise)
                 self.state, self.lo, self.t_lo, self.end_v = "down", v, t, v
                 return True
@@ -106,7 +109,9 @@ class Cycle:
         r = self.reps[-1]
         if v < self.end_v - REST * self.thr():            # a slow drift while resting does not make the rep longer
             self.end_v, r.end = v, t
-        r.fall = max(r.fall, self.hi - v)
+        if r.top - v > r.fall:
+            r.t_low = t if r.top - v > r.fall + 0.5 else r.t_low
+            r.fall = r.top - v
         self._rest(t, v)
         return False
 
@@ -152,6 +157,8 @@ class _Track:
         self.med: deque = deque(maxlen=self.k)
         self.raw_t = self.raw_v = None
         self.lo = self.hi = None
+        self.seen_v: list = []                           # the signal so far, for the person's own rest position
+        self.rested = 0
 
     def add(self, row) -> None:
         self.total += 1
@@ -183,7 +190,15 @@ class _Track:
         y = sum(self.med) / len(self.med)
         self.lo = y if self.lo is None else min(self.lo, y)
         self.hi = y if self.hi is None else max(self.hi, y)
+        self.seen_v.append(y)
+        reps = self.cycle.reps
+        n, low = len(reps), reps[-1].t_low if reps else None
         self.cycle.add(t - (2 + (self.k - 1) / 2) * GRID, y)     # both filters look back: give the sample its true time
+
+        reps = self.cycle.reps
+        if reps and (len(reps) != n or reps[-1].t_low != low):
+            # 5 % point, not the extreme: one bad frame must not set the standard for the whole set
+            reps[-1].rest = float(np.percentile(self.seen_v, 5))
 
     def share(self) -> float:
         return self.seen / max(self.total, 1)
@@ -277,6 +292,13 @@ class CycleCounter:
     @property
     def count(self) -> int:
         return len(self.reps)
+
+    def returned(self, r: Rep) -> tuple | None:
+        """(where the return of this rep ended, this person's own rest position), in the units of the joint angle."""
+        if r.rest is None:
+            return None
+        k = self.track().sign
+        return float(round((r.top - r.fall) / k)), float(round(r.rest / k))
 
     @property
     def arm(self) -> str | None:

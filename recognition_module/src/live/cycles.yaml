@@ -6,8 +6,8 @@ version: 1
 # shape    what a rep must look like: [lowest, highest] of features of src/live/rep_shape.py. Wide limits: about 98 % of the real
 #          reps of the tune people pass each one. A feature that is not visible is skipped
 defaults:
-  frac: 0.5               # a rep is at least this share of the set's usual rep
-  back: 0.6               # the return must cover this share of the way
+  frac: 0.4               # a rep is at least this share of the set's usual rep
+  back: 0.4               # the return must cover this share of the way
   edge: 0.6               # a last rep cut off by the end of the recording: at least this share of a usual rep,
   edge_back: 0.1          #   and this share of the way back
   both_bonus: 0

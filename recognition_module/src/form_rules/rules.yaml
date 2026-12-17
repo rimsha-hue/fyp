@@ -3,6 +3,8 @@ version: 2
 #   measure   src/form_rules/grade.py MEASURES            fails    above / below the limit (or outside low..high)
 #   role      range = missed by more than `margin`: a half rep, which is not counted; by less: counted, with the cue as a form
 #             fault; form = a form fault
+#   own       the return is also judged against this person's own straight arm in the same set: more than `own` degrees short
+#             fails. 95 % of ordinary curls end within 8 degrees of it, 98 % within 12 (stage_18 README)
 #   views     camera views in which the check is judged (shoulder line: front < 25, diagonal 25-60, side > 60 degrees)
 #   from      S = SRS Table 1, G = starting value, D = 95 % of the tune people's reps stay inside, C = moved once to that value
 #             because S or G flagged more than 10 % of their reps
@@ -34,7 +36,7 @@ exercise:
     BC1: {measure: upper_arm_p90, fails: above, limit: 69.5, from: C, role: form, views: [side, diagonal, front], cue: Keep elbows by your sides, joints: [elbow]}
     BC2: {measure: curl_sway, fails: above, limit: 38.5, limit_front: 58.5, from: C, role: form, views: [side, diagonal, front], cue: "Don't swing your body", joints: [shoulder, hip]}
     BC3: {measure: elbow_smallest, fails: above, limit: 86.5, from: D, role: range, margin: 10, views: [side, diagonal, front], cue: Curl all the way up, joints: [elbow]}
-    BC4: {measure: elbow_largest, fails: below, limit: 126, from: C, role: range, margin: 10, views: [side, diagonal, front], cue: Lower the bar further, joints: [elbow]}
+    BC4: {measure: elbow_largest, fails: below, limit: 126, own: 15, from: C, role: range, margin: 10, views: [side, diagonal, front], cue: Lower the bar further, joints: [elbow]}
   chest_fly_machine:
     CF1: {measure: hand_gap_smallest, fails: above, limit: 1.45, from: D, role: range, views: [diagonal, front], cue: Bring your hands together, joints: [wrist]}
     CF2: {measure: arm_difference, fails: above, limit: 35, from: C, role: form, views: [front], cue: Move both arms evenly, joints: [elbow]}
@@ -43,10 +45,10 @@ exercise:
     LG2: {measure: leg_smallest, fails: above, limit: 111, from: D, role: range, margin: 10, views: [side, diagonal], cue: Raise your legs higher, joints: [hip], status: logged}     # flagged 38 % of the reps of new people
   tricep_dips:
     TD1: {measure: elbow_smallest, fails: above, limit: 113.5, from: C, role: range, margin: 10, views: [side, diagonal], cue: Lower a little more, joints: [elbow], status: trial}
-    TD2: {measure: elbow_largest, fails: below, limit: 123, from: D, role: range, margin: 10, views: [side, diagonal], cue: Straighten your arms, joints: [elbow], status: trial}
+    TD2: {measure: elbow_largest, fails: below, limit: 123, own: 15, from: D, role: range, margin: 10, views: [side, diagonal], cue: Straighten your arms, joints: [elbow], status: trial}
   pull_up:
     PL1: {measure: chin_below_hands, fails: above, limit: 0, from: S, role: range, views: [side, diagonal, front], cue: Pull higher, joints: [elbow], status: trial}
-    PL2: {measure: elbow_largest, fails: below, limit: 137, from: D, role: range, margin: 10, views: [side, diagonal, front], cue: Fully straighten your arms, joints: [elbow], status: trial}
+    PL2: {measure: elbow_largest, fails: below, limit: 137, own: 15, from: D, role: range, margin: 10, views: [side, diagonal, front], cue: Fully straighten your arms, joints: [elbow], status: trial}
     PL3: {measure: hip_range, fails: above, limit: 19, from: D, role: form, views: [side], cue: Avoid swinging, joints: [hip], status: logged}     # no reps to test on
   tricep_pushdown:
     TP1: {measure: upper_arm_p90, fails: above, limit: 53, from: D, role: form, views: [side, diagonal], cue: Pin your elbows, joints: [elbow], status: logged}     # flagged 28 % of the reps of new people

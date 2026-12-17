@@ -131,3 +131,17 @@ than one person. Scripts as run: `research_record/code/stage_18/`.
 **Margin, chosen after seeing this person's log:** a range check missed by up to 10 degrees counts and gives the cue, more is a half rep.
 In that log the half curls stopped at 103-122 degrees and the full ones at 84-91 (limit 86.5). Ordinary dev reps called half: 0-2 %
 at 30 fps, 0-6 % at 7 fps. The percentages in table C were measured before the window and arm change.
+
+## Second live test, 2026-12-18: arms not brought all the way down
+
+The last returns of the set ended at about 119, 154, 144 and 154 degrees, the same person's straight arm reads 170-178. None was flagged:
+the limit was one number for everybody (126), it also saw the straight arm the rep had *started* from, and the 119 degree dip was
+merged with the next curl.
+
+- **Own straight arm.** BC4, TD2 and PL2 judge where the return of each rep ends against the 95 % point of this person's elbow angle so
+  far in the set: more than 15 degrees short = cue, more than 25 = half rep, not counted. The old limits stay as a floor.
+- The 15 comes from 418 ordinary dev curls (all folds): 95 % end within 8 degrees of the own straight arm, 98 % within 12.
+- **Splitting.** `frac` 0.5 -> 0.4 and `back` 0.6 -> 0.4, so that a half-lowered arm ends a rep. Trimmed clips: tune 0.75 -> 0.77, check
+  0.74 -> 0.71; live rules on the check part 0.92 -> 0.90. The check part has been looked at several times by now.
+- Ordinary reps flagged for not lowering: curl 5 %, pull-up 5 %, dips 5 %; not counted: 1-3 %.
+- The set above, replayed from its log (5 values per second): 113, 148 and 140 not counted, 153 counted with the cue.

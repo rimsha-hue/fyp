@@ -186,5 +186,8 @@ See `CITATION.cff`.
 | Pushdown | TP2 | Fully straighten your arms | largest elbow angle < 135° | side, diagonal | active |
 | Pushdown | TP3 | Stand upright | trunk lean > 36.5° | side | logged only |
 
+BC4, TD2 and PL2 are also judged against the person's own straight arm in the set: more than 15° short gives the cue, more than 25° short
+is a half rep.
+
 Views by the angle of the shoulder line: front below 25°, diagonal 25-60°, side above 60°. A check in another view, or with hidden
 joints, is "not assessable" and is skipped. "Trial" = tested on fewer than 8 new people; "logged only" = in the report, never a cue.

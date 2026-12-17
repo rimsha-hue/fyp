@@ -330,3 +330,39 @@ def test_the_run_log_is_written_without_the_r3b_counter():
     summ = {"exercise": None, "seconds": 1.0, "detection": {}, "reps": 1, "reps_new": {"count": 1, "final": True}, "curl": None}
     doc = run_log.build(s, summ, None)
     assert doc["count"] == 1 and doc["reps"]["r3b"] is None
+
+
+# ---------------------------------------------------------------- second live test: arms not brought all the way down
+def _curls(lows, fps=15, straight=173.0, top=62.0):
+    """Curls whose returns end at the given elbow angles. -> CurlSet graded as in a live session"""
+    c, s = CycleCounter("barbell_biceps_curl"), CurlSet()
+    points = [(0.0, straight), (1.0, straight)]
+    for low in lows:
+        t = points[-1][0]
+        points += [(t + 0.8, top), (t + 1.7, low), (t + 1.9, low)]
+    T, A = zip(*points)
+    for i in range(int(T[-1] * fps) + 1):
+        W, I, V = body(elbow=float(np.interp(i / fps, T, A)))
+        c.add(s.add_frame(i / fps, True, W, V, I, 1.0))
+    s.arm = c.arm
+    s.set_reps([(r.start, r.peak, r.end, c.returned(r)) for r in c.reps])
+    return s
+
+
+@pytest.mark.parametrize("fps", [8, 15, 30])
+def test_each_lowering_is_judged_against_the_persons_own_straight_arm(fps):
+    s = _curls([172, 170, 152, 173, 140, 171], fps)
+    assert [r["type"] for r in s.records] == ["valid_full", "valid_full", "form_failed", "valid_full", "partial", "valid_full"]
+    for i in (2, 4):
+        c = s.records[i]["checks"]["BC4"]
+        assert s.records[i]["failed"] == ["BC4"] and abs(c["own"] - 173) <= 3 and c["value"] < c["threshold"]
+
+
+def test_an_arm_that_never_gets_quite_straight_for_the_camera_is_not_flagged():
+    s = _curls([150, 148, 151, 149], straight=152.0)                           # MediaPipe reads some straight arms as 150
+    assert [r["type"] for r in s.records] == ["valid_full"] * 4
+
+
+def test_a_half_lowered_arm_between_two_curls_is_a_rep_of_its_own():
+    s = _curls([172, 119, 172])                                                # was merged with the next curl into one long rep
+    assert [r["type"] for r in s.records] == ["valid_full", "partial", "valid_full"]

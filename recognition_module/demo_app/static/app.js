@@ -517,7 +517,7 @@ function onCurl(m) {
   $("curl-counts").innerHTML = `<b>${c.valid_full}</b> clean &middot; <b>${c.form_failed}</b> form fault &middot; ` +
     `<b>${c.partial}</b> half (not counted)` + (c.unverified ? ` &middot; <b>${c.unverified}</b> not checked` : "");
   const last = m.reps.slice(-4).reverse().map(r => {
-    const why = (r.failed || []).map(k => m.info.cues[k] || k).join(", ");
+    const why = (r.failed || []).map(k => (m.info.cues[k] || k) + (r.checks[k].own ? ` (${Math.round(r.checks[k].value)}°, your straight arm ${Math.round(r.checks[k].own)}°)` : "")).join(", ");
     return `<li class="${r.type}">#${r.idx} ${CURL_LABEL[r.type]} &middot; ${r.duration}s` +
       `${r.rom != null ? ` &middot; ROM ${r.rom}&deg;` : ""}${why ? ` &middot; ${why}` : ""}</li>`;
   }).join("");
