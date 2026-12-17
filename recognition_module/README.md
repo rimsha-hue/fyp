@@ -166,6 +166,7 @@ See `CITATION.cff`.
 | Push-up | PU1 | Keep your body straight | shoulder-hip-ankle angle < 138° | side | trial |
 | Push-up | PU2 | Lower your chest more | smallest elbow angle > 90° | side, diagonal | trial |
 | Push-up | PU3 | Tuck your elbows in, do not flare them | upper arm to trunk at the bottom > 60° | side, diagonal, front | trial |
+| Lateral raise | LR4 | Raise your arms to shoulder height | hands more than 0.2 trunk lengths below the shoulders at the top; more than 0.3 = half rep | side, diagonal, front | trial |
 | Lateral raise | LR1 | Stop at shoulder height | upper arm to trunk at the top > 120.5° | diagonal, front | trial |
 | Lateral raise | LR2 | Keep your body still | change of the trunk lean > 20° | side, diagonal | trial |
 | Lateral raise | LR3 | Raise both arms evenly | left-right difference of the upper arms > 37° | front | trial |

@@ -132,6 +132,7 @@ MEASURES = {
     "leg_smallest": lambda r: r.pc(r.near("leg"), 5),
     "upper_arm_p90": lambda r: r.pc(r.near("upper"), 90),
     "upper_arm_at_bottom": lambda r: r.at_work(r.smooth(f"flare_{r.s}")),
+    "hand_height_at_top": lambda r: r.at_work(r.smooth("hand_h")),
     "arm_height": lambda r: r.at_work(_both(r, "upper")),
     "arm_difference": lambda r: _diff(r, "upper"),
     "lean_at_bottom": lambda r: r.at_work(r.smooth("lean")),
@@ -150,7 +151,7 @@ MEASURES = {
 
 
 # measures that are final as soon as the movement turns back from its working position
-AT_PEAK = {"knee_smallest", "leg_smallest", "lean_at_bottom", "knee_past_toe", "knee_ankle_ratio", "upper_arm_at_bottom", "arm_height",
+AT_PEAK = {"hand_height_at_top", "knee_smallest", "leg_smallest", "lean_at_bottom", "knee_past_toe", "knee_ankle_ratio", "upper_arm_at_bottom", "arm_height",
            "arm_difference", "hand_gap_smallest", "chin_below_hands"}
 
 

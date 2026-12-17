@@ -158,3 +158,6 @@ after the turn of the movement. Now 98 % (without faults in the last 0.6 s of a 
 **Limits set on the user's request (`from: U`), overriding the rule of PLAN.md.** They flag many ordinary web reps (share in brackets):
 knees past toes 0.35 of the shin (25 %), elbow flare 60 degrees (44 %), push-up depth 90 degrees (26 %; above 100 = half rep, 7 %), feet
 0.9-2.1 x shoulder width (5 %). Knees past toes is measured from the side or diagonal only: from the front the movement is towards the camera.
+
+**Lateral raise, new check LR4 (`from: U`):** there was no check for arms raised too little. In the user's set the hands rose 1.0 trunk
+lengths in full raises and 0.57-0.65 in half ones. Of 195 ordinary dev raises about 10 % stay more than 0.33 below the shoulders.

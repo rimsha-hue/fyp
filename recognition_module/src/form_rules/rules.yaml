@@ -30,6 +30,7 @@ exercise:
     PU2: {measure: elbow_smallest, fails: above, limit: 90, from: U, role: range, margin: 10, views: [side, diagonal], cue: Lower your chest more, joints: [elbow], status: trial}
     PU3: {measure: upper_arm_at_bottom, fails: above, limit: 60, from: U, role: form, views: [side, diagonal, front], cue: "Tuck your elbows in, do not flare them", joints: [elbow], status: trial}
   lateral_raise:
+    LR4: {measure: hand_height_at_top, fails: below, limit: -0.2, from: U, role: range, margin: 0.1, views: [side, diagonal, front], cue: Raise your arms to shoulder height, joints: [elbow, shoulder], status: trial}     # hands against the shoulders, trunk lengths; 0 = level
     LR1: {measure: arm_height, fails: above, limit: 120.5, from: C, role: form, views: [diagonal, front], cue: Stop at shoulder height, joints: [elbow, shoulder], status: trial}
     LR2: {measure: sway, fails: above, limit: 20, from: D, role: form, views: [side, diagonal], cue: Keep your body still, joints: [shoulder, hip], status: trial}
     LR3: {measure: arm_difference, fails: above, limit: 37, from: C, role: form, views: [front], cue: Raise both arms evenly, joints: [elbow], status: trial}

@@ -366,3 +366,16 @@ def test_an_arm_that_never_gets_quite_straight_for_the_camera_is_not_flagged():
 def test_a_half_lowered_arm_between_two_curls_is_a_rep_of_its_own():
     s = _curls([172, 119, 172])                                                # was merged with the next curl into one long rep
     assert [r["type"] for r in s.records] == ["valid_full", "partial", "valid_full"]
+
+
+def test_half_lateral_raises_are_not_counted():
+    rules = _load_rules()["exercise"]["lateral_raise"]
+    for height, kind in ((-0.02, "valid_full"), (-0.25, "form_failed"), (-0.42, "partial")):
+        rows = np.full((31, len(COL) + len(COLS)), np.nan)
+        for i in range(31):
+            up = wave(i / 15)
+            rows[i, 0] = i / 15
+            for n, v in (("view", 5.0), ("upper_l", 10 + 80 * up), ("upper_r", 10 + 80 * up), ("hand_h", -1 + (1 + height) * up), ("lean", 3.0)):
+                rows[i, COL[n]] = v
+        g = grade("lateral_raise", rows, "left", COL, rules)
+        assert g["type"] == kind and g["failed"] == ([] if kind == "valid_full" else ["LR4"])
