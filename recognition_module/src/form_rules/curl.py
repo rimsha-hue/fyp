@@ -121,7 +121,10 @@ class CurlSet:
         self.records: list = []
         self.final_count: int | None = None
         self.exercise = CURL
+        self.arm: str | None = None     # "left" / "right": the side the rep counter follows; None = the side nearer the camera
         self._sig = None
+        self._buf, self._n = np.full((256, len(COLS)), np.nan), 0
+        self._graded: dict = {}         # (start, peak, end, side, exercise) -> record, so that only new reps are graded
 
     def add_frame(self, t, present, world, vis, img, aspect=None) -> tuple:
         """-> the frame's numbers of measures.py (for the rep counter)."""
@@ -131,7 +134,7 @@ class CurlSet:
     def set_reps(self, reps: list, final_count: int | None = None) -> bool:
         """Replace the rep list (recounts/replacements overwrite, never add). True if anything changed."""
         reps = [(float(s), None if p is None else float(p), float(e)) for s, p, e in reps]
-        sig = (tuple(reps), final_count, len(self.rows) if final_count is not None else 0)
+        sig = (tuple(reps), final_count, len(self.rows) if final_count is not None else 0, self.arm, self.exercise)
         if sig == self._sig:
             return False
         self._sig, self.reps, self.final_count = sig, reps, final_count
@@ -139,10 +142,17 @@ class CurlSet:
         return True
 
     def _arr(self) -> np.ndarray:
-        n = len(COLS)
-        return np.array([tuple(r) + (NAN,) * (n - len(r)) for r in self.rows], float).reshape(-1, n)
+        """All rows so far. Only the new ones are converted."""
+        if len(self.rows) > len(self._buf):
+            self._buf = np.concatenate([self._buf, np.full((len(self.rows) + 256, len(COLS)), np.nan)])
+        for i in range(self._n, len(self.rows)):
+            self._buf[i, :len(self.rows[i])] = self.rows[i]
+        self._n = len(self.rows)
+        return self._buf[:self._n]
 
     def side(self, a: np.ndarray | None = None) -> str:
+        if self.arm:
+            return self.arm
         a = self._arr() if a is None else a
         return near_side(a, legs=self.exercise in LEGS) if len(a) else "left"
 
@@ -156,6 +166,10 @@ class CurlSet:
         side = self.side(a)
         recs = []
         for i, (s, p, e) in enumerate(self.reps, 1):
+            key = (s, p, e, side, self.exercise)
+            if key in self._graded:
+                recs.append({**self._graded[key], "idx": i})
+                continue
             w = a[(a[:, 0] >= s) & (a[:, 0] <= e)] if len(a) else a
             g = grade(self.exercise, w, side, COL, _rules(self.exercise))
             if self.exercise == CURL and g["view"] in ("front", "diagonal"):
@@ -167,6 +181,7 @@ class CurlSet:
                     p = float(w[int(np.nanargmax(v)), 0])
             recs.append({"idx": i, "start": round(s, 2), "peak": None if p is None else round(p, 2),
                          "end": round(e, 2), "duration": round(e - s, 2), **g})
+            self._graded[key] = recs[-1]
         self.records = recs
 
     def counts(self) -> dict:

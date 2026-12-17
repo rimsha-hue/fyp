@@ -17,6 +17,7 @@ def first_limits(monkeypatch):
     for checks in doc["exercise"].values():
         for k, c in checks.items():
             c.pop("status", None)
+            c.pop("margin", None)
             c["limit"] = old.get(k, c.get("limit"))
     doc["exercise"]["barbell_biceps_curl"]["BC2"]["limit_front"] = 22.1
     monkeypatch.setattr(curl, "_load_rules", lambda: doc)

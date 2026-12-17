@@ -12,7 +12,7 @@ from demo_app.backend import REPO
 
 DIR = REPO / "workdir/run_logs"
 NAME = re.compile(r"curl_report_[0-9]{8}_[0-9]{6}_[0-9]{6}\.html")
-LABEL = {"valid_full": "Valid full", "form_failed": "Form-failed full", "partial": "Partial", "unverified": "Unverified"}
+LABEL = {"valid_full": "Valid full", "form_failed": "Full, form fault", "partial": "Half rep (not counted)", "unverified": "Not checked"}
 COLOR = {"valid_full": "#2e9e5b", "form_failed": "#d98a00", "partial": "#7a869a", "unverified": "#b0b8c4"}
 
 
@@ -75,7 +75,7 @@ def render(c: dict, meta: dict | None = None) -> str:
 th,td{{border-bottom:1px solid #e1e5ec;padding:4px 6px;text-align:left}}tr.valid_full td:nth-child(2){{color:#2e9e5b;font-weight:600}}
 tr.form_failed td:nth-child(2){{color:#d98a00;font-weight:600}}tr.partial td:nth-child(2){{color:#7a869a;font-weight:600}}</style></head><body>
 <h1>{info["title"]} set report</h1><p class=m>{html.escape(when)}. Thresholds are provisional experimental values, not coach-certified: {info["rules"]}.
-Valid reps reach the depth/range limit and pass every assessable check; a rep that misses it is partial. Derived numbers only; no video or landmarks are stored.</p>
+Valid reps reach the depth/range limit and pass every assessable check; a rep that misses it by more than 10 degrees is a half rep and is not counted. Derived numbers only; no video or landmarks are stored.</p>
 <div class=cards>{cards}</div>{elbow}{lean}
 <h3>Reps</h3><table><tr><th>#</th><th>Type</th><th>Duration (s)</th><th>Min / max joint angle (&deg;)</th><th>ROM (&deg;)</th><th>Failed checks</th><th>View</th><th>Not assessable</th></tr>{"".join(rows)}</table>
 </body></html>"""

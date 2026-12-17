@@ -173,9 +173,10 @@ function connect() {
     // The server keeps no state across connections: a set that was running is
     // gone on the server side, so restart it cleanly and say so (never continue
     // silently with an idle server session).
-    if (S.wsLost && ["countdown", "live", "ending"].includes(S.phase)) {
+    if (S.wsLost && S.phase === "ending") noSummary();     // the set is over: show its numbers, do not start a new one
+    else if (S.wsLost && ["countdown", "live"].includes(S.phase)) {
       beginSet();
-      banner("Connection lost, set restarted", "amber", 4000, 8, "conn", true);
+      banner("Connected, set restarted", "amber", 4000, 8, "conn", true);
     }
     S.wsLost = false;
   };
@@ -186,7 +187,12 @@ function connect() {
   };
   S.ws = ws;
 }
-function send(obj) { if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify(obj)); }
+// false = not connected, nothing was sent
+function send(obj) {
+  if (!S.ws || S.ws.readyState !== 1) return false;
+  S.ws.send(JSON.stringify(obj));
+  return true;
+}
 
 function pumpFrame() {
   const ws = S.ws;
@@ -244,6 +250,10 @@ function onMessage(m) {
     if (current) onPred(m.pred);
   } else if (m.type === "summary") {
     if (current) showSummary(m);
+  } else if (m.type === "need_start") {                   // the server never got this set's start: begin it again
+    if (current && ["countdown", "live"].includes(S.phase)) { beginSet(); banner("Set restarted", "amber", 4000, 8, "conn", true); }
+  } else if (m.type === "summary_failed") {
+    if (current) noSummary();
   } else if (m.type === "error") {
     if (m.t !== undefined) S.pending.delete(m.t);          // failed frame: free its slot
     banner(m.message, "amber", 4000, 2, "err");
@@ -256,13 +266,20 @@ function beginSet() {
   clearInterval(S.cdTimer);
   S.setId += 1; S.pending.clear();
   S.finishing = false; S.nsCount = 0; S.mmCount = 0; S.noBodySince = null;
-  S.curl = null; $("curl-block").classList.add("hidden");
+  S.curl = null; clearTimeout(S.endTimer); S.fix = null;
+  $("curl-block").classList.toggle("hidden", !S.cfg.form_rules);          // the analysis is there from the first second
+  $("curl-title").textContent = "Rep analysis"; $("curl-reps").innerHTML = "";
+  $("curl-counts").textContent = "Every finished rep appears here: full, half or with a form fault.";
+  for (const id of ["curl-elbow", "curl-lean"]) $(id).getContext("2d").clearRect(0, 0, $(id).width, $(id).height);
+  const ff = $("form-feedback"); ff.textContent = S.cfg.form_rules ? "Do a full rep: the result appears here" : "Form check is off (COACH_FORM=1)";
+  ff.className = "form-feedback muted";
   S.lastPred = null; S.lastSentT = -1; S.lastFrame = null; S.lastFrameT = -1;
   renderPred(null);
   $("reps-old").textContent = "0"; $("reps-n").textContent = "0"; $("reps-target").textContent = S.repTarget;
   if (S.mode === "auto") setReference(null);
-  send({ type: "start", mode: S.mode, target: S.target, source: S.source, threshold: S.threshold,
-         set_id: S.setId, log: true });
+  const started = send({ type: "start", mode: S.mode, target: S.target, source: S.source, threshold: S.threshold,
+                         set_id: S.setId, log: true });
+  if (!started) S.wsLost = true;                          // not connected yet: onopen starts this set again
   if (S.source === "upload") { userVideo.pause(); userVideo.currentTime = 0; }
   S.phase = "countdown"; S.setOpen = false;
   $("timer-value").textContent = S.source === "upload" ? "0" : S.setSeconds;
@@ -297,8 +314,7 @@ function finish(msg) {
     S.finishTimer = null;
     if (sid !== S.setId || S.phase !== "live") return;    // set was restarted meanwhile
     S.phase = "ending";
-    if (S.source === "upload") userVideo.pause();
-    send({ type: "stop" });
+    endSet();
   }, 1200);
 }
 
@@ -310,14 +326,33 @@ function stopNow() {
     toStart();
   } else if (S.phase === "live") {
     clearTimeout(S.finishTimer); S.finishTimer = null;
-    S.finishing = true; S.phase = "ending";
-    if (S.source === "upload") userVideo.pause();
-    send({ type: "stop" });
+    S.finishing = true;
+    endSet();
   }
 }
 
+// ask for the summary; if none comes, show what the page knows instead of waiting for ever
+function endSet() {
+  S.phase = "ending";
+  if (S.source === "upload") userVideo.pause();
+  banner("Preparing your report", "neutral", 8000, 9, "end", true);
+  send({ type: "stop" });
+  clearTimeout(S.endTimer);
+  S.endTimer = setTimeout(noSummary, 8000);
+}
+function noSummary() {
+  if (S.phase !== "ending") return;
+  const c = S.curl && S.curl.counts;
+  showSummary({ exercise: S.curl ? S.curl.exercise : S.target, reps: c ? fullReps(c) : Number($("reps-n").textContent) || 0, curl: S.curl, log: null,
+                seconds: (now() - S.goWall) / 1000, pct_basis: "", pct_windows: null, not_sure_pct: "-", not_moving_pct: "-" });
+  banner("The server did not send a report. These are the numbers on this page.", "amber", 8000, 9, "end2", true);
+}
+
 function showSummary(m) {
-  S.phase = "end";
+  S.phase = "end"; clearTimeout(S.endTimer);
+  const hc = m.curl && m.curl.counts;
+  for (const id of ["sum-half-row", "sum-fault-row"]) $(id).classList.toggle("hidden", !hc);
+  if (hc) { $("sum-half").textContent = hc.partial; $("sum-fault").textContent = hc.form_failed; }
   $("sum-ex").textContent = m.exercise ? pretty(m.exercise) : "Not recognised";
   const n = m.reps_new;                                  // R3b: final count, incl. the short-clip check at the end
   $("sum-reps").textContent = n ? n.count : m.reps;
@@ -465,18 +500,22 @@ function renderForm(form) {
   }
 }
 // the one cue of a rep: the server picks it (priority, not the same one within 5 s)
-function showCue(c) { banner(c.text + (c.trial ? " (trial)" : ""), "amber", 3500, 3, `cue-${c.id}-${c.rep_idx}`, true); }
+function showCue(c) {
+  S.fix = { joints: c.joints || [], until: now() + 3500 };                // drawn red on the skeleton
+  banner(c.text + (c.trial ? " (trial)" : ""), "amber", 3500, 3, `cue-${c.id}-${c.rep_idx}`, true);
+}
 
 // ------------------------------------------------------------- curl set (final per-rep results)
-const CURL_LABEL = {valid_full: "Valid", form_failed: "Form fault", partial: "Partial", unverified: "Unverified"};
+const CURL_LABEL = {valid_full: "Full", form_failed: "Form fault", partial: "Half rep, not counted", unverified: "Not checked"};
+const fullReps = (c) => c.valid_full + c.form_failed + c.unverified;      // a half rep is never counted
 function onCurl(m) {
   S.curl = m;
   $("curl-block").classList.remove("hidden");
   $("curl-title").textContent = m.info.title + " reps";
   const c = m.counts;
-  showReps(c.valid_full);
-  $("curl-counts").innerHTML = `<b>${c.valid_full}</b> valid full &middot; <b>${c.partial}</b> partial &middot; ` +
-    `<b>${c.form_failed}</b> form-failed &middot; <b>${c.unverified}</b> unverified`;
+  showReps(fullReps(c));
+  $("curl-counts").innerHTML = `<b>${c.valid_full}</b> clean &middot; <b>${c.form_failed}</b> form fault &middot; ` +
+    `<b>${c.partial}</b> half (not counted)` + (c.unverified ? ` &middot; <b>${c.unverified}</b> not checked` : "");
   const last = m.reps.slice(-4).reverse().map(r => {
     const why = (r.failed || []).map(k => m.info.cues[k] || k).join(", ");
     return `<li class="${r.type}">#${r.idx} ${CURL_LABEL[r.type]} &middot; ${r.duration}s` +
@@ -575,6 +614,7 @@ function loop() {
   if (f && f.pose && t - S.lastFrameWall() < 600) {
     const map = CV_DRAW.coverMap(userCanvas, userVideo.videoWidth, userVideo.videoHeight, S.source === "webcam");
     CV_DRAW.skeleton(ctx, f.pose, map);
+    if (S.fix && t < S.fix.until) CV_DRAW.marks(ctx, f.pose, S.fix.joints, map, "#ff3b30");
     if (S.showArc && f.angle && f.angle.arc) CV_DRAW.angleArc(ctx, f.pose, f.angle.idx, f.angle.value, map, "#2ee6c5");
   }
 

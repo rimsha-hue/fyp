@@ -209,6 +209,7 @@ class CycleCounter:
         self.gate, self.trimmed = gate, trimmed
         self.preds: list = []                            # (t, {exercise: probability})
         self._judged: dict = {}
+        self._stamp, self._all = None, []
         self.done = False
 
     def add(self, row) -> None:
@@ -244,7 +245,11 @@ class CycleCounter:
         """Every completed movement with its verdict. The exercise check looks at the set: one odd rep among good ones counts,
         a set that is mostly something else does not. So a verdict can still change while the set grows."""
         tr = self.track()
-        out = list(tr.cycle.reps)
+        reps = tr.cycle.reps
+        stamp = (tr.name, len(reps), reps[-1].end if reps else None, len(self.preds), self.done)
+        if stamp == self._stamp:
+            return self._all
+        out = list(reps)
         own = []
         for r in out:
             key = (tr.name, r.start, r.peak)
@@ -262,6 +267,7 @@ class CycleCounter:
                 elif says == "yes" or 2 * sum(not w.startswith(NOT_THIS) for w in near) > len(near):
                     r.why = ""
             r.ok = not r.why
+        self._stamp, self._all = stamp, out
         return out
 
     @property
@@ -271,6 +277,11 @@ class CycleCounter:
     @property
     def count(self) -> int:
         return len(self.reps)
+
+    @property
+    def arm(self) -> str | None:
+        n = self.track().name
+        return n if n in ("left", "right") else None
 
     def window(self, t0: float, t1: float) -> np.ndarray:
         n = len(self.rows)

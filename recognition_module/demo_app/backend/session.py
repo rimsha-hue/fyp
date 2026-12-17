@@ -166,12 +166,35 @@ class Session:
         """The full-cycle counter of the exercise of this set (None: switched off, or exercise not known yet)."""
         return self.cycles.get(self.assess_exercise())
 
+    def count(self) -> int:
+        """The big number: movements over the full range. A half rep is shown on its own line and does not count (form check on)."""
+        c = self.cycle()
+        if c is None:
+            return 0
+        if not self.curl_active():
+            return c.count
+        self.grade_reps()
+        return c.count - self.curl.counts()["partial"]
+
+    def grade_reps(self) -> bool:
+        """Bring the rep records up to date. True if anything changed."""
+        c = self.cycle()
+        if self.curl.exercise != self.assess_exercise():
+            self.curl.exercise, self.curl._sig = self.assess_exercise(), None
+        self.curl.arm = c.arm
+        whole = [(r.start, r.peak, r.end) for r in c.reps if not r.cut]
+        return self.curl.set_reps(whole, c.count if c.count > len(whole) else None)
+
+    def reps_state(self, final: bool = False) -> dict:
+        """The fields of a "reps_new" message, from the full-cycle counter."""
+        return {"count": self.count(), "set_open": self.detection.open_t is not None and not final,
+                "label": self.assess_exercise(), "final": final}
+
     def shown_reps(self, r3b: dict) -> dict:
         """R3b's state with the count the page shows. R3b's own number stays next to it."""
         if not self.cycles_on:
             return r3b
-        c = self.cycle()
-        return {**r3b, "count": c.count if c else 0, "count_r3b": r3b["count"]}
+        return {**r3b, "count": self.count(), "count_r3b": r3b["count"]}
 
     def switch(self, st: dict) -> None:
         """Auto mode: the set was opened with a wrong label, or the person changed exercise. The set follows the model once it
@@ -209,9 +232,8 @@ class Session:
         if self.curl.exercise != self.assess_exercise():
             self.curl.exercise, self.curl._sig = self.assess_exercise(), None      # regrade with this exercise's rules
         if self.cycle() is not None:               # every rep has its own start, peak and end
-            c = self.cycle()
-            whole = [(r.start, r.peak, r.end) for r in c.reps if not r.cut]
-            return self._curl_out(whole, c.count if c.count > len(whole) else None, series, force)
+            self.grade_reps()
+            return self._curl_out(self.curl.reps, self.curl.final_count, series, force)
         if reps is None:
             prev, reps = self.go_t if self.go_t is not None else 0.0, []
             for t in self.curl_old:
@@ -226,9 +248,10 @@ class Session:
         return self._curl_out(reps, final_count, series, force)
 
     def _curl_out(self, reps: list, final_count, series: bool, force: bool) -> dict | None:
-        if not self.curl.set_reps(reps, final_count) and self.curl_sent is not None and not force:
+        self.curl.set_reps(reps, final_count)
+        if self.curl._sig == self.curl_sent and not force:
             return None
-        self.curl_sent = True
+        self.curl_sent = self.curl._sig
         out = {"type": "curl", "set_id": self.set_id, **self.curl.snapshot(series)}
         c = self.cycle()
         if c is not None:
@@ -253,7 +276,7 @@ class Session:
         if self.cycle() is not None:
             ex = self.assess_exercise()
         return {"type": "summary", "set_id": self.set_id, "mode": self.mode, "exercise": ex,
-                "reps": self.cycle().count if self.cycle() is not None else self.counters[ex].count if ex in self.counters else 0,
+                "reps": self.count() if self.cycle() is not None else self.counters[ex].count if ex in self.counters else 0,
                 "detection": self.detection.report(),
                 "curl": self.curl_message(final_count=self.counters[ex].count if ex in self.counters else 0, force=True),
                 "seconds": round(max(dur, 0.0), 1), "predictions": n,
@@ -334,7 +357,7 @@ class Session:
                         )
         cyc, cue = self.cycle(), None
         if self.phase == "live" and cyc is not None:
-            rep_event = cyc.count > self.cycle_seen
+            rep_event = cyc.count > self.cycle_seen      # also a half rep: it is graded and gets its cue
             self.cycle_seen = cyc.count
             ex = self.assess_exercise()
         span = (self.proc_times[-1] - self.proc_times[0]) if len(self.proc_times) > 1 else 0
@@ -347,7 +370,7 @@ class Session:
                "pose_fps": round((len(self.proc_times) - 1) / span, 1) if span > 0 else 0.0,
                "angle": angle, "rep_event": rep_event,
                "form": self.last_form if rep_event else None,
-               "reps": cyc.count if cyc is not None else 0 if self.cycles_on else self.counters[ex].count if ex in self.counters else 0,
+               "reps": self.count() if cyc is not None else 0 if self.cycles_on else self.counters[ex].count if ex in self.counters else 0,
                "rep_exercise": ex, "detect": self.detect_state(t)}
         if self.phase == "live" and cyc is not None and self.curl_active():
             cm = self.curl_message() if rep_event or self.cued_rep < len(self.curl.records) else None
@@ -385,9 +408,9 @@ class Session:
     def open_message(self) -> dict:
         d = self.detection
         self.lock(d.label)
-        rc = self.cycle() if self.cycles_on else self.counters.get(d.label)
+        rc = self.counters.get(d.label)
         return {"type": "set_open", "set_id": self.set_id, "t": d.open_t, "label": d.label,
-                "reps": rc.count if rc else 0, **d.report()}
+                "reps": self.count() if self.cycles_on else rc.count if rc else 0, **d.report()}
 
     def _counting_allowed(self, ex: str) -> bool:
         st = self.stream.state

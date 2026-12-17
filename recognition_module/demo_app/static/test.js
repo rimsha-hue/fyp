@@ -122,7 +122,7 @@ function useFile() {
 
 // ------------------------------------------------------------- socket
 function connect() {
-  const ws = new WebSocket(`ws://${location.host}/ws/demo${S.cfg.reps_r3b ? "?reps=r3b" : ""}`);
+  const ws = new WebSocket(`ws://${location.host}/ws/demo${S.cfg.reps_r3b ? "?reps=r3b&trace=1" : ""}`);
   ws.binaryType = "arraybuffer";
   ws.onmessage = (ev) => onMessage(JSON.parse(ev.data));
   ws.onopen = () => {

@@ -41,6 +41,21 @@ const CV_DRAW = (() => {
 
   function visible(pose, i) { return pose.vis[i] >= MIN_VIS; }
 
+  // both sides of the named joints, for "fix this" marks
+  const IDX = { shoulder: [11, 12], elbow: [13, 14], wrist: [15, 16], hip: [23, 24], knee: [25, 26], ankle: [27, 28] };
+  function marks(ctx, pose, names, map, color) {
+    if (!pose || !map) return;
+    const r = 13 * (window.devicePixelRatio || 1);
+    ctx.save();
+    ctx.lineWidth = r / 3; ctx.strokeStyle = color; ctx.fillStyle = color + "55";
+    for (const n of names) for (const i of IDX[n] || []) {
+      if (!visible(pose, i)) continue;
+      const [x, y] = map(pose.img[i][0], pose.img[i][1]);
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function skeleton(ctx, pose, map, opt = {}) {
     if (!pose || !map) return;
     const dpr = window.devicePixelRatio || 1;
@@ -102,5 +117,5 @@ const CV_DRAW = (() => {
     ctx.restore();
   }
 
-  return { sizeCanvas, coverMap, containMap, skeleton, angleArc };
+  return { marks, sizeCanvas, coverMap, containMap, skeleton, angleArc };
 })();

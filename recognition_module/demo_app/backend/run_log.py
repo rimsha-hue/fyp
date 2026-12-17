@@ -4,6 +4,7 @@ images and no landmarks. Written at Stop; the page's "Download log" button fetch
   fps          processed frames: mean, median, longest gap; frames.t = every capture time (s)
   detection    first movement, set open and the time between them (detection.py)
   predictions  every 0.5 s: t, status, voted label and confidence, this window's own label, votes stable, speed
+  count        the number on the page: without half reps when the form check is on
   cycles       the shown counter (reps.old is null while it is on): every there-and-back movement with its size, and why it was not counted (null = off)
   reps         old = joint-angle counter; r3b = method A + fallback (null without COACH_REPS_R3B=1). With
                COACH_REPS_GATE=1 count is the gated count, count_r3b R3b's own, gate = every rep with its joint swing
@@ -33,10 +34,11 @@ def build(sess: Session, summary: dict, nr: TracedLiveReps | None) -> dict:
         "seconds": summary["seconds"], "fps": fps_stats([f[0] for f in sess.log_frames]),
         "detection": summary["detection"],
         "reps": {"old": None if sess.cycles_on else {"count": summary["reps"], "t": [f[0] for f in sess.log_frames if f[2]]},
-                 "r3b": None if new is None else {**{k: new[k] for k in ("count", "count_r3b", "count_a", "fallback", "sets",
+                 "r3b": None if new is None or nr is None else {**{k: new[k] for k in ("count", "count_r3b", "count_a", "fallback", "sets",
                                                                          "idle_end", "gate") if k in new},
                                                   "reps": [{"start": r.t_start, "peak": r.t_peak, "end": r.t_end}
                                                            for r in nr.reps()]}},
+        "count": summary["reps"],
         "curl": None if not summary.get("curl") else {k: v for k, v in summary["curl"].items() if k != "type"},
         "cycles": None if sess.cycle() is None else [
             {"start": r.start, "peak": r.peak, "end": r.end, "degrees": r.rise, "counted": r.ok, "why_not": r.why}

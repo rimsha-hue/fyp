@@ -63,7 +63,7 @@ python -m uvicorn demo_app.backend.app:app --host 127.0.0.1 --port 8000
 
 | Switch | Default | What it does |
 |---|---|---|
-| `COACH_REPS_R3B=1` | off | the frozen R3b rep counter on the demo pages (average error 0.97 reps on the clips it was tuned on; live use not validated) |
+| `COACH_REPS_R3B=1` | off | the final B1 models and the `reps_new` messages on `/ws/demo`. The R3b counter itself only runs with `COACH_REPS_CYCLES=0` or on `/test` (average error 0.97 reps on the clips it was tuned on; live use not validated) |
 | `COACH_REPS_GATE=1` (needs R3B) | off | **demo only:** ends a set after 5 s without real movement. It failed its own check on the development clips; see `results/stage_11_reps/R3B_GATE_DEMO_EXCEPTION.md` |
 | `COACH_FORM=1` | off | form feedback per rep for all 10 exercises: one cue at a time, report at the end |
 | `COACH_FORM_STRICT=1` | off | only the 8 form checks that passed on at least 8 new people; without it the "trial" checks are active too |
@@ -147,7 +147,7 @@ See `CITATION.cff`.
   press a pull-up. The check uses the picture to say "not sure" there, and swaps squat and deadlift when the movement rules the
   label out. In auto-detect the set now follows the model when it stays sure of another exercise for 2 s.
 - **Form** (`src/form_rules/grade.py`, `rules.yaml`): each rep is **valid full**, **form-failed** (full range, a form check fails),
-  **partial** (range not reached) or **unverified** (not enough visible, or cut off by the end of the recording). One cue at a time,
+  **partial** = half rep (range missed by more than 10 degrees; shown, **not counted**) or **unverified** (not enough visible, or cut off by the end of the recording). One cue at a time,
   by priority, not the same one twice within 5 s. The report (HTML) shows every check.
 
 **No limit is approved by a coach, and nothing here measures how many real faults are caught.** Results, per class and per check:

@@ -186,7 +186,8 @@ def test_every_check_can_pass_and_fail(exercise, monkeypatch):
     for k, c in rules.items():
         view = c["views"][0]
         lim = c.get("limit_front", c["limit"]) if "low" not in c and view == "front" else c.get("limit", c.get("high"))
-        good, bad = (lim - 0.01, lim + 0.01) if c.get("fails", "above") == "above" else (lim + 0.01, lim - 0.01)
+        m = c.get("margin", 0) + 0.01
+        good, bad = (lim - 0.01, lim + m) if c.get("fails", "above") == "above" else (lim + 0.01, lim - m)
         rows = []
         for i in range(30):
             W, I, V = body(elbow=170 - 100 * wave(i / 15), upper=10 + 80 * wave(i / 15), knee=175 - 90 * wave(i / 15),
@@ -257,3 +258,75 @@ def test_the_same_cue_is_not_repeated_within_five_seconds():
     assert s.next_cue(2.5)["id"] == "SQ1"
     assert s.next_cue(4.5) is None and s.next_cue(6.5) is None
     assert s.next_cue(8.5)["rep_idx"] == 4
+
+
+# ---------------------------------------------------------------- first live test, 2026-12-18
+@pytest.mark.parametrize("fps", [5, 7, 14, 30])
+def test_half_curls_are_graded_partial_and_full_ones_are_not_at_any_frame_rate(fps):
+    for pose, kind in ((curl, "valid_full"), (lambda t: body(elbow=165 - 60 * wave(t)), "partial")):
+        c, s = CycleCounter("barbell_biceps_curl"), CurlSet()
+        for i in range(int(8.1 * fps)):
+            W, I, V = pose(i / fps)
+            c.add(s.add_frame(i / fps, True, W, V, I, 1.0))
+        s.set_reps([(r.start, r.peak, r.end) for r in c.reps])
+        assert [r["type"] for r in s.records] == [kind] * 4, (fps, s.records)
+
+
+def test_half_reps_do_not_raise_the_count(monkeypatch):
+    from types import SimpleNamespace
+    from demo_app.backend.session import Session
+    monkeypatch.setenv("COACH_FORM", "1")
+    s = _session()
+    s.locked, s.cycles_on, s.detection = "barbell_biceps_curl", True, SimpleNamespace(open_t=1.0)
+    c = CycleCounter("barbell_biceps_curl")
+    s.cycles = {"barbell_biceps_curl": c}
+    for i in range(int(12.1 * 15)):                                            # 3 full curls, then 3 half ones
+        t = i / 15
+        W, I, V = curl(t) if t < 6 else body(elbow=165 - 60 * wave(t))
+        c.add(s.curl.add_frame(t, True, W, V, I, 1.0))
+    assert c.count == 6 and s.count() == 3 and s.curl.counts()["partial"] == 3
+    assert s.reps_state(final=True)["count"] == 3
+    cue = s.next_cue(20.0)
+    assert cue is not None and cue["id"] == "BC3" and cue["text"] == "Curl all the way up"
+    assert Session.count.__doc__
+
+
+def test_the_page_is_never_served_from_an_old_copy():
+    from demo_app.backend import app as A
+    r = A.page("index.html")
+    html = r.body.decode()
+    assert r.headers["cache-control"] == "no-store"
+    assert "/static/app.js?v=" in html and "/static/styles.css?v=" in html and '/static/app.js"' not in html
+
+
+def test_stop_does_not_wait_for_a_long_queue():
+    import asyncio
+    import time
+    from demo_app.backend.app import finish_tasks
+
+    async def go():
+        tasks = {asyncio.create_task(asyncio.sleep(30)), asyncio.create_task(asyncio.sleep(0))}
+        t0 = time.monotonic()
+        await finish_tasks(tasks, timeout=0.2)
+        return time.monotonic() - t0
+    assert asyncio.run(go()) < 2
+
+
+def test_a_slightly_short_rep_counts_with_a_cue_and_a_half_rep_does_not():
+    rules = _load_rules()["exercise"]["barbell_biceps_curl"]
+    top = {}
+    for swing in (110, 80, 60):
+        rows = [frame_row(i / 30, True, *(lambda p: (p[0], p[2], p[1]))(body(elbow=170 - swing * wave(i / 30))), 1.0) for i in range(61)]
+        g = grade("barbell_biceps_curl", np.array(rows), "left", COL, rules)
+        top[swing] = (g["type"], g["failed"])
+    assert top == {110: ("valid_full", []), 80: ("form_failed", ["BC3"]), 60: ("partial", ["BC3"])}
+
+
+def test_the_run_log_is_written_without_the_r3b_counter():
+    from types import SimpleNamespace
+    from demo_app.backend import run_log
+    s = SimpleNamespace(mode="auto", target=None, source="webcam", threshold=0.7, rec=SimpleNamespace(model_version="x", device="cpu"),
+                        log_frames=[(0.0, 0, False), (0.1, 1, True)], log_preds=[], cycles_on=True, cycle=lambda: None)
+    summ = {"exercise": None, "seconds": 1.0, "detection": {}, "reps": 1, "reps_new": {"count": 1, "final": True}, "curl": None}
+    doc = run_log.build(s, summ, None)
+    assert doc["count"] == 1 and doc["reps"]["r3b"] is None

@@ -117,3 +117,17 @@ check calls wrong. Nobody has judged those reps, so this is a false-alarm estima
 
 Recordings of deliberate faults (one fault at a time, at least 8 people), a coach who reads the limits, and a live test with more
 than one person. Scripts as run: `research_record/code/stage_18/`.
+
+## First live test, 2026-12-18 (one person, webcam, curls), and what it changed
+
+| seen | cause | fix |
+|---|---|---|
+| no form result, no cue, no analysis panel | the browser used an old copy of `app.js` with the new server | page files are sent with `no-store` and a version in the link |
+| half curls counted | a half rep was graded "partial" but still raised the number | half reps are listed, not counted |
+| page stuck at the end of a set | most likely the queue: R3b ran next to the recognition, together 0.65-1.2 s of model time per second, and Stop waited for it. Also reproduced: a set started before the connection was open never got an answer | R3b off (0.17 s per second now); Stop waits at most 3 s; the server asks for a lost start; the page shows its own summary after 8 s |
+| 4-7 frames per second, "no body" | the same queue | 10-20 frames per second in tests on the same laptop |
+| a full curl of 126 degrees graded as 37 | medians over 5 rows last 0.7 s at 7 fps | the window follows the frame rate; the arm the counter follows is graded |
+
+**Margin, chosen after seeing this person's log:** a range check missed by up to 10 degrees counts and gives the cue, more is a half rep.
+In that log the half curls stopped at 103-122 degrees and the full ones at 84-91 (limit 86.5). Ordinary dev reps called half: 0-2 %
+at 30 fps, 0-6 % at 7 fps. The percentages in table C were measured before the window and arm change.

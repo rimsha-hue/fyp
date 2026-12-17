@@ -30,8 +30,11 @@ class Rep:
 
     def __init__(self, exercise: str, a: np.ndarray, side: str, cols: dict):
         self.a, self.s, self.cols, self.n = a, side[0], cols, len(a)
+        # median over about 0.17 s. Always 5 rows, as before, lasts 0.7 s at a webcam's 7 fps and flattens the movement
+        dt = float(np.median(np.diff(a[:, 0]))) if len(a) > 1 else 0.0
+        self.k = 5 if dt <= 0.05 else 3 if dt <= 0.1 else 1
         name, end = MAIN[exercise]
-        self.main = smooth(self.col(name if name in cols else f"{name}_{self.s}"))
+        self.main = self.smooth(name if name in cols else f"{name}_{self.s}")
         v = -self.main if end == "min" else self.main
         self.work = int(np.nanargmax(v)) if np.isfinite(v).any() else 0       # index of the working position
         v = finite(self.col("view"))
@@ -40,8 +43,11 @@ class Rep:
     def col(self, name: str) -> np.ndarray:
         return self.a[:, self.cols[name]] if name in self.cols and self.a.shape[1] > self.cols[name] else np.full(self.n, np.nan)
 
+    def smooth(self, name: str) -> np.ndarray:
+        return smooth(self.col(name), self.k)
+
     def near(self, name: str) -> np.ndarray:
-        return smooth(self.col(f"{name}_{self.s}"))
+        return self.smooth(f"{name}_{self.s}")
 
     def seen(self, v: np.ndarray) -> bool:
         return self.n > 0 and np.isfinite(v).sum() >= max(3, MIN_SHARE * self.n)
@@ -74,7 +80,7 @@ def _swing(v) -> float:
 def _early_hips(r: Rep) -> float:
     """Deadlift: share of their way up the hips have done minus the shoulders' share, after the first third of the shoulders'
     rise. 0 = together, large = the hips shoot up first."""
-    sh, hip = smooth(r.col("sh_y")), smooth(r.col("hip_y"))
+    sh, hip = r.smooth("sh_y"), r.smooth("hip_y")
     if not (r.seen(sh) and r.seen(hip)):
         return NAN
     i = int(np.nanargmax(sh))                              # lowest point (picture y grows downwards)
@@ -87,11 +93,11 @@ def _early_hips(r: Rep) -> float:
 
 
 def _diff(r: Rep, name: str) -> float:
-    return abs(r.at_work(smooth(r.col(f"{name}_l"))) - r.at_work(smooth(r.col(f"{name}_r"))))
+    return abs(r.at_work(r.smooth(f"{name}_l")) - r.at_work(r.smooth(f"{name}_r")))
 
 
 def _both(r: Rep, name: str) -> np.ndarray:
-    P = np.stack([smooth(r.col(f"{name}_l")), smooth(r.col(f"{name}_r"))])
+    P = np.stack([r.smooth(f"{name}_l"), r.smooth(f"{name}_r")])
     ok = np.isfinite(P).any(0)
     out = np.full(r.n, np.nan)
     out[ok] = np.nanmax(P[:, ok], axis=0)
@@ -99,14 +105,14 @@ def _both(r: Rep, name: str) -> np.ndarray:
 
 
 def _sway(r: Rep) -> float:
-    lean = smooth(r.col("lean"))
+    lean = r.smooth("lean")
     if r.seen(lean):
         lean[np.abs(lean - np.nanmedian(lean)) > FLIP] = np.nan
     return r.pc(lean, 95) - r.pc(lean, 5)                  # not max - min: one bad frame would decide it
 
 
 def _curl_sway(r: Rep) -> float:
-    front = _swing(smooth(r.col("tr"))) if r.view == "front" else NAN
+    front = _swing(r.smooth("tr")) if r.view == "front" else NAN
     return front if math.isfinite(front) else _sway(r)
 
 
@@ -125,21 +131,21 @@ MEASURES = {
     "hip_range": lambda r: r.pc(r.near("leg"), 95) - r.pc(r.near("leg"), 5),
     "leg_smallest": lambda r: r.pc(r.near("leg"), 5),
     "upper_arm_p90": lambda r: r.pc(r.near("upper"), 90),
-    "upper_arm_at_bottom": lambda r: r.at_work(smooth(r.col(f"flare_{r.s}"))),
+    "upper_arm_at_bottom": lambda r: r.at_work(r.smooth(f"flare_{r.s}")),
     "arm_height": lambda r: r.at_work(_both(r, "upper")),
     "arm_difference": lambda r: _diff(r, "upper"),
-    "lean_at_bottom": lambda r: r.at_work(smooth(r.col("lean"))),
-    "lean_p90": lambda r: r.pc(smooth(r.col("lean")), 90),
+    "lean_at_bottom": lambda r: r.at_work(r.smooth("lean")),
+    "lean_p90": lambda r: r.pc(r.smooth("lean"), 90),
     "sway": _sway,
     "curl_sway": _curl_sway,
     "body_line_p10": lambda r: r.pc(r.near("leg"), 10),
-    "knee_ankle_ratio": lambda r: r.at_work(smooth(r.col("ratio"))),
-    "knee_past_toe": lambda r: r.at_work(smooth(r.col(f"past_{r.s}"))),
+    "knee_ankle_ratio": lambda r: r.at_work(r.smooth("ratio")),
+    "knee_past_toe": lambda r: r.at_work(r.smooth(f"past_{r.s}")),
     "stance": _stance,
     "bar_distance": lambda r: r.pc(r.near("bar"), 90),
     "hips_before_shoulders": _early_hips,
-    "hand_gap_smallest": lambda r: r.pc(smooth(r.col("hand_gap")), 5),
-    "chin_below_hands": lambda r: r.at_work(smooth(r.col("nose_y")) - smooth(r.col("hand_y"))) / r.size(),
+    "hand_gap_smallest": lambda r: r.pc(r.smooth("hand_gap"), 5),
+    "chin_below_hands": lambda r: r.at_work(r.smooth("nose_y") - r.smooth("hand_y")) / r.size(),
 }
 
 
@@ -184,7 +190,8 @@ def grade(exercise: str, a: np.ndarray, side: str, cols: dict, rules: dict) -> d
             if bad:
                 out["failed"].append(k)
             if c["role"] == "range":
-                ranges.append(not bad)
+                m = c.get("margin", 0)
+                ranges.append(v <= lim + m if c["fails"] == "above" else v >= lim - m)
     need = [k for k, c in rules.items() if c["role"] == "range" and c.get("status") != "logged"]
     if need and not ranges:
         out["type"] = "unverified"                         # the range could not be judged, so neither can the rep
