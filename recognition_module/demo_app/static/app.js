@@ -203,7 +203,7 @@ function pumpFrame() {
   }
   const vw = userVideo.videoWidth, vh = userVideo.videoHeight;
   if (!vw) return;
-  const sc = Math.min(1, 960 / vw);
+  const sc = Math.min(1, 640 / vw);          // pose cost grows with frame size; at >640 px fps drops below the 0.2 s gap limit -> "no body"
   grab.width = Math.round(vw * sc); grab.height = Math.round(vh * sc);
   grab.getContext("2d").drawImage(userVideo, 0, 0, grab.width, grab.height);   // unmirrored
   S.lastSentT = t;
@@ -228,8 +228,10 @@ function onMessage(m) {
     if (current) onSetOpen(m);
   } else if (m.type === "idle_end") {                     // flag COACH_REPS_GATE
     if (current) finish("Set complete: no rep for 5 s");
+  } else if (m.type === "curl") {
+    if (current) onCurl(m);
   } else if (m.type === "reps_new") {
-    if (current) showReps(m.count);
+    if (current && !S.curl) showReps(m.count);          // curl: the big number is the valid full reps (onCurl)
   } else if (m.type === "frame") {
     if (S.pending.has(m.t)) { S.latency = now() - S.pending.get(m.t); S.pending.delete(m.t); }
     if (!current) return;
@@ -253,6 +255,7 @@ function beginSet() {
   clearInterval(S.cdTimer);
   S.setId += 1; S.pending.clear();
   S.finishing = false; S.nsCount = 0; S.mmCount = 0; S.noBodySince = null;
+  S.curl = null; $("curl-block").classList.add("hidden");
   S.lastPred = null; S.lastSentT = -1; S.lastFrame = null; S.lastFrameT = -1;
   renderPred(null);
   $("reps-old").textContent = "0"; $("reps-n").textContent = "0"; $("reps-target").textContent = S.repTarget;
@@ -320,6 +323,9 @@ function showSummary(m) {
   $("sum-old").textContent = m.reps;
   $("sum-r3b-row").classList.toggle("hidden", !(n && "count_r3b" in n));
   if (n && "count_r3b" in n) $("sum-r3b").textContent = n.count_r3b;
+  const cr = m.curl && m.curl.html;
+  $("curl-report").classList.toggle("hidden", !cr);
+  if (cr) { $("curl-frame").src = `/api/curl_report/${m.curl.html}`; $("curl-dl").href = `/api/curl_report/${m.curl.html}`; }
   $("log-btn").classList.toggle("hidden", !m.log);
   if (m.log) $("log-btn").href = `/api/run_log/${m.log}`;
   $("sum-time").textContent = m.seconds.toFixed(1) + " s";
@@ -348,8 +354,10 @@ function onFrameState(m) {
     $("detect-fill").style.width = pct + "%"; $("detect-bar").setAttribute("aria-valuenow", pct);
   }
   // with the R3b counter on, the big number comes from its own messages (reps_new)
-  if (S.cfg.reps_r3b) $("reps-old").textContent = m.reps; else showReps(m.reps);
+  if (m.curl) onCurl(m.curl);
+  if (S.cfg.reps_r3b) $("reps-old").textContent = m.reps; else if (!S.curl) showReps(m.reps);
   if (S.phase !== "live" && S.phase !== "countdown") return;
+  if (m.form) renderForm(m.form);
   // whole body visible?
   if (!m.full_body) {
     if (S.noBodySince === null) S.noBodySince = now();
@@ -437,9 +445,73 @@ function renderTop3(rows) {
     `<span class="val">${(100 * r.p).toFixed(0)}%</span></div>`).join("");
 }
 
-// HOOK (not implemented yet): form score %, red body parts, cues.
-// `form` is always null for now; see backend/form_hooks.py for the expected shape.
-function renderForm(form) { /* intentionally empty */ }
+const FORM_CUES = {
+  BC1: "Keep elbows by your sides",
+  BC2: "Don't swing your body",
+  BC3: "Curl all the way up",
+  BC4: "Lower the bar further",
+  PU1: "Keep your body straight",
+  PU2: "Lower your chest more",
+  SQ1: "Go a bit lower",
+  SQ2: "Push your knees out",
+  SQ3: "Keep your chest up",
+  SQ4: "Sit back, knees too far past your toes",
+  SQ5: "Set your feet about shoulder width",
+  PU3: "Tuck your elbows in, do not flare them",
+};
+
+function renderForm(form) {
+  if (!form || !Array.isArray(form.rules)) return;
+  const el = $("form-feedback");
+  el.classList.remove("muted", "pass", "fail");
+  const failed = form.rules.filter(([, status]) => status === "fail");
+  const na = form.rules.filter(([, status]) => status === "not_assessable").map(([id]) => id);
+  const cues = failed.map(([id]) => FORM_CUES[id] || id);
+  if (failed.length) {                                    // every failed check, not just the first
+    el.innerHTML = "<small>Live estimate (not final)</small>" + cues.map(c => `<div>${c}</div>`).join("");
+    el.classList.add("fail");
+    banner(cues.join(" / "), "amber", 3500, 3, `form-${failed.map(f => f[0]).join("")}`);
+    return;
+  }
+  if (na.length === form.rules.length) { el.textContent = "Not assessable (body not clear enough)"; el.classList.add("muted"); return; }
+  el.textContent = na.length ? `Live: no issue seen (not assessable: ${na.join(", ")})` : "Live: no issue seen";
+  el.classList.add("pass");
+}
+
+// ------------------------------------------------------------- curl set (final per-rep results)
+const CURL_LABEL = {valid_full: "Valid", form_failed: "Form fault", partial: "Partial", unverified: "Unverified"};
+function onCurl(m) {
+  S.curl = m;
+  $("curl-block").classList.remove("hidden");
+  $("curl-title").textContent = m.info.title + " reps";
+  const c = m.counts;
+  showReps(c.valid_full);
+  $("curl-counts").innerHTML = `<b>${c.valid_full}</b> valid full &middot; <b>${c.partial}</b> partial &middot; ` +
+    `<b>${c.form_failed}</b> form-failed &middot; <b>${c.unverified}</b> unverified`;
+  const last = m.reps.slice(-4).reverse().map(r => {
+    const why = (r.failed || []).map(k => m.info.cues[k] || FORM_CUES[k] || k).join(", ");
+    return `<li class="${r.type}">#${r.idx} ${CURL_LABEL[r.type]} &middot; ${r.duration}s` +
+      `${r.rom != null ? ` &middot; ROM ${r.rom}&deg;` : ""}${why ? ` &middot; ${why}` : ""}</li>`;
+  }).join("");
+  $("curl-reps").innerHTML = last;
+  if (m.series) drawCurlChart($("curl-elbow"), m.series.t, m.series.main, m.info.main_lines.map(l => l.v));
+  if (m.series) drawCurlChart($("curl-lean"), m.series.t, m.series.second, m.info.second_lines.map(l => l.v));
+  $("curl-elbow").title = m.info.main; $("curl-lean").title = m.info.second;
+}
+function drawCurlChart(cv, t, y, lines) {
+  const g = cv.getContext("2d"), W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  const pts = t.map((x, i) => [x, y[i]]).filter(p => p[1] !== null);
+  if (pts.length < 2) return;
+  const vals = pts.map(p => p[1]).concat(lines), lo = Math.min(...vals) - 5, hi = Math.max(...vals) + 5;
+  const t1 = pts[pts.length - 1][0], t0 = Math.max(pts[0][0], t1 - 30);       // last 30 s live
+  const X = v => (v - t0) / Math.max(t1 - t0, 1e-6) * W, Y = v => (hi - v) / (hi - lo) * (H - 4) + 2;
+  g.strokeStyle = "#c0392b"; g.setLineDash([4, 3]);
+  for (const v of lines) { g.beginPath(); g.moveTo(0, Y(v)); g.lineTo(W, Y(v)); g.stroke(); }
+  g.setLineDash([]); g.strokeStyle = "#6aa2ff"; g.beginPath();
+  pts.filter(p => p[0] >= t0).forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])));
+  g.stroke();
+}
 
 // ------------------------------------------------------------- banners
 // one short sentence, ~3 s; higher prio replaces lower; same key at most every 6 s

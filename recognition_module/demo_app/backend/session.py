@@ -18,7 +18,10 @@ from collections import Counter, deque
 import numpy as np
 
 from demo_app.backend.detection import Detection
-from demo_app.backend.form_hooks import FORM_SCORER
+from demo_app.backend.form_hooks import FORM_SCORER, form_flag_on
+from src.form_rules.curl import CURL, PUSHUP, SQUAT, CurlSet
+
+FORM_SETS = (CURL, SQUAT, PUSHUP)      # exercises with per-rep grading, report and live panel
 from demo_app.backend.pose import PoseResult
 from demo_app.backend.recognizer import Recognizer, StreamRecognizer
 from demo_app.backend.reps import RepCounter
@@ -75,6 +78,9 @@ class Session:
     def _reset_set(self):
         self.go_t = None
         self.last_frame_t = None          # max timestamp of THIS set (summary time)
+        self.form_frames: list = []
+        self.form_rep_idx = 0
+        self.last_form = None
         self.raw_preds: list[str] = []
         self.voted_preds: list[str] = []
         self.not_moving_preds = 0
@@ -85,6 +91,10 @@ class Session:
             c.count = 0
             c.reset_state()
         self.rep_class = None
+        self.locked = None                # exercise the form check is locked to for this set
+        self.curl = CurlSet()
+        self.curl_old: list = []          # old counter's rep end times (curl, non-R3b)
+        self.curl_sent = None
 
     def start(self, mode: str, target: str | None, source: str, threshold=None,
               set_id: int = 0):
@@ -102,6 +112,8 @@ class Session:
         self.stream.reset()
         self._reset_set()
         self.phase = "countdown"
+        if self.mode == "target":
+            self.locked = self.target
 
     def set_threshold(self, v):
         self.threshold = parse_threshold(v)
@@ -120,6 +132,40 @@ class Session:
             return self.target
         return st.get("label") if st.get("stable") else self.rep_class
 
+    def assess_exercise(self) -> str | None:
+        """Exercise the form check uses: the target, or the exercise locked when the set opened. Not the live label."""
+        return self.target if self.mode == "target" else self.locked
+
+    def lock(self, label) -> None:
+        if self.mode == "auto" and self.locked is None and label:
+            self.locked = label
+
+    def curl_active(self) -> bool:
+        return form_flag_on() and self.assess_exercise() in FORM_SETS
+
+    def curl_message(self, reps=None, final_count=None, series=True, force=False) -> dict | None:
+        """Curl set state for the page, or None if nothing changed. reps = R3b rep tuples (start, peak, end);
+        without it the old counter's rep events are used. Regrading replaces records, never adds."""
+        if not self.curl_active():
+            return None
+        if self.curl.exercise != self.assess_exercise():
+            self.curl.exercise, self.curl._sig = self.assess_exercise(), None      # regrade with this exercise's rules
+        if reps is None:
+            prev, reps = self.go_t if self.go_t is not None else 0.0, []
+            for t in self.curl_old:
+                reps.append((prev, None, t))
+                prev = t
+        ot = self.detection.open_t                 # reps that ended before the set opened belong to the detection phase
+        if ot is not None:
+            kept = [r for r in reps if r[2] > ot]
+            if final_count is not None:
+                final_count = max(0, final_count - (len(reps) - len(kept)))
+            reps = kept
+        if not self.curl.set_reps(reps, final_count) and self.curl_sent is not None and not force:
+            return None
+        self.curl_sent = True
+        return {"type": "curl", "set_id": self.set_id, **self.curl.snapshot(series)}
+
     def summary(self) -> dict:
         if self.mode == "target":
             ex = self.target
@@ -134,6 +180,7 @@ class Session:
         return {"type": "summary", "set_id": self.set_id, "mode": self.mode, "exercise": ex,
                 "reps": self.counters[ex].count if ex in self.counters else 0,
                 "detection": self.detection.report(),
+                "curl": self.curl_message(final_count=self.counters[ex].count if ex in self.counters else 0, force=True),
                 "seconds": round(max(dur, 0.0), 1), "predictions": n,
                 "pct_windows": round(100.0 * agree / n, 1) if n else None,
                 "pct_basis": "target" if self.mode == "target" else "majority label",
@@ -159,6 +206,20 @@ class Session:
             self.detection.add(t, p.present, p.world, p.vis)
         fb = full_body_visible(p)
 
+        self.form_frames.append({
+            "t": float(t),
+            "present": bool(p.present),
+            "world": None if not p.present or p.world is None else np.asarray(p.world, dtype=float),
+            "img": None if not p.present or p.img is None else np.asarray(p.img, dtype=float),
+            "vis": None if not p.present or p.vis is None else np.asarray(p.vis, dtype=float),
+        })
+        self.form_frames = [
+            frame for frame in self.form_frames
+            if float(frame["t"]) >= t - 30.0
+        ]
+
+        if self.phase == "live" and form_flag_on():      # derived numbers only; kept from the start in case the lock comes later
+            self.curl.add_frame(t, p.present, p.world, p.vis, p.img)
         ex = self.exercise_now()
         angle, rep_event = None, False
         if p.present and ex in self.counters:
@@ -170,6 +231,26 @@ class Session:
                          "exercise": ex}
                 if self.phase == "live" and self._counting_allowed(ex):
                     rep_event = rc.step(t, m["value"])
+                    if rep_event:
+                        if not self.tracker_opens:
+                            self.curl_old.append(float(t))
+                        self.form_rep_idx += 1
+                        st = self.stream.state
+                        status = st.get("status", "ok")
+                        confidence = float(st.get("conf", 1.0))
+                        start_t = max(self.go_t, t - 6.0) if self.go_t is not None else t - 6.0
+                        rep_frames = [
+                            frame for frame in self.form_frames
+                            if start_t <= float(frame["t"]) <= t
+                        ]
+                        self.last_form = FORM_SCORER.score_rep(
+                            set_id=self.set_id,
+                            rep_idx=self.form_rep_idx,
+                            exercise=ex,
+                            frames=rep_frames,
+                            recognition_status=status,
+                            recognition_confidence=confidence,
+                        )
         span = (self.proc_times[-1] - self.proc_times[0]) if len(self.proc_times) > 1 else 0
         msg = {"type": "frame", "set_id": self.set_id, "t": t, "phase": self.phase,
                "full_body": fb,
@@ -177,8 +258,11 @@ class Session:
                    "img": np.round(p.img, 4).tolist(), "vis": np.round(p.vis, 3).tolist()},
                "pose_fps": round((len(self.proc_times) - 1) / span, 1) if span > 0 else 0.0,
                "angle": angle, "rep_event": rep_event,
+               "form": self.last_form if rep_event else None,
                "reps": self.counters[ex].count if ex in self.counters else 0,
                "rep_exercise": ex, "detect": self.detect_state(t)}
+        if rep_event and not self.tracker_opens and self.curl_active():
+            msg["curl"] = self.curl_message()
         if self.phase == "live":
             self.log_frames.append((t, msg["reps"], rep_event))
         return msg
@@ -201,6 +285,7 @@ class Session:
 
     def open_message(self) -> dict:
         d = self.detection
+        self.lock(d.label)
         rc = self.counters.get(d.label)
         return {"type": "set_open", "set_id": self.set_id, "t": d.open_t, "label": d.label,
                 "reps": rc.count if rc else 0, **d.report()}
@@ -238,6 +323,8 @@ class Session:
             self.not_moving_preds += 1
         if self.mode == "auto" and st.get("stable"):
             self.rep_class = st["label"]
+        if self.phase == "live" and st.get("stable") and self.detection.open_t is not None:
+            self.lock(st["label"])
         if self.phase == "live":
             ok = st.get("status") == "ok"
             self.log_preds.append({"t": job["t"], "status": "uncertain" if ok and st["not_sure"] else st.get("status"),
@@ -246,7 +333,23 @@ class Session:
                                    "speed": st.get("speed")})
         st["mismatch"] = (self.mode == "target" and st.get("status") == "ok" and
                           not st.get("not_sure") and st.get("label") != self.target)
-        st["form"] = FORM_SCORER.score(self.exercise_now(), None, None)   # hook, None for now
+        exercise = self.assess_exercise() or self.exercise_now()
+        locked = self.assess_exercise() is not None
+        live_frames = [
+            frame for frame in getattr(self, "form_frames", [])
+            if float(frame["t"]) >= float(job["t"]) - 6.0
+            and float(frame["t"]) <= float(job["t"])
+        ]
+        if exercise is not None and (locked or st.get("status") == "ok"):
+            st["form"] = FORM_SCORER.score_live(
+                set_id=self.set_id,
+                exercise=exercise,
+                frames=live_frames,
+                recognition_status="ok",
+                recognition_confidence=float(st.get("conf", 1.0)) if not locked else 1.0,
+            )
+        else:
+            st["form"] = None
         return st
 
     def maybe_predict(self, t: float) -> dict | None:

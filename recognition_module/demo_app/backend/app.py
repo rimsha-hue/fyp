@@ -50,12 +50,13 @@ from fastapi.staticfiles import StaticFiles
 
 from demo_app.backend import DEMO, REPO
 from demo_app.backend.live_reps_r3b import LiveRepsR3b, flag_on, gate_on
-from demo_app.backend import run_log
+from demo_app.backend import run_log, curl_report
 from demo_app.backend.rep_trace import TracedLiveReps
 from demo_app.backend.pose import PosePool, check_against_training
 from demo_app.backend.recognizer import Recognizer
 from demo_app.backend.session import Session
 from demo_app.backend.settings import demo_config, reps_config
+from demo_app.backend.form_hooks import form_flag_on
 from src.inference.recognize import (FINAL, LiveRecognition, VideoReadError, load_recognizer,
                                      recognize_skeleton, recognize_video)
 from src.live.contracts import FrameSample
@@ -96,6 +97,7 @@ async def lifespan(app: FastAPI):
         b1.logits(torch.zeros(1, 3, 4, b1.win, b1.graph.num_node, 1))
         print(f"[coach-vision] COACH_REPS_R3B on: /test uses {b1.model_version} + rep counter A/R3b", flush=True)
         print(f"[coach-vision] COACH_REPS_GATE {'on: 5 s idle end (demo-only exception)' if gate_on() else 'off'}", flush=True)
+    print(f"[coach-vision] COACH_FORM {'on: rule-based rep feedback' if form_flag_on() else 'off'}", flush=True)
     yield
     STATE["pose_exec"].shutdown(wait=False)
 
@@ -128,6 +130,7 @@ def api_config():
         # COACH_REPS_R3B flag: the model the /test page uses with the new rep counter (null = off)
         "reps_r3b": None if STATE["rec_r3b"] is None else STATE["rec_r3b"].describe(),
         "reps_gate": STATE["rec_r3b"] is not None and gate_on(),     # COACH_REPS_GATE: 5 s movement gate, demo only
+        "form_rules": form_flag_on(),
         "pose": STATE["pose_check"],
         "reps": {c: {"signal": v["signal"], "arc_joint": v.get("arc_joint")}
                  for c, v in rc["classes"].items()},
@@ -164,6 +167,14 @@ def ref_skeleton(cls: str):
                   for c in cands]                    # pose[0], as in training
         STATE["ref_skel"][cls] = {"fps": r["effective_fps"], "frames": frames}
     return JSONResponse(STATE["ref_skel"][cls])
+
+
+@app.get("/api/curl_report/{name}")
+def get_curl_report(name: str):
+    path = curl_report.find(name)
+    if path is None:
+        raise HTTPException(404, "no such report")
+    return FileResponse(path, media_type="text/html")
 
 
 @app.get("/api/run_log/{name}")
@@ -215,6 +226,10 @@ async def ws_demo(ws: WebSocket):
         if now != nr.sent:
             nr.sent = now
             await send({"type": "reps_new", "set_id": set_id, **now})
+        if nr is new_reps:
+            cm = sess.curl_message([(r.t_start, r.t_peak, r.t_end) for r in nr.reps()], None)
+            if cm is not None:
+                await send(cm)
         if nr is new_reps and nr.set_events and sess.detection.open(nr.set_events[0].t, nr.set_events[0].label):
             await send({**sess.open_message(), "reps": now["count"]})
         if nr is new_reps and nr.idle_end():
@@ -330,6 +345,8 @@ async def ws_demo(ws: WebSocket):
                             e = new_reps.set_events[0]
                             sess.detection.open(e.t, e.label)
                             summ["detection"] = sess.detection.report()
+                        summ["curl"] = sess.curl_message([(r.t_start, r.t_peak, r.t_end) for r in new_reps.reps()],
+                                                         summ["reps_new"]["count"], force=True)
                         last_run = (new_reps, summ)
                     if save_log:
                         try:
@@ -338,6 +355,11 @@ async def ws_demo(ws: WebSocket):
                         except Exception:            # the summary matters more than its log
                             logger.exception("run log not saved, set=%s", sess.set_id)
                             summ["log"] = None
+                    if summ.get("curl"):
+                        try:
+                            summ["curl"]["html"] = await loop.run_in_executor(None, curl_report.save, summ)
+                        except Exception:
+                            logger.exception("curl report not saved, set=%s", sess.set_id)
                     new_reps, save_log = None, False
                     await send(summ)
                 elif kind == "trace":                # debug export of the last stopped run
