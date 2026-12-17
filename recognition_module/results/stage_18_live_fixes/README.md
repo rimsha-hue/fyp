@@ -145,3 +145,16 @@ merged with the next curl.
   0.74 -> 0.71; live rules on the check part 0.92 -> 0.90. The check part has been looked at several times by now.
 - Ordinary reps flagged for not lowering: curl 5 %, pull-up 5 %, dips 5 %; not counted: 1-3 %.
 - The set above, replayed from its log (5 values per second): 113, 148 and 140 not counted, 153 counted with the cue.
+
+## Third live test, 2026-12-18: right in the report, late or missing on screen
+
+Measured on the dev clips through the real session: 56 % of the faults in the reports had been on screen, with a median delay of 1.5 s
+after the turn of the movement. Now 98 % (without faults in the last 0.6 s of a clip), median 0.4 s.
+
+- A fault is shown as soon as it is final: at the turn of the movement where possible, otherwise at the end of the return.
+- Every fault of a rep is shown, one after the other. The same cue within 5 s comes with `"repeat": true` (show it, do not speak it).
+- The form panel is drawn from the same records as the report, so they cannot differ; "Set complete" no longer hides the last cue.
+
+**Limits set on the user's request (`from: U`), overriding the rule of PLAN.md.** They flag many ordinary web reps (share in brackets):
+knees past toes 0.35 of the shin (25 %), elbow flare 60 degrees (44 %), push-up depth 90 degrees (26 %; above 100 = half rep, 7 %), feet
+0.9-2.1 x shoulder width (5 %). Knees past toes is measured from the side or diagonal only: from the front the movement is towards the camera.

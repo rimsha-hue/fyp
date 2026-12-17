@@ -11,7 +11,7 @@ import math
 import numpy as np
 
 from src.form_rules.engine import FormRuleEngine, MIN_VISIBILITY, _load_rules
-from src.form_rules.grade import LEGS, MAIN, grade
+from src.form_rules.grade import LEGS, MAIN, grade, known_at
 from src.form_rules.measures import NAMES, empty_row, measure
 from src.research.skeleton_layout import MP
 
@@ -184,6 +184,16 @@ class CurlSet:
                          "end": round(e, 2), "duration": round(e - s, 2), **g})
             self._graded[key] = recs[-1]
         self.records = recs
+
+    def peek(self, start: float, peak: float, end: float) -> list:
+        """Failed checks of a rep that is still going on, only those that are final at its peak."""
+        rules = {k: c for k, c in _rules(self.exercise).items() if known_at(self.exercise, c) == "peak"}
+        a = self._arr()
+        if not rules or not len(a):
+            return []
+        a = a[np.searchsorted(a[:, 0], start - 1.0):]
+        a = a[np.argsort(a[:, 0], kind="stable")]
+        return grade(self.exercise, a[(a[:, 0] >= start) & (a[:, 0] <= end)], self.side(), COL, rules)["failed"]
 
     def counts(self) -> dict:
         c = {"valid_full": 0, "form_failed": 0, "partial": 0, "unverified": 0}

@@ -158,14 +158,14 @@ See `CITATION.cff`.
 | Squat | SQ1 | Go a bit lower | smallest knee angle > 100° | side, diagonal, front | trial |
 | Squat | SQ2 | Push your knees out | knee distance / ankle distance at the bottom < 0.8 | front | trial |
 | Squat | SQ3 | Keep your chest up | trunk lean at the bottom > 54.5° | side | trial |
-| Squat | SQ4 | Sit back, knees too far past your toes | knee ahead of the toe / shin length > 0.5 | side, diagonal | logged only |
-| Squat | SQ5 | Set your feet about shoulder width | foot distance / shoulder width outside 0.9-2.8 | front, diagonal | trial |
+| Squat | SQ4 | Sit back, knees too far past your toes | knee ahead of the toe / shin length > 0.35 | side, diagonal | trial |
+| Squat | SQ5 | Set your feet about shoulder width | foot distance / shoulder width outside 0.9-2.1 | front, diagonal | trial |
 | Deadlift | DL1 | Stand tall at the top | largest hip angle < 119° | side, diagonal | active |
 | Deadlift | DL2 | Lift chest and hips together | hips' share of the way up minus the shoulders', after a third of the lift > 0.64 | side | trial |
 | Deadlift | DL3 | Keep the bar close | wrist to mid-foot / trunk length > 1.25 | side | trial |
 | Push-up | PU1 | Keep your body straight | shoulder-hip-ankle angle < 138° | side | trial |
-| Push-up | PU2 | Lower your chest more | smallest elbow angle > 110° | side, diagonal | trial |
-| Push-up | PU3 | Tuck your elbows in, do not flare them | upper arm to trunk at the bottom > 77.5° | side, diagonal, front | logged only |
+| Push-up | PU2 | Lower your chest more | smallest elbow angle > 90° | side, diagonal | trial |
+| Push-up | PU3 | Tuck your elbows in, do not flare them | upper arm to trunk at the bottom > 60° | side, diagonal, front | trial |
 | Lateral raise | LR1 | Stop at shoulder height | upper arm to trunk at the top > 120.5° | diagonal, front | trial |
 | Lateral raise | LR2 | Keep your body still | change of the trunk lean > 20° | side, diagonal | trial |
 | Lateral raise | LR3 | Raise both arms evenly | left-right difference of the upper arms > 37° | front | trial |

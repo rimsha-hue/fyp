@@ -25,7 +25,7 @@ from demo_app.backend.reps import RepCounter
 from demo_app.backend.settings import demo_config, reps_config
 from src.form_rules.curl import BASE, CurlSet, frame_row
 from src.form_rules.engine import _load_rules
-from src.form_rules.grade import cue_of
+from src.form_rules.grade import cue_of, known_at
 from src.inference import motion_check
 from src.live.cycle_counter import LOOK_ALIKE, CycleCounter, config as cycles_config
 from src.live.contracts import FormResult
@@ -33,8 +33,9 @@ from src.live.rep_shape import shape
 from src.research.skeleton_layout import MP
 
 FORM_SETS = tuple(_load_rules()["exercise"])      # exercises with per-rep grading, report and live panel: all 10
-CUE_REPEAT_S = 5.0        # the same cue not again within this time (SRS FR-FB-06)
-SETTLED_S = 0.4           # a rep is judged for its cue once its end has not moved for this long
+CUE_REPEAT_S = 5.0        # the same cue within this time is marked as a repeat (SRS FR-FB-06)
+CUE_GAP_S = 1.0           # time one cue stays before the next one
+SETTLED_S = 0.4          # the return is over when the joint has not gone further for this long
 SWITCH_AFTER = 4          # auto mode: predictions in a row that must be sure of another exercise before the set changes to it
 
 # whole body visible: for each of these, at least one side visible (>= 0.5) and in frame
@@ -72,6 +73,7 @@ class Session:
     cycles: dict = {}                 # exercise -> CycleCounter; empty = the earlier counters
     cycles_on = False
     low_t = 0.0
+    last_cue_t, waiting = -1e9, []
 
     def __init__(self, rec: Recognizer):
         self.rec = rec
@@ -116,7 +118,8 @@ class Session:
                        if c in cycles_config()["exercises"]} if self.cycles_on else {}
         self.cycle_seen = 0
         self.other = (None, 0)            # auto mode: (another sure label, predictions in a row)
-        self.cued_rep = 0                 # reps that already had their turn for a cue
+        self.told: dict = {}              # rep start -> (checks already shown, looked at its peak)
+        self.last_cue_t, self.waiting, self.series_t = -1e9, [], -1e9
         self.cue_t: dict = {}             # cue id -> time it was last given
 
     def start(self, mode: str, target: str | None, source: str, threshold=None,
@@ -208,20 +211,38 @@ class Session:
         self.other = (new, self.other[1] + 1 if self.other[0] == new else 1)
         if self.other[1] >= SWITCH_AFTER:
             self.locked, self.other = new, (None, 0)
-            self.cued_rep, self.cycle_seen = 0, 0
+            self.told, self.waiting, self.cycle_seen = {}, [], 0
 
     def next_cue(self, t: float) -> dict | None:
-        """At most one cue per rep: the failed check with the highest priority, not the same one twice within 5 s."""
-        while self.cued_rep < len(self.curl.records):
-            r = self.curl.records[self.cued_rep]
-            last = self.cued_rep == len(self.curl.records) - 1
-            if t < max(r["end"], self.low_t if last else 0.0) + SETTLED_S:      # the arm may still be on its way down
-                return None
-            self.cued_rep += 1
-            cue = cue_of(r, _load_rules()["exercise"][self.curl.exercise])
-            if cue is not None and t - self.cue_t.get(cue["id"], -1e9) >= CUE_REPEAT_S:
-                self.cue_t[cue["id"]] = t
-                return {**cue, "rep_idx": r["idx"]}
+        """The next fault to show, as soon as it is certain: at the turn of the movement where possible, otherwise when the rep is
+        counted or the joint is back at rest. Every fault of a rep in the report is given once. One at a time, by priority;
+        "repeat" = the same cue within 5 s: show it, do not speak it again (SRS FR-FB-06)."""
+        rules, c = _load_rules()["exercise"][self.curl.exercise], self.cycle()
+        todo = []
+        for i, r in enumerate(self.curl.records):
+            key = r.get("start", r["idx"])
+            last = i == len(self.curl.records) - 1
+            back = t >= max(r["end"], self.low_t if last else 0.0) + SETTLED_S or (last and c is not None and c.rising()) or not last
+            if t >= r["end"] + SETTLED_S or c is not None:
+                todo.append((key, r["idx"], [k for k in r["failed"] if back or known_at(self.curl.exercise, rules[k]) != "return"]))
+        now = None if c is None else c.past_peak()
+        if now is not None and c.model_says(now) != "no":
+            key = round(now.start, 2)
+            if key not in self.told or not self.told[key][1]:
+                self.told[key] = (self.told.get(key, (set(), False))[0], True)
+                todo.append((key, len(self.curl.records) + 1, self.curl.peek(now.start, now.peak, now.end)))
+        if t - self.last_cue_t < CUE_GAP_S:
+            self.waiting = [x for x in todo if x[1] > len(self.curl.records)] or self.waiting      # a peek is made once: keep it
+            return None
+        for key, idx, failed in todo + self.waiting:
+            told, peeked = self.told.setdefault(key, (set(), False))
+            new = next((k for k in rules if k in failed and k not in told), None)
+            if new is not None:
+                told.add(new)
+                again = t - self.cue_t.get(new, -1e9) < CUE_REPEAT_S
+                self.cue_t[new] = self.last_cue_t = t
+                return {**cue_of({"failed": [new]}, rules), "rep_idx": idx, "repeat": again}
+        self.waiting = []
         return None
 
     def curl_active(self) -> bool:
@@ -376,15 +397,18 @@ class Session:
                "reps": self.count() if cyc is not None else 0 if self.cycles_on else self.counters[ex].count if ex in self.counters else 0,
                "rep_exercise": ex, "detect": self.detect_state(t)}
         if self.phase == "live" and cyc is not None and self.curl_active():
-            cm = self.curl_message() if rep_event or self.cued_rep < len(self.curl.records) else None
+            chart = rep_event or t - self.series_t >= 1.0      # the curves once a second, the results at once
+            cm = self.curl_message(series=chart)
             if cm is not None:
+                self.series_t = t if chart else self.series_t
                 msg["curl"] = cm
+                if self.curl.records:
+                    r = self.curl.records[-1]
+                    form = FormResult(set_id=self.set_id, rep_idx=r["idx"], rules=[
+                        (k, c["status"], c["value"]) for k, c in r["checks"].items() if not c["logged"]]).to_json()
+                    if form != self.last_form:
+                        self.last_form = msg["form"] = form
             cue = self.next_cue(t)
-            if self.curl.records and (rep_event or cue):
-                r = self.curl.records[-1]
-                self.last_form = FormResult(set_id=self.set_id, rep_idx=r["idx"], rules=[
-                    (k, c["status"], c["value"]) for k, c in r["checks"].items() if not c["logged"]]).to_json()
-                msg["form"] = self.last_form
         elif rep_event and not self.tracker_opens and self.curl_active():
             msg["curl"] = self.curl_message()
         msg["cue"] = cue

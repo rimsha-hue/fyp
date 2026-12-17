@@ -266,7 +266,7 @@ function beginSet() {
   clearInterval(S.cdTimer);
   S.setId += 1; S.pending.clear();
   S.finishing = false; S.nsCount = 0; S.mmCount = 0; S.noBodySince = null;
-  S.curl = null; clearTimeout(S.endTimer); S.fix = null;
+  S.curl = null; clearTimeout(S.endTimer); S.fix = null; S.live = null;
   $("curl-block").classList.toggle("hidden", !S.cfg.form_rules);          // the analysis is there from the first second
   $("curl-title").textContent = "Rep analysis"; $("curl-reps").innerHTML = "";
   $("curl-counts").textContent = "Every finished rep appears here: full, half or with a form fault.";
@@ -307,7 +307,8 @@ function beginSet() {
 function finish(msg) {
   if (S.phase !== "live" || S.finishing) return;
   S.finishing = true;
-  banner(msg || "Set complete", "green", 3000, 9, "done", true);
+  const last = S.fix && now() < S.fix.until ? ` ${S.fix.text}` : "";                 // do not cover the last rep's cue
+  banner((msg || "Set complete") + (last ? "." + last : ""), last ? "amber" : "green", 3000, 9, "done", true);
   const sid = S.setId;
   clearTimeout(S.finishTimer);
   S.finishTimer = setTimeout(() => {
@@ -315,7 +316,7 @@ function finish(msg) {
     if (sid !== S.setId || S.phase !== "live") return;    // set was restarted meanwhile
     S.phase = "ending";
     endSet();
-  }, 1200);
+  }, 2000);                                              // time to judge the last return
 }
 
 // Stop button: ends a live set at once; in the countdown it goes back to the start screen
@@ -485,7 +486,7 @@ function renderTop3(rows) {
 
 // result of the last finished rep; cue texts come from the server (rules.yaml)
 function renderForm(form) {
-  if (!form || !Array.isArray(form.rules)) return;
+  if (S.curl || !form || !Array.isArray(form.rules)) return;      // with rep records: renderRep
   const el = $("form-feedback"), cues = S.cfg.form_cues || {};
   el.classList.remove("muted", "pass", "fail");
   const failed = form.rules.filter(([, status]) => status === "fail");
@@ -499,10 +500,34 @@ function renderForm(form) {
     el.textContent = `Rep ${form.rep_idx}: no issue seen`; el.classList.add("pass");
   }
 }
-// the one cue of a rep: the server picks it (priority, not the same one within 5 s)
+// one fault, as soon as it is certain; every fault of the report is shown once per rep
 function showCue(c) {
-  S.fix = { joints: c.joints || [], until: now() + 3500 };                // drawn red on the skeleton
-  banner(c.text + (c.trial ? " (trial)" : ""), "amber", 3500, 3, `cue-${c.id}-${c.rep_idx}`, true);
+  const text = c.text + (c.trial ? " (trial)" : "");
+  S.fix = { joints: c.joints || [], until: now() + 3500, text: `Rep ${c.rep_idx}: ${text}` };      // joints drawn red
+  if (!S.live || S.live.idx !== c.rep_idx) S.live = { idx: c.rep_idx, cues: [] };
+  S.live.cues.push(text);
+  renderRep();
+  if (S.finishing) banner(`Set complete. ${S.fix.text}`, "amber", 3500, 9, "done", true);
+  else banner(text, "amber", 3500, 5, `cue-${c.id}-${c.rep_idx}`, true);
+}
+
+// form panel: the rep going on, else the last finished one, always the same verdict as the list and the report
+function renderRep() {
+  const el = $("form-feedback"), m = S.curl, r = m && m.reps[m.reps.length - 1];
+  let cls = "muted", head = "", lines = [], note = [];
+  if (S.live && (!r || S.live.idx > r.idx)) { cls = "fail"; head = `Rep ${S.live.idx}`; lines = S.live.cues; }
+  else if (r) {
+    head = `Rep ${r.idx}`;
+    const name = (k) => (m.info.cues[k] || k) + (m.info.trial.includes(k) ? " (trial)" : "");
+    const st = Object.entries(r.checks);
+    note = st.filter(([, v]) => v.logged && v.status === "fail").map(([k]) => m.info.cues[k] || k);
+    if (r.failed.length) { cls = "fail"; lines = r.failed.map(name); if (r.type === "partial") head += ": half rep, not counted"; }
+    else if (r.type === "unverified" || !st.some(([, v]) => v.status === "pass")) lines = ["Not checked: body not clear enough, or turn to the recommended side"];
+    else { cls = "pass"; lines = ["No issue seen"]; }
+  } else return;
+  el.className = `form-feedback ${cls}`;
+  el.innerHTML = `<small>${head}</small>` + lines.map((x) => `<div>${x}</div>`).join("") +
+    (note.length ? `<small>Also noted, not validated: ${note.join(", ")}</small>` : "");
 }
 
 // ------------------------------------------------------------- curl set (final per-rep results)
@@ -521,6 +546,7 @@ function onCurl(m) {
     return `<li class="${r.type}">#${r.idx} ${CURL_LABEL[r.type]} &middot; ${r.duration}s` +
       `${r.rom != null ? ` &middot; ROM ${r.rom}&deg;` : ""}${why ? ` &middot; ${why}` : ""}</li>`;
   }).join("");
+  renderRep();
   const no = (m.refused || []).slice(-1)[0];
   $("curl-reps").innerHTML = last + (no ? `<li class="unverified">Last movement not counted: ${no.why.replace(/ \(.*/, "")}</li>` : "");
   if (m.series) drawCurlChart($("curl-elbow"), m.series.t, m.series.main, m.info.main_lines.map(l => l.v));

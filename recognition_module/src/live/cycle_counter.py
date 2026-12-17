@@ -58,6 +58,7 @@ class Rep:
     fall: float                           # degrees back
     top: float = 0.0                      # signal at the working position
     t_low: float = 0.0                    # last time the return went further
+    mark: float = 0.0                     # how far the return was at t_low
     rest: float | None = None             # rest position of this person so far in the set (signal)
     cut: bool = False                     # the recording starts or ends inside this rep
     side: str = ""
@@ -100,7 +101,7 @@ class Cycle:
                 self.hi, self.t_hi = v, t
             rise = self.hi - self.lo
             if self.hi - v >= max(self.thr(), self.back * rise):
-                self.reps.append(Rep(self.t_lo, self.t_hi, t, rise, self.hi - v, top=self.hi, t_low=t))
+                self.reps.append(Rep(self.t_lo, self.t_hi, t, rise, self.hi - v, top=self.hi, t_low=t, mark=self.hi - v))
                 self.sizes.append(rise)
                 self.state, self.lo, self.t_lo, self.end_v = "down", v, t, v
                 return True
@@ -110,7 +111,8 @@ class Cycle:
         if v < self.end_v - REST * self.thr():            # a slow drift while resting does not make the rep longer
             self.end_v, r.end = v, t
         if r.top - v > r.fall:
-            r.t_low = t if r.top - v > r.fall + 0.5 else r.t_low
+            if r.top - v >= r.mark + 1.5:                  # still clearly on its way; a drift of a degree is not
+                r.t_low, r.mark = t, r.top - v
             r.fall = r.top - v
         self._rest(t, v)
         return False
@@ -196,7 +198,7 @@ class _Track:
         self.cycle.add(t - (2 + (self.k - 1) / 2) * GRID, y)     # both filters look back: give the sample its true time
 
         reps = self.cycle.reps
-        if reps and (len(reps) != n or reps[-1].t_low != low):
+        if reps and (len(reps) != n or reps[-1].t_low != low or reps[-1].rest is None):
             # 5 % point, not the extreme: one bad frame must not set the standard for the whole set
             reps[-1].rest = float(np.percentile(self.seen_v, 5))
 
@@ -292,6 +294,16 @@ class CycleCounter:
     @property
     def count(self) -> int:
         return len(self.reps)
+
+    def past_peak(self) -> Rep | None:
+        """The movement under way, once it has turned back from its working position: what is judged there is known now."""
+        y = self.track().cycle
+        if y.state != "up" or y.last is None or y.hi - y.last[1] < max(10.0, 0.12 * (y.hi - y.lo)):
+            return None
+        return Rep(y.t_lo, y.t_hi, y.last[0], y.hi - y.lo, y.hi - y.last[1])
+
+    def rising(self) -> bool:
+        return self.track().cycle.state == "up"
 
     def returned(self, r: Rep) -> tuple | None:
         """(where the return of this rep ended, this person's own rest position), in the units of the joint angle."""

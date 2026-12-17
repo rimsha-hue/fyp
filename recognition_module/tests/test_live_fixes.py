@@ -234,7 +234,7 @@ def test_live_engine_and_set_report_agree():
 def _session():
     from demo_app.backend.session import Session
     s = object.__new__(Session)
-    s.mode, s.locked, s.other, s.cued_rep, s.cycle_seen, s.cue_t, s.curl = "auto", "squat", (None, 0), 0, 0, {}, CurlSet()
+    s.mode, s.locked, s.other, s.told, s.cycle_seen, s.cue_t, s.curl = "auto", "squat", (None, 0), {}, 0, {}, CurlSet()
     return s
 
 
@@ -250,14 +250,14 @@ def test_a_set_opened_with_the_wrong_label_is_corrected():
     assert s.locked == "deadlift"
 
 
-def test_the_same_cue_is_not_repeated_within_five_seconds():
+def test_the_same_cue_within_five_seconds_is_shown_and_marked_as_a_repeat():
     s = _session()
     s.curl.records = [{"idx": i, "end": 2.0 * i, "failed": ["SQ1"]} for i in (1, 2, 3, 4)]
     s.curl.exercise = "squat"
     assert s.next_cue(2.1) is None                                             # the rep's end may still move
-    assert s.next_cue(2.5)["id"] == "SQ1"
-    assert s.next_cue(4.5) is None and s.next_cue(6.5) is None
-    assert s.next_cue(8.5)["rep_idx"] == 4
+    got = [s.next_cue(t) for t in (2.5, 2.6, 4.5, 6.5, 8.5)]
+    assert [g and (g["id"], g["rep_idx"], g["repeat"]) for g in got] == [
+        ("SQ1", 1, False), None, ("SQ1", 2, True), ("SQ1", 3, True), ("SQ1", 4, True)]
 
 
 # ---------------------------------------------------------------- first live test, 2026-12-18

@@ -149,6 +149,20 @@ MEASURES = {
 }
 
 
+# measures that are final as soon as the movement turns back from its working position
+AT_PEAK = {"knee_smallest", "leg_smallest", "lean_at_bottom", "knee_past_toe", "knee_ankle_ratio", "upper_arm_at_bottom", "arm_height",
+           "arm_difference", "hand_gap_smallest", "chin_below_hands"}
+
+
+def known_at(exercise: str, c: dict) -> str:
+    """"peak" | "return" (only when the joint is back at rest) | "rep" (over the whole rep)."""
+    if "own" in c or c["measure"] == "hip_largest":
+        return "return"
+    if c["measure"] in AT_PEAK or c["measure"] == f"elbow_{'largest' if MAIN[exercise][1] == 'max' else 'smallest'}":
+        return "peak"
+    return "rep"
+
+
 def limit_of(c: dict, view: str):
     """The limit that applies in this view: a number, or (low, high)."""
     if "low" in c:
