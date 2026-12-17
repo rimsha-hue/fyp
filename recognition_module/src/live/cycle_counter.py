@@ -5,11 +5,15 @@ for a squat ...). Turning points must be at least `thr` degrees apart, thr = max
 reps). Standing still gives a few degrees of jitter, so it counts nothing. The number of reps, their speed and the model's
 features play no role.
 
-A completed movement is then checked (`RepGate`): the body must be back where it was (walking up to the camera is not a
-rep), and the posture must be the one the exercise needs (arms overhead is not a curl).
+A completed movement is then checked. The body must be back where it was (walking up to the camera is not a rep), and it must
+be this exercise:
+  the model sees this exercise during the rep           -> counts
+  the model is sure of another exercise                 -> does not count (squat / deadlift, which it mixes up: shape decides)
+  the model is not sure, or there is no prediction      -> the shape of the movement decides (cycles.yaml, src/live/rep_shape.py)
 
     c = CycleCounter("squat")
     c.add(row)            # every frame, src/form_rules/measures.measure(...)
+    c.add_prediction(t, {"squat": 0.8, ...})    # every 0.5 s, optional; {} = the model's label was contradicted
     c.reps                # [Rep] so far; the last rep's end may still move until the next one starts
     c.finish()            # end of the set
 Settings: cycles.yaml. Tuning and results: results/stage_18_live_fixes/README.md.
@@ -34,7 +38,9 @@ GRID = 1 / 30             # samples are put on this grid, so the frame rate does
 REST = 0.2                # share of thr that still counts as the rest position
 MAX_GAP_S = 1.0           # joint not seen for longer: the movement under way is forgotten
 
-NOT_THIS = "not this exercise"
+NOT_THIS, PLACE = "not this exercise", "moved to another place"
+MODEL_YES, MODEL_NO = 0.4, 0.7                  # mean probability during the rep; 0.7 = the model's own "sure" limit
+LOOK_ALIKE = {"squat", "deadlift"}
 AROUND = 3                # reps before and after that are looked at for the exercise check
 
 
@@ -201,6 +207,7 @@ class CycleCounter:
                            _Track("both", (f"{j}_l", f"{j}_r"), s, self.c)]
         self.rows: list = []
         self.gate, self.trimmed = gate, trimmed
+        self.preds: list = []                            # (t, {exercise: probability})
         self._judged: dict = {}
         self.done = False
 
@@ -208,6 +215,20 @@ class CycleCounter:
         self.rows.append(row)
         for tr in self.tracks:
             tr.add(row)
+
+    def add_prediction(self, t: float, probs: dict) -> None:
+        self.preds.append((float(t), probs))
+
+    def model_says(self, r: Rep) -> str:
+        """"yes" | "no" | "" (not sure / no prediction). A prediction at t describes the 2 s before t."""
+        P = [p for t, p in self.preds if r.start + 0.5 <= t <= r.end + 1.0]
+        if not P:
+            return ""
+        mean = {k: sum(p.get(k, 0.0) for p in P) / len(P) for k in {k for p in P for k in p}}
+        if mean.get(self.exercise, 0.0) >= MODEL_YES:
+            return "yes"
+        other = max(((v, k) for k, v in mean.items() if k != self.exercise), default=(0.0, ""))
+        return "no" if other[0] >= MODEL_NO and {other[1], self.exercise} != LOOK_ALIKE else ""
 
     def finish(self) -> None:
         if not self.done:
@@ -233,9 +254,12 @@ class CycleCounter:
             own.append(v[1])
         for i, r in enumerate(out):
             r.side, r.why = tr.name, own[i]
-            if own[i].startswith(NOT_THIS):
+            if self.gate and not own[i].startswith(PLACE):
+                says = self.model_says(r)
                 near = own[max(0, i - AROUND):i + AROUND + 1]
-                if 2 * sum(not w.startswith(NOT_THIS) for w in near) > len(near):
+                if says == "no":
+                    r.why = f"{NOT_THIS} (the model sees another one)"
+                elif says == "yes" or 2 * sum(not w.startswith(NOT_THIS) for w in near) > len(near):
                     r.why = ""
             r.ok = not r.why
         return out
@@ -284,7 +308,7 @@ def judge(a: np.ndarray, c: dict) -> str:
         return "not seen"
     size, shift = moved_away(a)
     if size > c["max_size"] or shift > c["max_shift"] or (size > c["size_and_shift"][0] and shift > c["size_and_shift"][1]):
-        return "moved to another place"
+        return PLACE
     f = shape(a)
     for name, (lo, hi) in (c.get("shape") or {}).items():
         if f[name] < lo or f[name] > hi:                  # NaN = not visible: no evidence against it
